@@ -5,6 +5,13 @@
 
 ## 2. 역할
 
+| 팀 | 담당 영역 | 브랜치 |
+| --- | --- | --- |
+| game 제작팀 | game 제작 | `feature/game` |
+| main 화면 제작팀 | main 화면 제작 | `feature/main-screen` |
+| team, form 제작팀 | team, form 제작 | `feature/team-form` |
+| CSS 제작팀 | CSS 제작 | `style/css` |
+
 
 ## 3. 공통 규칙
 
