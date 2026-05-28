@@ -75,6 +75,47 @@ function create_user(user_name, age, is_admin) {
 
 | 구분 | 이름 | 사용 위치 | 설명 | 작성자 |
 | --- | --- | --- | --- | --- |
-| id/class |  |  |  |  |
+| class | site_header | index.html | 메인 페이지 상단 헤더 영역 | 이해성 |
+| class | site_logo | index.html | 사이트 로고 링크 | 이해성 |
+| class | site_logo_mark | index.html | 로고 마크 텍스트 | 이해성 |
+| class | site_logo_text | index.html | 로고 이름 텍스트 | 이해성 |
+| class | site_nav | index.html | 주요 메뉴 영역 | 이해성 |
+| class | site_nav_link | index.html | 주요 메뉴 링크 | 이해성 |
+| class | site_nav_cta | index.html | 지원 페이지 이동 강조 링크 | 이해성 |
+| class | main_page | index.html | 메인 페이지 전체 콘텐츠 영역 | 이해성 |
+| id | hero | index.html | 첫 화면 섹션 | 이해성 |
+| class | hero_section | index.html | 첫 화면 전체 영역 | 이해성 |
+| class | hero_content | index.html | 첫 화면 텍스트 콘텐츠 영역 | 이해성 |
+| class | hero_badge | index.html | 첫 화면 보조 배지 문구 | 이해성 |
+| class | hero_title | index.html | 첫 화면 메인 제목 | 이해성 |
+| class | hero_description | index.html | 첫 화면 설명 문구 | 이해성 |
+| class | hero_button_group | index.html | 첫 화면 버튼 그룹 | 이해성 |
+| class | primary_button | index.html | 주요 동작 버튼 | 이해성 |
+| class | secondary_button | index.html | 보조 동작 버튼 | 이해성 |
+| class | wanted_card | index.html | 라스칼 모집 안내 카드 | 이해성 |
+| class | wanted_label | index.html | 모집 카드 라벨 | 이해성 |
+| class | wanted_title | index.html | 모집 카드 제목 | 이해성 |
+| class | wanted_text | index.html | 모집 카드 설명 | 이해성 |
+| class | wanted_list | index.html | 모집 조건 목록 | 이해성 |
+| class | story_section | index.html | 프로젝트 컨셉 소개 영역 | 이해성 |
+| class | reveal_section | index.html | 스크롤 등장 효과 적용 대상 영역 | 이해성 |
+| id | about | index.html | 프로젝트 소개 섹션 | 이해성 |
+| class | section_kicker | index.html | 섹션 보조 제목 | 이해성 |
+| class | section_title | index.html | 섹션 제목 | 이해성 |
+| class | section_description | index.html | 섹션 설명 문구 | 이해성 |
+| id | flow | index.html | 사이트 흐름 소개 섹션 | 이해성 |
+| class | flow_section | index.html | 사이트 흐름 영역 | 이해성 |
+| class | flow_grid | index.html | 사이트 흐름 카드 목록 영역 | 이해성 |
+| class | flow_card | index.html | 사이트 흐름 카드 | 이해성 |
+| class | flow_number | index.html | 사이트 흐름 순서 번호 | 이해성 |
+| id | departments | index.html | 라스칼 부서 소개 섹션 | 이해성 |
+| class | department_section | index.html | 부서 소개 영역 | 이해성 |
+| class | department_grid | index.html | 부서 카드 목록 영역 | 이해성 |
+| class | department_card | index.html | 부서 소개 카드 | 이해성 |
+| id | start | index.html | 입단 테스트 유도 섹션 | 이해성 |
+| class | cta_section | index.html | 최종 입단 테스트 유도 영역 | 이해성 |
+| class | cta_button_group | index.html | 최종 버튼 그룹 | 이해성 |
+| class | text_button | index.html | 텍스트형 이동 버튼 | 이해성 |
+| class | site_footer | index.html | 메인 페이지 하단 영역 | 이해성 |
 
 ## 4. 최종 완성 결과물 완성 기준 확인
