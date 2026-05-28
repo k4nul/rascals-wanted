@@ -119,19 +119,41 @@ function create_user(user_name, age, is_admin) {
 | class | site_footer | index.html | 메인 페이지 하단 영역 | 이해성 |
 | class | villain_mode_button | index.html | 악당모드 전환 버튼 | 이해성 |
 | id | villain_mode_button | index.html | 악당모드 전환 버튼 선택자 | 이해성 |
-| class | villain_terminal | index.html | 악당모드 터미널 섹션 | 이해성 |
-| id | villain_terminal | index.html | 악당모드 터미널 섹션 선택자 | 이해성 |
-| class | terminal_window | index.html | 터미널 창 영역 | 이해성 |
-| class | terminal_top_bar | index.html | 터미널 상단 바 | 이해성 |
-| class | terminal_dots | index.html | 터미널 상단 점 표시 영역 | 이해성 |
-| class | terminal_title | index.html | 터미널 제목 텍스트 | 이해성 |
-| class | terminal_body | index.html | 터미널 본문 영역 | 이해성 |
-| class | terminal_command | index.html | 터미널 명령어 문구 | 이해성 |
-| class | rascals_ascii | index.html | 라스칼 ASCII 아트 영역 | 이해성 |
-| class | terminal_log | index.html | 터미널 로그 문구 영역 | 이해성 |
-| class | terminal_actions | index.html | 터미널 버튼 그룹 | 이해성 |
-| class | terminal_primary_link | index.html | 터미널 주요 이동 버튼 | 이해성 |
-| class | terminal_secondary_link | index.html | 터미널 보조 이동 버튼 | 이해성 |
-| class | villain_mode | body | 악당모드 활성화 상태 클래스 | 이해성 |
+| class | villain_overlay | index.html | 악당모드 해킹 전환 오버레이 | 이해성 |
+| id | villain_overlay | index.html | 악당모드 오버레이 선택자 | 이해성 |
+| class | villain_noise | index.html | 해킹 화면 노이즈 효과 | 이해성 |
+| class | villain_scanline | index.html | 해킹 화면 스캔라인 효과 | 이해성 |
+| class | hack_panel | index.html | 해킹 터미널 패널 | 이해성 |
+| class | hack_panel_header | index.html | 해킹 터미널 상단 영역 | 이해성 |
+| class | hack_dots | index.html | 해킹 터미널 상단 점 표시 | 이해성 |
+| class | hack_panel_title | index.html | 해킹 터미널 제목 | 이해성 |
+| class | hack_panel_status | index.html | 해킹 터미널 상태 표시 | 이해성 |
+| id | hack_panel_status | index.html | 해킹 상태 표시 선택자 | 이해성 |
+| class | hack_panel_body | index.html | 해킹 터미널 본문 영역 | 이해성 |
+| class | hack_left | index.html | 해킹 로그 및 ASCII 영역 | 이해성 |
+| class | hack_command | index.html | 해킹 명령어 표시 문구 | 이해성 |
+| id | hack_command | index.html | 해킹 명령어 선택자 | 이해성 |
+| class | rascals_ascii | index.html | RASCALS ASCII 아트 | 이해성 |
+| id | rascals_ascii | index.html | RASCALS ASCII 아트 선택자 | 이해성 |
+| class | hack_log | index.html | 실시간 해킹 로그 출력 영역 | 이해성 |
+| id | hack_log | index.html | 실시간 해킹 로그 선택자 | 이해성 |
+| class | hack_right | index.html | 해킹 보조 정보 패널 | 이해성 |
+| class | wanted_stamp | index.html | WANTED 스탬프 표시 | 이해성 |
+| class | security_grid | index.html | 보안 시스템 항목 목록 | 이해성 |
+| class | access_meter | index.html | 접근률 게이지 영역 | 이해성 |
+| class | access_meter_track | index.html | 접근률 게이지 트랙 | 이해성 |
+| class | access_meter_bar | index.html | 접근률 게이지 바 | 이해성 |
+| id | access_meter_bar | index.html | 접근률 게이지 바 선택자 | 이해성 |
+| id | access_meter_text | index.html | 접근률 수치 선택자 | 이해성 |
+| class | villain_booting | body | 악당모드 부팅 중 상태 클래스 | 이해성 |
+| class | villain_mode | body | 악당모드 적용 상태 클래스 | 이해성 |
+| class | is_closing | villain_overlay | 오버레이 종료 애니메이션 상태 | 이해성 |
+| class | is_visible | rascals_ascii | ASCII 아트 표시 상태 | 이해성 |
+| class | hack_log_line | js/main.js | JS로 생성되는 해킹 로그 한 줄 | 이해성 |
+| class | is_typing | js/main.js | 해킹 로그 입력 중 커서 상태 | 이해성 |
+| class | is_normal | js/main.js | 일반 해킹 로그 상태 | 이해성 |
+| class | is_warning | js/main.js | 경고 해킹 로그 상태 | 이해성 |
+| class | is_danger | js/main.js | 위험 해킹 로그 상태 | 이해성 |
+| class | is_success | js/main.js | 성공 해킹 로그 상태 | 이해성 |
 
 ## 4. 최종 완성 결과물 완성 기준 확인
