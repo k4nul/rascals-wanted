@@ -5,6 +5,133 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rascals Wanted</title>
     <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/main.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <header class="site_header">
+      <a href="./index.html" class="site_logo">
+        <span class="site_logo_mark">R</span>
+        <span class="site_logo_text">Rascals Wanted</span>
+      </a>
+
+      <nav class="site_nav" aria-label="주요 메뉴">
+        <a href="#about" class="site_nav_link">About</a>
+        <a href="#departments" class="site_nav_link">Departments</a>
+        <a href="./team.html" class="site_nav_link">Team</a>
+        <a href="./game.html" class="site_nav_link">Game</a>
+        <a href="./form.html" class="site_nav_link site_nav_cta">Apply</a>
+      </nav>
+    </header>
+
+    <main class="main_page">
+      <section class="hero_section" id="hero">
+        <div class="hero_content">
+          <p class="hero_badge">WANTED BY THE OFFICE SYSTEM</p>
+
+          <h1 class="hero_title">
+            회사생활에 지친 당신,<br />
+            이제 악당으로 입단할 시간입니다.
+          </h1>
+
+          <p class="hero_description">
+            Rascals Wanted는 사회초년생 직장인의 스트레스를 무해한 가상 악당
+            미션으로 풀어내는 악당 채용 패러디 웹사이트입니다.
+          </p>
+
+          <div class="hero_button_group">
+            <a href="./game.html" class="primary_button">입단 테스트 시작</a>
+            <a href="#about" class="secondary_button">세계관 보기</a>
+          </div>
+        </div>
+
+        <aside class="wanted_card" aria-label="라스칼 모집 카드">
+          <p class="wanted_label">RECRUITING</p>
+          <h2 class="wanted_title">NEW RASCALS</h2>
+          <p class="wanted_text">
+            업무 압박, 상사 눈치, 반복되는 회사생활에 지친 예비 악당 모집 중.
+          </p>
+          <ul class="wanted_list">
+            <li>스트레스 해방 가능자</li>
+            <li>무해한 장난 선호자</li>
+            <li>입단 테스트 도전 가능자</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="story_section reveal_section" id="about">
+        <p class="section_kicker">PROJECT CONCEPT</p>
+        <h2 class="section_title">현실 스트레스를 가상 악당 미션으로.</h2>
+        <p class="section_description">
+          Rascals Wanted는 현실에서는 쉽게 표현하기 어려운 회사생활의 답답함을
+          게임, 조직 세계관, 입단 지원 과정으로 바꾸어 유쾌하게 해소하도록
+          기획된 웹사이트입니다.
+        </p>
+      </section>
+
+      <section class="flow_section reveal_section" id="flow">
+        <p class="section_kicker">SITE FLOW</p>
+        <h2 class="section_title">Landing, Game, Apply로 이어지는 흐름</h2>
+
+        <div class="flow_grid">
+          <article class="flow_card">
+            <span class="flow_number">01</span>
+            <h3>Landing</h3>
+            <p>메인 페이지에서 라스칼 세계관과 조직 목표를 탐색합니다.</p>
+          </article>
+
+          <article class="flow_card">
+            <span class="flow_number">02</span>
+            <h3>Game</h3>
+            <p>입단 테스트 게임을 통해 예비 악당 자격을 확인합니다.</p>
+          </article>
+
+          <article class="flow_card">
+            <span class="flow_number">03</span>
+            <h3>Apply</h3>
+            <p>지원서를 작성하고 자신에게 어울리는 부서를 배정받습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="department_section reveal_section" id="departments">
+        <p class="section_kicker">RASCAL DEPARTMENTS</p>
+        <h2 class="section_title">당신이 들어갈 수 있는 부서</h2>
+
+        <div class="department_grid">
+          <article class="department_card">
+            <h3>장난전략부</h3>
+            <p>평범한 하루에 작은 균열을 설계하는 부서입니다.</p>
+          </article>
+
+          <article class="department_card">
+            <h3>암호해독부</h3>
+            <p>복잡한 업무 지시와 알 수 없는 회사 용어를 해석합니다.</p>
+          </article>
+
+          <article class="department_card">
+            <h3>도주훈련부</h3>
+            <p>갑작스러운 업무와 회의 폭탄을 피하는 훈련을 담당합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta_section reveal_section" id="start">
+        <p class="section_kicker">FINAL TEST</p>
+        <h2 class="section_title">입단 테스트를 시작하시겠습니까?</h2>
+        <p class="section_description">
+          테스트 결과에 따라 당신의 라스칼 입단 가능성이 결정됩니다.
+        </p>
+
+        <div class="cta_button_group">
+          <a href="./game.html" class="primary_button">게임 시작</a>
+          <a href="./form.html" class="secondary_button">지원서 작성</a>
+          <a href="./team.html" class="text_button">조직도 보기</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site_footer">
+      <p>Rascals Wanted · Web Client Computing Team Project</p>
+    </footer>
+  </body>
 </html>
