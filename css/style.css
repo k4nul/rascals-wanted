@@ -2,4 +2,216 @@
    Main Page - Landing
 ========================= */
 
-/* 여기에 메인 페이지 CSS 추가 */
+
+
+/* =========================
+   Main Page - Villain Mode
+========================= */
+
+.villain_mode_button {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #111111;
+  color: #f5f5f5;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.villain_mode_button:hover {
+  transform: translateY(-2px);
+  background: #f5f5f5;
+  color: #111111;
+}
+
+.villain_mode_button.is_active {
+  background: #1aff7c;
+  color: #050505;
+  box-shadow: 0 0 24px rgba(26, 255, 124, 0.55);
+}
+
+.villain_terminal {
+  display: none;
+  position: relative;
+  min-height: 100vh;
+  padding: 120px 24px;
+  background:
+    linear-gradient(rgba(0, 255, 128, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 128, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at top left, rgba(26, 255, 124, 0.22), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(255, 0, 85, 0.18), transparent 35%),
+    #020403;
+  background-size: 28px 28px, 28px 28px, auto, auto, auto;
+  color: #d9ffe8;
+  overflow: hidden;
+}
+
+.villain_terminal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.35;
+}
+
+.villain_terminal::after {
+  content: "WANTED MODE";
+  position: absolute;
+  right: -60px;
+  bottom: 80px;
+  font-size: clamp(64px, 14vw, 180px);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: rgba(255, 255, 255, 0.035);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.villain_mode .main_page > section:not(.villain_terminal) {
+  display: none;
+}
+
+.villain_mode .villain_terminal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.terminal_window {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
+  border: 1px solid rgba(26, 255, 124, 0.45);
+  border-radius: 24px;
+  background: rgba(2, 8, 5, 0.86);
+  box-shadow:
+    0 0 40px rgba(26, 255, 124, 0.18),
+    0 24px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.terminal_top_bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(26, 255, 124, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.terminal_dots {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal_dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1aff7c;
+  box-shadow: 0 0 12px rgba(26, 255, 124, 0.75);
+}
+
+.terminal_title {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  color: rgba(217, 255, 232, 0.78);
+}
+
+.terminal_body {
+  padding: clamp(24px, 5vw, 56px);
+  font-family: "Courier New", monospace;
+}
+
+.terminal_command {
+  margin: 0 0 24px;
+  color: #1aff7c;
+}
+
+.terminal_command::before {
+  content: "> ";
+  color: #ffffff;
+}
+
+.rascals_ascii {
+  margin: 0;
+  color: #f5fff8;
+  font-size: clamp(8px, 1.35vw, 16px);
+  line-height: 1.15;
+  text-shadow: 0 0 14px rgba(26, 255, 124, 0.55);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.terminal_log {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+  color: rgba(217, 255, 232, 0.88);
+}
+
+.terminal_log p {
+  margin: 0;
+}
+
+.terminal_log span {
+  color: #1aff7c;
+  margin-right: 10px;
+}
+
+.terminal_actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.terminal_primary_link,
+.terminal_secondary_link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.terminal_primary_link {
+  background: #1aff7c;
+  color: #020403;
+  box-shadow: 0 0 22px rgba(26, 255, 124, 0.38);
+}
+
+.terminal_secondary_link {
+  border: 1px solid rgba(26, 255, 124, 0.45);
+  color: #d9ffe8;
+}
+
+@media (max-width: 768px) {
+  .villain_terminal {
+    padding: 88px 16px;
+  }
+
+  .terminal_top_bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .terminal_body {
+    padding: 24px;
+  }
+}
