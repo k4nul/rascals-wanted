@@ -117,5 +117,21 @@ function create_user(user_name, age, is_admin) {
 | class | cta_button_group | index.html | 최종 버튼 그룹 | 이해성 |
 | class | text_button | index.html | 텍스트형 이동 버튼 | 이해성 |
 | class | site_footer | index.html | 메인 페이지 하단 영역 | 이해성 |
+| class | villain_mode_button | index.html | 악당모드 전환 버튼 | 이해성 |
+| id | villain_mode_button | index.html | 악당모드 전환 버튼 선택자 | 이해성 |
+| class | villain_terminal | index.html | 악당모드 터미널 섹션 | 이해성 |
+| id | villain_terminal | index.html | 악당모드 터미널 섹션 선택자 | 이해성 |
+| class | terminal_window | index.html | 터미널 창 영역 | 이해성 |
+| class | terminal_top_bar | index.html | 터미널 상단 바 | 이해성 |
+| class | terminal_dots | index.html | 터미널 상단 점 표시 영역 | 이해성 |
+| class | terminal_title | index.html | 터미널 제목 텍스트 | 이해성 |
+| class | terminal_body | index.html | 터미널 본문 영역 | 이해성 |
+| class | terminal_command | index.html | 터미널 명령어 문구 | 이해성 |
+| class | rascals_ascii | index.html | 라스칼 ASCII 아트 영역 | 이해성 |
+| class | terminal_log | index.html | 터미널 로그 문구 영역 | 이해성 |
+| class | terminal_actions | index.html | 터미널 버튼 그룹 | 이해성 |
+| class | terminal_primary_link | index.html | 터미널 주요 이동 버튼 | 이해성 |
+| class | terminal_secondary_link | index.html | 터미널 보조 이동 버튼 | 이해성 |
+| class | villain_mode | body | 악당모드 활성화 상태 클래스 | 이해성 |
 
 ## 4. 최종 완성 결과물 완성 기준 확인
