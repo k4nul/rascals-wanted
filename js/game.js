@@ -40,16 +40,16 @@
  */
 
 const rascals_asset_paths = Object.freeze({
-  player_run_01_image: '../images/game/player_motion/player_run_01.png',
-  player_run_02_image: '../images/game/player_motion/player_run_02.png',
-  player_jump_image: '../images/game/player_motion/player_jump.png',
-  player_duck_01_image: '../images/game/player_motion/player_duck_01.png',
-  player_duck_02_image: '../images/game/player_motion/player_duck_02.png',
-  player_crash_image: '../images/game/player_motion/player_crash.png',
-  background_image: '../images/game/background.png',
-  ground_image: '../images/game/ground.png',
-  obstacle_trash_bag_image: '../images/game/trash_bag_01.png',
-  obstacle_cctv_image: '../images/game/cctv.png',
+  player_run_01_image: './images/game/player_motion/player_run_01.png',
+  player_run_02_image: './images/game/player_motion/player_run_02.png',
+  player_jump_image: './images/game/player_motion/player_jump.png',
+  player_duck_01_image: './images/game/player_motion/player_duck_01.png',
+  player_duck_02_image: './images/game/player_motion/player_duck_02.png',
+  player_crash_image: './images/game/player_motion/player_crash.png',
+  background_image: './images/game/background.png',
+  ground_image: './images/game/ground.png',
+  obstacle_trash_bag_image: './images/game/trash_bag_01.png',
+  obstacle_cctv_image: './images/game/cctv.png',
   game_over_image: './images/game/game_over.png',
 });
 
