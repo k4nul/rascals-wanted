@@ -5,7 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rascals Wanted Game</title>
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/game.css" />
     <script src="./js/game.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <main class="game-page">
+      <div class="game-wrapper">
+        <div class="game-header">
+          <h1 class="game-title">입단 테스트</h1>
+          <p class="game-subtitle">과연 당신은 악당이 될 자격이 있을까요?</p>
+        </div>
+
+        <div class="game-container" id="game-container">
+          <div class="score-board">
+            <div class="score-item">
+              <span class="score-label">SCORE</span>
+              <span class="score-value" id="score-display">0</span>
+            </div>
+            <div class="score-item best">
+              <span class="score-label">BEST</span>
+              <span class="score-value" id="high-score-display">0</span>
+            </div>
+          </div>
+
+          <canvas id="rascals-game-canvas" width="800" height="200"></canvas>
+
+          <div class="game-ui-overlay" id="game-ui-overlay">
+            <div class="start-screen" id="start-screen">
+              <div class="start-prompt">
+                <span class="key-hint">SPACE</span>
+                <span>또는</span>
+                <span class="key-hint">↑</span>
+                <span>를 눌러 시작</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-controls-hint">
+          <span>점프: <kbd>SPACE</kbd> / <kbd>↑</kbd></span>
+          <span>숙이기: <kbd>↓</kbd></span>
+          <span>재시작: <kbd>R</kbd></span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-brand">RASCALS WANTED</span>
+        <span class="footer-copy">© 2025 Rascals Wanted. All rights reserved.</span>
+        <nav class="footer-nav">
+          <a href="./index.html">HOME</a>
+          <a href="./team.html">TEAM</a>
+          <a href="./game.html">GAME</a>
+          <a href="./form.html">APPLY</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
 </html>
