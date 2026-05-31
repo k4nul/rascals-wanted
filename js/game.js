@@ -1019,11 +1019,11 @@ class DistanceMeter {
    * @param {number} distance_ran
    * @returns {void}
    */
-  update(distance_ran) {
+  update(score) {
     // TODO: 이동 거리를 점수로 변환하고 최고 점수를 갱신한다. 반환값 없음.
-    this.distance_ran = distance_ran;
-    if (distance_ran > this.distance_ran) {
-      this.distance_ran = distance_ran;
+    this.score = score;
+    if (this.score > this.high_score) {
+      this.high_score = this.score;
     }
   }
 
