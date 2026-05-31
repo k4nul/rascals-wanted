@@ -119,6 +119,11 @@ const rascals_obstacle_configs = Object.freeze([
  */
 async function create_rascals_game(canvas_id, asset_paths = rascals_asset_paths) {
   // TODO: canvas_id로 canvas를 찾고 이미지를 미리 로드한 뒤 RascalsRunner를 초기화한다. 반환값: 초기화된 RascalsRunner 인스턴스를 담은 Promise.
+  const canvas = find_canvas_by_id(canvas_id);
+  const loaded_images = await load_all_images(asset_paths);
+  const runner = create_rascals_runner(canvas, loaded_images);
+  runner.init();
+  return runner;
 }
 
 /**
@@ -128,6 +133,7 @@ async function create_rascals_game(canvas_id, asset_paths = rascals_asset_paths)
  */
 function create_rascals_runner(canvas, loaded_images) {
   // TODO: canvas와 로드된 이미지 객체로 RascalsRunner를 생성한다. 반환값: RascalsRunner 인스턴스.
+  return new RascalsRunner(canvas, loaded_images);
 }
 
 /**
@@ -136,6 +142,10 @@ function create_rascals_runner(canvas, loaded_images) {
  */
 function find_canvas_by_id(canvas_id) {
   // TODO: canvas_id에 해당하는 canvas 요소를 찾고 유효성을 검사한다. 반환값: HTMLCanvasElement.
+  const canvas = document.getElementById(canvas_id);
+  if (!canvas) throw new Error(`Canvas with id "${canvas_id}" not found`);
+  if (!(canvas instanceof HTMLCanvasElement)) throw new Error(`Element "${canvas_id}" is not a canvas`);
+  return canvas;
 }
 
 /**
@@ -144,6 +154,13 @@ function find_canvas_by_id(canvas_id) {
  */
 async function load_all_images(asset_paths) {
   // TODO: asset_paths의 모든 이미지를 병렬로 미리 로드한다. 반환값: 이미지 키와 HTMLImageElement를 담은 Promise.
+  const entries = Object.entries(asset_paths);
+  const results = await Promise.all(
+    entries.map(([key, path]) =>
+      load_single_image(path).then(img => [key, img])
+    )
+  );
+  return Object.fromEntries(results);
 }
 
 /**
@@ -152,6 +169,16 @@ async function load_all_images(asset_paths) {
  */
 function load_single_image(image_path) {
   // TODO: image_path의 이미지를 한 번만 로드한다. 반환값: 로드 완료된 HTMLImageElement를 담은 Promise.
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => {
+      // 이미지 로드 실패 시 빈 이미지로 대체
+      console.warn(`Failed to load image: ${image_path}`);
+      resolve(img);
+    };
+    img.src = image_path;
+  });
 }
 
 class FrameFileAnimator {
@@ -172,6 +199,12 @@ class FrameFileAnimator {
    */
   update(delta_ms) {
     // TODO: delta_ms를 누적해 ms_per_frame이 지나면 다음 이미지 키로 이동한다. 반환값 없음.
+    this.elapsed_ms += delta_ms;
+    if (this.elapsed_ms >= this.animation_config.ms_per_frame) {
+      this.elapsed_ms -= this.animation_config.ms_per_frame;
+      this.current_frame_index =
+        (this.current_frame_index + 1) % this.animation_config.image_keys.length;
+    }
   }
 
   /**
@@ -180,6 +213,10 @@ class FrameFileAnimator {
    */
   change_animation(animation_config) {
     // TODO: 현재 애니메이션 설정을 교체하고 프레임 진행 상태를 초기화한다. 반환값 없음.
+    if (this.animation_config === animation_config) return;
+    this.animation_config = animation_config;
+    this.current_frame_index = 0;
+    this.elapsed_ms = 0;
   }
 
   /**
@@ -187,6 +224,7 @@ class FrameFileAnimator {
    */
   get_current_image_key() {
     // TODO: 현재 프레임 인덱스에 해당하는 이미지 키를 가져온다. 반환값: 이미지 키 문자열.
+    return this.animation_config.image_keys[this.current_frame_index];
   }
 
   /**
@@ -194,6 +232,8 @@ class FrameFileAnimator {
    */
   reset() {
     // TODO: 현재 프레임 인덱스와 누적 시간을 초기값으로 되돌린다. 반환값 없음.
+    this.current_frame_index = 0;
+    this.elapsed_ms = 0;
   }
 }
 
@@ -225,6 +265,8 @@ class RascalsRunner {
    */
   init() {
     // TODO: 입력 이벤트를 바인딩하고 초기 화면을 그린다. 반환값 없음.
+    this.bind_input_events();
+    this.draw_game_screen();
   }
 
   /**
@@ -232,6 +274,15 @@ class RascalsRunner {
    */
   bind_input_events() {
     // TODO: 키보드와 포인터 이벤트를 게임 조작 함수에 연결한다. 반환값 없음.
+    this._on_key_down = (e) => this.handle_key_down(e);
+    this._on_key_up = (e) => this.handle_key_up(e);
+    this._on_pointer_down = (e) => this.handle_pointer_down(e);
+    this._on_pointer_up = (e) => this.handle_pointer_up(e);
+
+    document.addEventListener('keydown', this._on_key_down);
+    document.addEventListener('keyup', this._on_key_up);
+    this.canvas.addEventListener('pointerdown', this._on_pointer_down);
+    this.canvas.addEventListener('pointerup', this._on_pointer_up);
   }
 
   /**
@@ -239,6 +290,16 @@ class RascalsRunner {
    */
   start_game() {
     // TODO: 게임 실행 상태를 켜고 requestAnimationFrame 루프를 시작한다. 반환값 없음.
+    if (this.is_running) return;
+    this.is_running = true;
+    this.is_game_over = false;
+    this.last_time_ms = performance.now();
+
+    // start-screen 숨기기
+    const start_screen = document.getElementById('start-screen');
+    if (start_screen) start_screen.style.display = 'none';
+
+    this._raf_id = requestAnimationFrame((t) => this.run_game_loop(t));
   }
 
   /**
@@ -246,6 +307,20 @@ class RascalsRunner {
    */
   restart_game() {
     // TODO: 플레이어, 배경, 장애물, 점수, 속도를 초기화하고 게임을 다시 시작한다. 반환값 없음.
+    if (this._raf_id) cancelAnimationFrame(this._raf_id);
+
+    this.player.reset();
+    this.stage.reset();
+    this.distance_meter.reset();
+    this.game_over_panel.hide();
+
+    this.current_speed = rascals_game_config.initial_speed;
+    this.distance_ran = 0;
+    this.is_game_over = false;
+    this.is_running = true;
+    this.last_time_ms = performance.now();
+
+    this._raf_id = requestAnimationFrame((t) => this.run_game_loop(t));
   }
 
   /**
@@ -254,6 +329,20 @@ class RascalsRunner {
    */
   run_game_loop(current_time_ms) {
     // TODO: 현재 시간으로 delta_ms를 계산하고 업데이트와 렌더링을 한 번 수행한다. 반환값 없음.
+    if (!this.is_running) return;
+
+    const delta_ms = Math.min(current_time_ms - this.last_time_ms, 50);
+    this.last_time_ms = current_time_ms;
+
+    if (!this.is_game_over && !this.is_paused) {
+      this.update_game_state(delta_ms);
+    }
+
+    this.draw_game_screen();
+
+    if (!this.is_game_over) {
+      this._raf_id = requestAnimationFrame((t) => this.run_game_loop(t));
+    }
   }
 
   /**
@@ -262,6 +351,21 @@ class RascalsRunner {
    */
   update_game_state(delta_ms) {
     // TODO: 플레이어, 스테이지, 점수, 속도, 충돌 상태를 갱신한다. 반환값 없음.
+    this.update_speed(delta_ms);
+    this.update_distance(delta_ms);
+    this.player.update(delta_ms);
+    this.stage.update(delta_ms, this.current_speed, this.distance_ran);
+
+    if (this.has_player_collision()) {
+      this.handle_game_over();
+    }
+  }
+
+  draw_game_screen() {
+    this.clear_canvas();
+    this.stage.draw(this.ctx);
+    this.player.draw(this.ctx);
+    this.game_over_panel.draw(this.ctx);
   }
 
   /**
@@ -269,6 +373,10 @@ class RascalsRunner {
    */
   draw_game_screen() {
     // TODO: canvas를 지우고 배경, 장애물, 플레이어, 점수, 게임오버 UI를 순서대로 그린다. 반환값 없음.
+    this.clear_canvas();
+    this.stage.draw(this.ctx);
+    this.player.draw(this.ctx);
+    this.game_over_panel.draw(this.ctx);
   }
 
   /**
@@ -276,6 +384,7 @@ class RascalsRunner {
    */
   clear_canvas() {
     // TODO: canvas 전체 영역을 지운다. 반환값 없음.
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
   /**
@@ -284,6 +393,10 @@ class RascalsRunner {
    */
   update_speed(delta_ms) {
     // TODO: delta_ms 기준으로 현재 속도를 증가시키되 최대 속도를 넘지 않게 한다. 반환값 없음.
+    this.current_speed = Math.min(
+      this.current_speed + rascals_game_config.acceleration * delta_ms,
+      rascals_game_config.max_speed
+    );
   }
 
   /**
@@ -292,6 +405,15 @@ class RascalsRunner {
    */
   update_distance(delta_ms) {
     // TODO: 현재 속도와 delta_ms로 이동 거리를 계산하고 점수판에 반영한다. 반환값 없음.
+    this.distance_ran += this.current_speed * delta_ms * 0.1;
+    const score = Math.floor(this.distance_ran * rascals_game_config.score_multiplier);
+    this.distance_meter.update(score);
+
+    // DOM 점수판 업데이트
+    const score_el = document.getElementById('score-display');
+    const high_el = document.getElementById('high-score-display');
+    if (score_el) score_el.textContent = String(score).padStart(4, '0');
+    if (high_el) high_el.textContent = String(this.distance_meter.high_score).padStart(4, '0');
   }
 
   /**
@@ -299,6 +421,9 @@ class RascalsRunner {
    */
   has_player_collision() {
     // TODO: 플레이어 충돌 박스와 첫 번째 장애물 충돌 박스를 비교한다. 반환값: 충돌 여부.
+    const first_obstacle = this.stage.get_first_obstacle();
+    if (!first_obstacle) return false;
+    return CollisionUtils.has_player_obstacle_collision(this.player, first_obstacle);
   }
 
   /**
@@ -306,6 +431,11 @@ class RascalsRunner {
    */
   handle_game_over() {
     // TODO: 게임오버 상태로 전환하고 플레이어 충돌 이미지와 게임오버 UI를 표시한다. 반환값 없음.
+    this.is_game_over = true;
+    this.is_running = false;
+    this.player.set_crashed();
+    this.game_over_panel.show();
+    this.draw_game_screen();
   }
 
   /**
@@ -314,6 +444,27 @@ class RascalsRunner {
    */
   handle_key_down(event) {
     // TODO: Space, ArrowUp, ArrowDown, R 입력을 현재 게임 상태에 맞게 처리한다. 반환값 없음.
+    if (event.code === 'Space' || event.code === 'ArrowUp') {
+      event.preventDefault();
+      if (!this.is_running && !this.is_game_over) {
+        this.start_game();
+      } else if (this.is_game_over) {
+        this.restart_game();
+      } else {
+        this.player.start_jump();
+      }
+    }
+
+    if (event.code === 'ArrowDown') {
+      event.preventDefault();
+      if (this.is_running && !this.is_game_over) {
+        this.player.set_ducking(true);
+      }
+    }
+
+    if (event.code === 'KeyR') {
+      if (this.is_game_over) this.restart_game();
+    }
   }
 
   /**
@@ -322,6 +473,12 @@ class RascalsRunner {
    */
   handle_key_up(event) {
     // TODO: 키 입력 해제 시 점프 유지나 숙이기 상태를 해제한다. 반환값 없음.
+    if (event.code === 'ArrowDown') {
+      this.player.set_ducking(false);
+    }
+    if (event.code === 'Space' || event.code === 'ArrowUp') {
+      this.player.end_jump();
+    }
   }
 
   /**
@@ -330,6 +487,14 @@ class RascalsRunner {
    */
   handle_pointer_down(event) {
     // TODO: 모바일 터치나 마우스 클릭으로 시작, 점프, 재시작을 처리한다. 반환값 없음.
+    event.preventDefault();
+    if (!this.is_running && !this.is_game_over) {
+      this.start_game();
+    } else if (this.is_game_over) {
+      this.restart_game();
+    } else {
+      this.player.start_jump();
+    }
   }
 
   /**
@@ -338,6 +503,7 @@ class RascalsRunner {
    */
   handle_pointer_up(event) {
     // TODO: 포인터 입력이 끝나면 필요한 입력 상태를 해제한다. 반환값 없음.
+    this.player.end_jump();
   }
 }
 
@@ -368,6 +534,10 @@ class RascalPlayer {
    */
   update(delta_ms) {
     // TODO: 현재 상태에 맞춰 위치와 이미지 프레임을 갱신한다. 반환값 없음.
+    if (this.is_crashed) return;
+    this.update_vertical_position(delta_ms);
+    this.update_animation_state();
+    this.frame_animator.update(delta_ms);
   }
 
   /**
@@ -375,6 +545,10 @@ class RascalPlayer {
    */
   start_jump() {
     // TODO: 바닥에 있을 때 점프 속도를 설정하고 점프 상태로 전환한다. 반환값 없음.
+    if (!this.is_on_ground() || this.is_crashed) return;
+    this.jump_velocity = rascals_game_config.jump_velocity;
+    this.is_jumping = true;
+    this.is_ducking = false;
   }
 
   /**
@@ -382,6 +556,9 @@ class RascalPlayer {
    */
   end_jump() {
     // TODO: 점프 유지 입력을 해제하고 상승 중인 점프 속도를 조정한다. 반환값 없음.
+    if (this.is_jumping && this.jump_velocity < 0) {
+      this.jump_velocity *= 0.5;
+    }
   }
 
   /**
@@ -390,6 +567,17 @@ class RascalPlayer {
    */
   set_ducking(is_ducking) {
     // TODO: 숙이기 상태에 따라 플레이어 크기와 애니메이션을 변경한다. 반환값 없음.
+    if (this.is_jumping || this.is_crashed) return;
+    this.is_ducking = is_ducking;
+    if (is_ducking) {
+      this.width = rascals_game_config.duck_width;
+      this.height = rascals_game_config.duck_height;
+      this.y = this.ground_y - this.height;
+    } else {
+      this.width = rascals_game_config.player_width;
+      this.height = rascals_game_config.player_height;
+      this.y = this.ground_y - this.height;
+    }
   }
 
   /**
@@ -397,6 +585,9 @@ class RascalPlayer {
    */
   set_crashed() {
     // TODO: 충돌 상태로 전환하고 crash 이미지를 사용하도록 설정한다. 반환값 없음.
+    this.is_crashed = true;
+    this.current_state = 'crashed';
+    this.frame_animator.change_animation(rascals_player_animations.crashed);
   }
 
   /**
@@ -405,6 +596,17 @@ class RascalPlayer {
    */
   update_vertical_position(delta_ms) {
     // TODO: 중력과 점프 속도를 적용해 플레이어 y좌표를 갱신한다. 반환값 없음.
+    if (!this.is_on_ground() || this.is_jumping) {
+      this.jump_velocity += rascals_game_config.gravity;
+      this.y += this.jump_velocity;
+
+      const ground_limit = this.ground_y - this.height;
+      if (this.y >= ground_limit) {
+        this.y = ground_limit;
+        this.jump_velocity = 0;
+        this.is_jumping = false;
+      }
+    }
   }
 
   /**
@@ -412,6 +614,16 @@ class RascalPlayer {
    */
   update_animation_state() {
     // TODO: running, jumping, ducking, crashed 중 현재 상태에 맞는 애니메이션을 선택한다. 반환값 없음.
+    if (this.is_crashed) {
+      this.current_state = 'crashed';
+    } else if (this.is_jumping) {
+      this.current_state = 'jumping';
+    } else if (this.is_ducking) {
+      this.current_state = 'ducking';
+    } else {
+      this.current_state = 'running';
+    }
+    this.frame_animator.change_animation(rascals_player_animations[this.current_state]);
   }
 
   /**
@@ -419,6 +631,7 @@ class RascalPlayer {
    */
   get_current_image_key() {
     // TODO: 현재 플레이어 상태와 프레임 인덱스에 맞는 이미지 키를 가져온다. 반환값: 이미지 키 문자열.
+    return this.frame_animator.get_current_image_key();
   }
 
   /**
@@ -427,6 +640,15 @@ class RascalPlayer {
    */
   draw(ctx) {
     // TODO: 현재 이미지 키에 해당하는 이미지를 플레이어 좌표에 그린다. 반환값 없음.
+    const image_key = this.get_current_image_key();
+    const img = this.loaded_images[image_key];
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, this.x, this.y, this.width, this.height);
+    } else {
+      // 이미지 없을 때 fallback 사각형
+      ctx.fillStyle = '#ff2d78';
+      ctx.fillRect(this.x, this.y, this.width, this.height);
+    }
   }
 
   /**
@@ -434,6 +656,15 @@ class RascalPlayer {
    */
   get_collision_box() {
     // TODO: 현재 자세에 맞는 충돌 판정용 사각형을 계산한다. 반환값: CollisionBox 객체.
+    const padding_x = Math.floor(this.width * 0.15);
+    const padding_top = Math.floor(this.height * 0.1);
+    const padding_bottom = Math.floor(this.height * 0.05);
+    return {
+      x: this.x + padding_x,
+      y: this.y + padding_top,
+      width: this.width - padding_x * 2,
+      height: this.height - padding_top - padding_bottom,
+    };
   }
 
   /**
@@ -441,6 +672,7 @@ class RascalPlayer {
    */
   is_on_ground() {
     // TODO: 플레이어가 바닥에 닿아 있는지 검사한다. 반환값: 바닥 접촉 여부.
+    return this.y >= this.ground_y - this.height;
   }
 
   /**
@@ -448,6 +680,16 @@ class RascalPlayer {
    */
   reset() {
     // TODO: 위치, 점프, 숙이기, 충돌, 애니메이션 상태를 초기값으로 되돌린다. 반환값 없음.
+    this.x = rascals_game_config.player_x;
+    this.width = rascals_game_config.player_width;
+    this.height = rascals_game_config.player_height;
+    this.y = this.ground_y - this.height;
+    this.jump_velocity = 0;
+    this.is_jumping = false;
+    this.is_ducking = false;
+    this.is_crashed = false;
+    this.current_state = 'running';
+    this.frame_animator = new FrameFileAnimator(rascals_player_animations.running);
   }
 }
 
@@ -473,6 +715,11 @@ class RascalsStage {
    */
   update(delta_ms, speed, distance) {
     // TODO: 배경, 지면, 장애물 이동과 새 장애물 생성을 처리한다. 반환값 없음.
+    this.background_layer.update(delta_ms, speed);
+    this.ground_layer.update(delta_ms, speed);
+    this.update_obstacles(delta_ms, speed);
+    this.add_obstacle_if_needed(speed, distance);
+    this.remove_off_screen_obstacles();
   }
 
   /**
@@ -481,6 +728,9 @@ class RascalsStage {
    */
   draw(ctx) {
     // TODO: 배경, 지면, 장애물을 순서대로 그린다. 반환값 없음.
+    this.background_layer.draw(ctx);
+    this.ground_layer.draw(ctx);
+    this.obstacles.forEach(o => o.draw(ctx));
   }
 
   /**
@@ -490,6 +740,24 @@ class RascalsStage {
    */
   add_obstacle_if_needed(speed, distance) {
     // TODO: 마지막 장애물 간격과 속도를 기준으로 새 장애물을 생성한다. 반환값 없음.
+    this.obstacle_timer_ms += speed;
+
+    if (this.obstacle_timer_ms < this._next_obstacle_gap) return;
+
+    // 처음 300거리는 장애물 없음
+    if (distance < 300) {
+      this.obstacle_timer_ms = 0;
+      return;
+    }
+
+    const config = this.get_random_obstacle_config();
+    const start_x = rascals_game_config.canvas_width + 20;
+    this.obstacles.push(new Obstacle(config, this.loaded_images, start_x));
+
+    this.obstacle_timer_ms = 0;
+    // 속도에 따라 간격 조정
+    const base_gap = config.min_gap;
+    this._next_obstacle_gap = base_gap + Math.random() * 200 + (13 - speed) * 30;
   }
 
   /**
@@ -499,6 +767,7 @@ class RascalsStage {
    */
   update_obstacles(delta_ms, speed) {
     // TODO: 모든 장애물의 위치와 프레임을 갱신한다. 반환값 없음.
+    this.obstacles.forEach(o => o.update(delta_ms, speed));
   }
 
   /**
@@ -506,6 +775,7 @@ class RascalsStage {
    */
   remove_off_screen_obstacles() {
     // TODO: 화면 밖으로 나간 장애물을 obstacles 배열에서 제거한다. 반환값 없음.
+    this.obstacles = this.obstacles.filter(o => !o.is_off_screen());
   }
 
   /**
@@ -513,6 +783,7 @@ class RascalsStage {
    */
   get_first_obstacle() {
     // TODO: 충돌 검사 대상이 되는 가장 앞 장애물을 가져온다. 반환값: Obstacle 인스턴스.
+    return this.obstacles.length > 0 ? this.obstacles[0] : null;
   }
 
   /**
@@ -520,6 +791,8 @@ class RascalsStage {
    */
   get_random_obstacle_config() {
     // TODO: 현재 난이도에 사용할 장애물 설정을 선택한다. 반환값: ObstacleConfig 객체.
+    const idx = Math.floor(Math.random() * rascals_obstacle_configs.length);
+    return rascals_obstacle_configs[idx];
   }
 
   /**
@@ -527,6 +800,11 @@ class RascalsStage {
    */
   reset() {
     // TODO: 배경, 지면, 장애물 배열과 생성 타이머를 초기화한다. 반환값 없음.
+    this.background_layer.reset();
+    this.ground_layer.reset();
+    this.obstacles = [];
+    this.obstacle_timer_ms = 0;
+    this._next_obstacle_gap = 800;
   }
 }
 
@@ -548,6 +826,18 @@ class BackgroundLayer {
    */
   update(delta_ms, speed) {
     // TODO: 배경이 천천히 반복 스크롤되도록 x좌표를 갱신한다. 반환값 없음.
+    // 배경은 메인 속도의 30%로 스크롤
+    this.x -= speed * 0.3;
+    const img = this.loaded_images['background_image'];
+    if (img && img.naturalWidth > 0) {
+      if (this.x <= -img.naturalWidth) {
+        this.x += img.naturalWidth;
+      }
+    } else {
+      if (this.x <= -rascals_game_config.canvas_width) {
+        this.x += rascals_game_config.canvas_width;
+      }
+    }
   }
 
   /**
@@ -556,6 +846,22 @@ class BackgroundLayer {
    */
   draw(ctx) {
     // TODO: background_image를 canvas 너비에 맞춰 반복해서 그린다. 반환값 없음.
+    const img = this.loaded_images['background_image'];
+    const cw = rascals_game_config.canvas_width;
+    const ch = rascals_game_config.canvas_height;
+
+    if (img && img.complete && img.naturalWidth > 0) {
+      const iw = img.naturalWidth;
+      let draw_x = this.x % iw;
+      if (draw_x > 0) draw_x -= iw;
+      while (draw_x < cw) {
+        ctx.drawImage(img, draw_x, 0, iw, ch);
+        draw_x += iw;
+      }
+    } else {
+      ctx.fillStyle = '#0a0a0a';
+      ctx.fillRect(0, 0, cw, ch);
+    }
   }
 
   /**
@@ -563,6 +869,7 @@ class BackgroundLayer {
    */
   reset() {
     // TODO: 배경 스크롤 위치를 초기값으로 되돌린다. 반환값 없음.
+    this.x = 0;
   }
 }
 
@@ -585,6 +892,12 @@ class GroundLayer {
    */
   update(delta_ms, speed) {
     // TODO: 속도에 맞춰 지면 이미지를 왼쪽으로 이동시킨다. 반환값 없음.
+    this.x -= speed;
+    const img = this.loaded_images['ground_image'];
+    const tile_width = (img && img.naturalWidth > 0) ? img.naturalWidth : rascals_game_config.canvas_width;
+    if (this.x <= -tile_width) {
+      this.x += tile_width;
+    }
   }
 
   /**
@@ -593,6 +906,23 @@ class GroundLayer {
    */
   draw(ctx) {
     // TODO: ground_image를 끊김 없이 반복해서 그린다. 반환값 없음.
+    const img = this.loaded_images['ground_image'];
+    const cw = rascals_game_config.canvas_width;
+    const ch = rascals_game_config.canvas_height;
+    const ground_h = ch - this.y;
+
+    if (img && img.complete && img.naturalWidth > 0) {
+      const iw = img.naturalWidth;
+      let draw_x = this.x % iw;
+      if (draw_x > 0) draw_x -= iw;
+      while (draw_x < cw) {
+        ctx.drawImage(img, draw_x, this.y, iw, ground_h);
+        draw_x += iw;
+      }
+    } else {
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(0, this.y, cw, ground_h);
+    }
   }
 
   /**
@@ -600,6 +930,7 @@ class GroundLayer {
    */
   reset() {
     // TODO: 지면 스크롤 위치를 초기값으로 되돌린다. 반환값 없음.
+    this.x = 0;
   }
 }
 
@@ -631,6 +962,8 @@ class Obstacle {
    */
   update(delta_ms, speed) {
     // TODO: 장애물을 왼쪽으로 이동시키고 애니메이션 프레임을 갱신한다. 반환값 없음.
+    this.x -= speed + this.obstacle_config.speed_offset;
+    this.frame_animator.update(delta_ms);
   }
 
   /**
@@ -639,6 +972,14 @@ class Obstacle {
    */
   draw(ctx) {
     // TODO: 현재 장애물 이미지 키에 해당하는 이미지를 장애물 좌표에 그린다. 반환값 없음.
+    const image_key = this.frame_animator.get_current_image_key();
+    const img = this.loaded_images[image_key];
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, this.x, this.y, this.width, this.height);
+    } else {
+      ctx.fillStyle = '#39ff14';
+      ctx.fillRect(this.x, this.y, this.width, this.height);
+    }
   }
 
   /**
@@ -646,6 +987,13 @@ class Obstacle {
    */
   get_collision_box() {
     // TODO: 장애물의 충돌 판정용 사각형을 계산한다. 반환값: CollisionBox 객체.
+    const padding = Math.floor(this.width * 0.1);
+    return {
+      x: this.x + padding,
+      y: this.y + padding,
+      width: this.width - padding * 2,
+      height: this.height - padding * 2,
+    };
   }
 
   /**
@@ -653,6 +1001,7 @@ class Obstacle {
    */
   is_off_screen() {
     // TODO: 장애물이 canvas 왼쪽 밖으로 완전히 나갔는지 확인한다. 반환값: 화면 밖 여부.
+    return this.x + this.width < 0;
   }
 }
 
@@ -672,6 +1021,10 @@ class DistanceMeter {
    */
   update(distance_ran) {
     // TODO: 이동 거리를 점수로 변환하고 최고 점수를 갱신한다. 반환값 없음.
+    this.distance_ran = distance_ran;
+    if (distance_ran > this.distance_ran) {
+      this.distance_ran = distance_ran;
+    }
   }
 
   /**
@@ -687,6 +1040,7 @@ class DistanceMeter {
    */
   reset() {
     // TODO: 현재 점수 표시값을 초기화한다. 반환값 없음.
+    this.score = 0;
   }
 }
 
@@ -706,6 +1060,7 @@ class GameOverPanel {
    */
   show() {
     // TODO: 게임오버 패널을 표시 상태로 바꾼다. 반환값 없음.
+    this.is_visible = true;
   }
 
   /**
@@ -713,6 +1068,7 @@ class GameOverPanel {
    */
   hide() {
     // TODO: 게임오버 패널을 숨김 상태로 바꾼다. 반환값 없음.
+    this.is_visible = false;
   }
 
   /**
@@ -721,6 +1077,31 @@ class GameOverPanel {
    */
   draw(ctx) {
     // TODO: 표시 상태일 때 game_over_image를 canvas 중앙에 그린다. 반환값 없음.
+    if (!this.is_visible) return;
+
+    const cw = rascals_game_config.canvas_width;
+    const ch = rascals_game_config.canvas_height;
+    const img = this.loaded_images['game_over_image'];
+
+    if (img && img.complete && img.naturalWidth > 0) {
+      const draw_w = img.naturalWidth;
+      const draw_h = img.naturalHeight;
+      const draw_x = (cw - draw_w) / 2;
+      const draw_y = (ch - draw_h) / 2 - 10;
+      ctx.drawImage(img, draw_x, draw_y, draw_w, draw_h);
+    } else {
+      // fallback 텍스트
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = '#ff2d78';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('GAME OVER', cw / 2, ch / 2 - 10);
+      ctx.fillStyle = '#e8e8e8';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('SPACE 또는 R 로 재시작', cw / 2, ch / 2 + 20);
+      ctx.textAlign = 'left';
+    }
   }
 }
 
@@ -732,6 +1113,12 @@ class CollisionUtils {
    */
   static has_box_collision(first_box, second_box) {
     // TODO: 두 사각형의 영역이 겹치는지 검사한다. 반환값: 충돌 여부.
+    return (
+      first_box.x < second_box.x + second_box.width &&
+      first_box.x + first_box.width > second_box.x &&
+      first_box.y < second_box.y + second_box.height &&
+      first_box.y + first_box.height > second_box.y
+    );
   }
 
   /**
@@ -741,5 +1128,11 @@ class CollisionUtils {
    */
   static has_player_obstacle_collision(player, obstacle) {
     // TODO: player와 obstacle의 충돌 박스를 가져와 충돌 여부를 검사한다. 반환값: 충돌 여부.
+    const player_box = player.get_collision_box();
+    const obstacle_box = obstacle.get_collision_box();
+    return CollisionUtils.has_box_collision(player_box, obstacle_box);
   }
 }
+document.addEventListener('DOMContentLoaded', () => {
+  create_rascals_game('rascals-game-canvas')
+});
