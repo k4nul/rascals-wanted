@@ -105,7 +105,7 @@ const rascals_obstacle_configs = Object.freeze([
     image_keys: Object.freeze(['obstacle_cctv_image']),
     width: 48,
     height: 54,
-    y_offset: -18,
+    y_offset: -45,
     min_gap: 170,
     speed_offset: 0,
     ms_per_frame: 1000 / 60,
