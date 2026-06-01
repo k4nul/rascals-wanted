@@ -48,25 +48,27 @@ const rascals_asset_paths = Object.freeze({
   player_crash_image: './images/game/player_motion/player_crash.png',
   background_image: './images/game/background.png',
   ground_image: './images/game/ground.png',
-  obstacle_trash_bag_image: './images/game/trash_bag_01.png',
-  obstacle_cctv_image: './images/game/cctv.png',
+  obstacle_low_trash_bag_image: './images/game/trash_bag_01.png',
+  obstacle_high_trash_bag_image: './images/game/trash_bag_02.png',
+  obstacle_low_cctv_image: './images/game/cctv.png',
+  obstacle_high_cctv_image: './images/game/cctv.png',
   game_over_image: './images/game/game_over.png',
 });
 
 const rascals_game_config = Object.freeze({
   canvas_width: 800,
   canvas_height: 200,
-  ground_y: 156,
+  ground_y: 170,
   initial_speed: 6,
   max_speed: 13,
   acceleration: 0.00045,
   gravity: 0.65,
   jump_velocity: -12,
-  player_x: 64,
-  player_width: 48,
-  player_height: 56,
+  player_x: 80,
+  player_width: 52,
+  player_height: 65,
   duck_width: 64,
-  duck_height: 42,
+  duck_height: 60,
   score_multiplier: 0.025,
 });
 
@@ -91,8 +93,8 @@ const rascals_player_animations = Object.freeze({
 
 const rascals_obstacle_configs = Object.freeze([
   Object.freeze({
-    type_key: 'trash_bag',
-    image_keys: Object.freeze(['obstacle_trash_bag_image']),
+    type_key: 'low_trash_bag',
+    image_keys: Object.freeze(['obstacle_low_trash_bag_image']),
     width: 42,
     height: 42,
     y_offset: 0,
@@ -101,15 +103,35 @@ const rascals_obstacle_configs = Object.freeze([
     ms_per_frame: 1000 / 60,
   }),
   Object.freeze({
-    type_key: 'cctv',
-    image_keys: Object.freeze(['obstacle_cctv_image']),
+    type_key: 'high_trash_bag',
+    image_keys: Object.freeze(['obstacle_high_trash_bag_image']),
+    width: 60,
+    height: 60,
+    y_offset: 0,
+    min_gap: 140,
+    speed_offset: 0,
+    ms_per_frame: 1000 / 60,
+  }),
+  Object.freeze({
+    type_key: 'low_cctv',
+    image_keys: Object.freeze(['obstacle_low_cctv_image']),
+    width: 48,
+    height: 54,
+    y_offset: -20,
+    min_gap: 170,
+    speed_offset: 0,
+    ms_per_frame: 1000 / 60,
+  }),
+  Object.freeze({
+    type_key: 'high_cctv',
+    image_keys: Object.freeze(['obstacle_high_cctv_image']),
     width: 48,
     height: 54,
     y_offset: -45,
     min_gap: 170,
     speed_offset: 0,
     ms_per_frame: 1000 / 60,
-  }),
+  }),  
 ]);
 
 /**
@@ -516,10 +538,10 @@ class RascalPlayer {
     // TODO: 플레이어 위치, 크기, 점프 상태, 애니메이터를 초기화한다. 반환값 없음.
     this.loaded_images = loaded_images;
     this.x = rascals_game_config.player_x;
-    this.y = rascals_game_config.ground_y - rascals_game_config.player_height;
+    this.y = rascals_game_config.ground_y - rascals_game_config.player_height + 15;
     this.width = rascals_game_config.player_width;
     this.height = rascals_game_config.player_height;
-    this.ground_y = rascals_game_config.ground_y;
+    this.ground_y = rascals_game_config.ground_y + 15;
     this.jump_velocity = 0;
     this.is_jumping = false;
     this.is_ducking = false;
@@ -587,6 +609,7 @@ class RascalPlayer {
     // TODO: 충돌 상태로 전환하고 crash 이미지를 사용하도록 설정한다. 반환값 없음.
     this.is_crashed = true;
     this.current_state = 'crashed';
+    this.y = this.ground_y - this.height + 10;
     this.frame_animator.change_animation(rascals_player_animations.crashed);
   }
 
@@ -946,7 +969,7 @@ class Obstacle {
     this.obstacle_config = obstacle_config;
     this.loaded_images = loaded_images;
     this.x = start_x;
-    this.y = rascals_game_config.ground_y - obstacle_config.height + obstacle_config.y_offset;
+    this.y = rascals_game_config.ground_y - obstacle_config.height + obstacle_config.y_offset + 10;
     this.width = obstacle_config.width;
     this.height = obstacle_config.height;
     this.frame_animator = new FrameFileAnimator({
