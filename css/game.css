@@ -2,8 +2,13 @@
     box-sizing: border-box;
 }
 
+html,
 body {
     margin: 0;
+    overflow-x: hidden;
+}
+
+body {
     background: #03050a;
     color: #ffffff;
 }
@@ -12,14 +17,14 @@ body {
     min-height: calc(100vh - 80px);
     padding: 48px 20px 28px;
     background:
-    linear-gradient(rgba(3, 5, 10, 0.88), rgba(3, 5, 10, 0.95)),
-    url("../images/game/graffiti_1.png") left top / 520px auto no-repeat,
-    url("../images/game/graffiti_2.png") right bottom / 520px auto no-repeat,
-    #03050a;
+        linear-gradient(rgba(3, 5, 10, 0.88), rgba(3, 5, 10, 0.95)),
+        #03050a;
+    overflow-x: hidden;
 }
 
 .game-wrapper {
     width: min(100%, 1280px);
+    max-width: 100%;
     margin: 0 auto;
     text-align: center;
 }
@@ -45,14 +50,16 @@ body {
 .game-container {
     position: relative;
     width: min(100%, 1240px);
+    max-width: 100%;
     margin: 0 auto;
     padding: 26px 32px 32px;
     border: 1px solid rgba(255, 0, 130, 0.85);
     border-radius: 14px;
     background: rgba(3, 5, 10, 0.9);
     box-shadow:
-    0 0 10px rgba(255, 0, 130, 0.25),
-    0 0 16px rgba(0, 180, 255, 0.15);
+        0 0 10px rgba(255, 0, 130, 0.25),
+        0 0 16px rgba(0, 180, 255, 0.15);
+    overflow: hidden;
 }
 
 .score-board {
@@ -60,8 +67,8 @@ body {
     justify-content: flex-end;
     gap: 14px;
     margin-bottom: 16px;
+    flex-wrap: wrap;
 }
-
 
 .score-item {
     border: none;
@@ -82,7 +89,6 @@ body {
     font-size: 1.05rem;
     text-shadow: none;
 }
-
 
 #rascals-game-canvas {
     display: block;
@@ -154,6 +160,7 @@ kbd {
 
 .footer-inner {
     width: min(100%, 1280px);
+    max-width: 100%;
     margin: 0 auto;
     display: flex;
     justify-content: center;
@@ -174,6 +181,8 @@ kbd {
 .footer-nav {
     display: flex;
     gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .footer-nav a {
@@ -188,7 +197,11 @@ kbd {
 
 @media (max-width: 900px) {
     .game-page {
-        padding-top: 36px;
+        padding: 32px 12px 22px;
+    }
+
+    .game-header {
+        margin-bottom: 22px;
     }
 
     .game-container {
@@ -197,10 +210,53 @@ kbd {
 
     .score-board {
         justify-content: center;
+        gap: 12px;
+        margin-bottom: 14px;
     }
 
     .game-controls-hint {
         gap: 14px;
         font-size: 0.92rem;
+        margin-top: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-page {
+        min-height: auto;
+        padding: 32px 8px 0;
+    }
+
+    .game-controls-hint {
+        margin-bottom: 12px;
+    }
+
+    .site-footer {
+    padding: 40px 8px 14px;
+    font-size: 0.75rem;
+    }
+
+    .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .footer-brand {
+        order: 1;
+        margin-top: 0;
+    }
+
+    .footer-copy {
+        order: 2;
+    }
+
+    .footer-nav {
+        order: 3;
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        margin-top: 4px;
     }
 }
