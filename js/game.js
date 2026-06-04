@@ -53,6 +53,19 @@ const rascals_asset_paths = Object.freeze({
   obstacle_low_cctv_image: './images/game/cctv.png',
   obstacle_high_cctv_image: './images/game/cctv.png',
   game_over_image: './images/game/game_over.png',
+  graffiti_black_arrow: './images/game/graffiti/graffiti_3_black_arrow_07.png',
+  graffiti_black_drip: './images/game/graffiti/graffiti_3_black_drip_01.png',
+  graffiti_black_speckles: './images/game/graffiti/graffiti_3_black_speckles_08.png',
+  graffiti_black_splatter: './images/game/graffiti/graffiti_3_black_splatter_05.png',
+  graffiti_blue_arrow: './images/game/graffiti/graffiti_3_blue_arrow_10.png',
+  graffiti_green_smile: './images/game/graffiti/graffiti_3_green_smile_03.png',
+  graffiti_halftone: './images/game/graffiti/graffiti_3_halftone_11.png',
+  graffiti_pink_cross: './images/game/graffiti/graffiti_3_pink_cross_09.png',
+  graffiti_pink_splatter: './images/game/graffiti/graffiti_3_pink_splatter_02.png',
+  graffiti_purple_cross: './images/game/graffiti/graffiti_3_purple_cross_06.png',
+  graffiti_purple_crown: './images/game/graffiti/graffiti_3_purple_crown_04.png',
+  graffiti_1: './images/game/graffiti_1.png',
+  graffiti_2: './images/game/graffiti_2.png',
 });
 
 const rascals_game_config = Object.freeze({
@@ -725,6 +738,7 @@ class RascalsStage {
     // TODO: 배경, 지면, 장애물 배열, 장애물 생성 상태를 초기화한다. 반환값 없음.
     this.loaded_images = loaded_images;
     this.background_layer = new BackgroundLayer(loaded_images);
+    this.graffiti_layer = new GraffitiLayer(loaded_images);
     this.ground_layer = new GroundLayer(loaded_images);
     this.obstacles = [];
     this.obstacle_timer_ms = 0;
@@ -739,6 +753,7 @@ class RascalsStage {
   update(delta_ms, speed, distance) {
     // TODO: 배경, 지면, 장애물 이동과 새 장애물 생성을 처리한다. 반환값 없음.
     this.background_layer.update(delta_ms, speed);
+    this.graffiti_layer.update(delta_ms, speed);
     this.ground_layer.update(delta_ms, speed);
     this.update_obstacles(delta_ms, speed);
     this.add_obstacle_if_needed(speed, distance);
@@ -752,6 +767,7 @@ class RascalsStage {
   draw(ctx) {
     // TODO: 배경, 지면, 장애물을 순서대로 그린다. 반환값 없음.
     this.background_layer.draw(ctx);
+    this.graffiti_layer.draw(ctx);
     this.ground_layer.draw(ctx);
     this.obstacles.forEach(o => o.draw(ctx));
   }
@@ -824,10 +840,71 @@ class RascalsStage {
   reset() {
     // TODO: 배경, 지면, 장애물 배열과 생성 타이머를 초기화한다. 반환값 없음.
     this.background_layer.reset();
+    this.graffiti_layer.reset();
     this.ground_layer.reset();
     this.obstacles = [];
     this.obstacle_timer_ms = 0;
     this._next_obstacle_gap = 800;
+  }
+}
+
+class GraffitiLayer {
+  constructor(loaded_images) {
+    this.loaded_images = loaded_images;
+    this.image_keys = [
+      'graffiti_black_arrow', 'graffiti_black_drip', 'graffiti_black_speckles',
+      'graffiti_black_splatter', 'graffiti_blue_arrow', 'graffiti_green_smile',
+      'graffiti_halftone', 'graffiti_pink_cross', 'graffiti_pink_splatter',
+      'graffiti_purple_cross', 'graffiti_purple_crown',
+      'graffiti_1', 'graffiti_2',
+    ];
+    this.items = this._spawn_initial_items();
+  }
+
+  _make_item(x) {
+    const size = 55 + Math.floor(Math.random() * 35);
+    return {
+      image_key: this.image_keys[Math.floor(Math.random() * this.image_keys.length)],
+      x,
+      y: 8 + Math.floor(Math.random() * 85),
+      width: size,
+      height: size,
+    };
+  }
+
+  _spawn_initial_items() {
+    const items = [];
+    const count = 7;
+    const spread = 1800;
+    for (let i = 0; i < count; i++) {
+      items.push(this._make_item((i / count) * spread + Math.random() * 60));
+    }
+    return items;
+  }
+
+  update(delta_ms, speed) {
+    const scroll_speed = speed * 0.3;
+    this.items.forEach(item => { item.x -= scroll_speed; });
+    this.items.forEach(item => {
+      if (item.x + item.width < 0) {
+        const rightmost_x = Math.max(...this.items.map(i => i.x));
+        const fresh = this._make_item(rightmost_x + 180 + Math.random() * 220);
+        Object.assign(item, fresh);
+      }
+    });
+  }
+
+  draw(ctx) {
+    this.items.forEach(item => {
+      const img = this.loaded_images[item.image_key];
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, item.x, item.y, item.width, item.height);
+      }
+    });
+  }
+
+  reset() {
+    this.items = this._spawn_initial_items();
   }
 }
 
