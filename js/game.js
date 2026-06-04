@@ -69,6 +69,13 @@ const rascals_asset_paths = Object.freeze({
   enemy_motion_02: './images/game/enemy_motion/enemy_motion_02.png',
   enemy_motion_03: './images/game/enemy_motion/enemy_motion_03.png',
   enemy_motion_04: './images/game/enemy_motion/enemy_motion_04.png',
+  wall_crack: './images/game/wall_elements/wall_crack_06.png',
+  wall_panel: './images/game/wall_elements/wall_panel_03.png',
+  wall_pipe: './images/game/wall_elements/wall_pipe_01.png',
+  wall_poster: './images/game/wall_elements/wall_poster_04.png',
+  wall_stain: './images/game/wall_elements/wall_stain_07.png',
+  wall_sticker: './images/game/wall_elements/wall_sticker_05.png',
+  wall_vent: './images/game/wall_elements/wall_vent_02.png',
 });
 
 const rascals_game_config = Object.freeze({
@@ -780,6 +787,7 @@ class RascalsStage {
     this.loaded_images = loaded_images;
     this.background_layer = new BackgroundLayer(loaded_images);
     this.graffiti_layer = new GraffitiLayer(loaded_images);
+    this.wall_elements_layer = new WallElementsLayer(loaded_images);
     this.ground_layer = new GroundLayer(loaded_images);
     this.obstacles = [];
     this.obstacle_timer_ms = 0;
@@ -795,6 +803,7 @@ class RascalsStage {
     // TODO: 배경, 지면, 장애물 이동과 새 장애물 생성을 처리한다. 반환값 없음.
     this.background_layer.update(delta_ms, speed);
     this.graffiti_layer.update(delta_ms, speed);
+    this.wall_elements_layer.update(delta_ms, speed);
     this.ground_layer.update(delta_ms, speed);
     this.update_obstacles(delta_ms, speed);
     this.add_obstacle_if_needed(speed, distance);
@@ -809,6 +818,7 @@ class RascalsStage {
     // TODO: 배경, 지면, 장애물을 순서대로 그린다. 반환값 없음.
     this.background_layer.draw(ctx);
     this.graffiti_layer.draw(ctx);
+    this.wall_elements_layer.draw(ctx);
     this.ground_layer.draw(ctx);
     this.obstacles.forEach(o => o.draw(ctx));
   }
@@ -882,6 +892,7 @@ class RascalsStage {
     // TODO: 배경, 지면, 장애물 배열과 생성 타이머를 초기화한다. 반환값 없음.
     this.background_layer.reset();
     this.graffiti_layer.reset();
+    this.wall_elements_layer.reset();
     this.ground_layer.reset();
     this.obstacles = [];
     this.obstacle_timer_ms = 0;
@@ -918,6 +929,63 @@ class GraffitiLayer {
   _spawn_initial_items() {
     const items = [];
     const count = 7;
+    const spread = 1800;
+    for (let i = 0; i < count; i++) {
+      items.push(this._make_item((i / count) * spread + Math.random() * 60));
+    }
+    return items;
+  }
+
+  update(delta_ms, speed) {
+    const scroll_speed = speed * 0.3;
+    this.items.forEach(item => { item.x -= scroll_speed; });
+    this.items.forEach(item => {
+      if (item.x + item.width < 0) {
+        const rightmost_x = Math.max(...this.items.map(i => i.x));
+        const fresh = this._make_item(rightmost_x + 180 + Math.random() * 220);
+        Object.assign(item, fresh);
+      }
+    });
+  }
+
+  draw(ctx) {
+    this.items.forEach(item => {
+      const img = this.loaded_images[item.image_key];
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, item.x, item.y, item.width, item.height);
+      }
+    });
+  }
+
+  reset() {
+    this.items = this._spawn_initial_items();
+  }
+}
+
+class WallElementsLayer {
+  constructor(loaded_images) {
+    this.loaded_images = loaded_images;
+    this.image_keys = [
+      'wall_crack', 'wall_panel', 'wall_poster',
+      'wall_stain', 'wall_sticker', 'wall_vent',
+    ];
+    this.items = this._spawn_initial_items();
+  }
+
+  _make_item(x) {
+    const size = 45 + Math.floor(Math.random() * 40);
+    return {
+      image_key: this.image_keys[Math.floor(Math.random() * this.image_keys.length)],
+      x,
+      y: 8 + Math.floor(Math.random() * 85),
+      width: size,
+      height: size,
+    };
+  }
+
+  _spawn_initial_items() {
+    const items = [];
+    const count = 6;
     const spread = 1800;
     for (let i = 0; i < count; i++) {
       items.push(this._make_item((i / count) * spread + Math.random() * 60));
