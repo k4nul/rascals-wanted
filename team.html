@@ -9,308 +9,155 @@
                             이 설정이 없으면 모바일에서도 PC 화면처럼 축소되어 보임.
     - initial-scale=1.0   : 페이지 최초 로딩 시 확대/축소 비율을 1배(기본값)로 설정.
   -->
-
-  <title>Rascals-wanted Team</title>
+  <title>Rascals Wanted | Team</title>
   <!-- ── 구글 폰트 로드 ── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <!--
-    구글 폰트 2종 로드:
-    - Montserrat         : 영문 제목·로고 등에 사용되는 기하학적 산세리프 폰트
-                           wght@500;700;800 → 굵기 500(Medium), 700(Bold), 800(ExtraBold) 로드
-    - Noto Sans KR       : 한글 본문에 사용되는 폰트 (구글의 범용 다국어 폰트)
-                           wght@400;500;700;800 → 굵기 4단계 로드
-    - display=swap       : 폰트가 로드되기 전에는 시스템 폰트로 먼저 텍스트를 보여주고,
-                           로드 완료 후 해당 폰트로 교체합니다. (FOUT 방식)
-                           폰트 로딩 중 텍스트가 아예 안 보이는 현상(FOIT)을 방지.
-  -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  
-  <link rel="stylesheet" href="../css/team.css" />
-  
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../rascals-wanted/css/team.css" />
 </head>
 <body>
-   <!--.page_shell : 페이지 전체를 감싸는 최상위 div.-->  
-  <div class="page_shell">
- 
-    <!-- ════════════════════════════════
-     HEADER : 상단 고정 내비게이션 바
-     ════════════════════════════════ -->
 
+  <!-- HEADER : 상단 고정 내비게이션 -->
+  <header class="site_header">
+    <div class="header_inner">
+      <a href="index.html" class="site_logo">
+        <img src="../rascals-wanted/images/assets/Logo.png" alt="Rascals Wanted Logo" class="logo_img" />
+      </a>
+      <nav class="site_nav">
+        <a href="index.html">HOME</a>
+        <a href="team.html" class="is_active">TEAM</a>
+        <a href="game.html">GAME</a>
+        <a href="form.html">APPLY</a>
+      </nav>
+    </div>
+  </header>
 
-    <header class="site_header">
-    <!--
-      .site_header : CSS에서 position: sticky; top: 0 으로 설정되어 스크롤을 내려도 화면 상단에 고정.
-                   backdrop-filter: blur()로 배경에 유리 블러 효과를 줌.
-      -->      
+  <!-- BACKGROUND : 전체 배경 이미지 -->
+  <div class="bg_layer">
+    <img src="../rascals-wanted/images/background.png" alt="" class="bg_img" />
+  </div>
 
-      <div class="header_inner">
-        <!--
-          .header_inner : 헤더의 내부 콘텐츠를 감싸는 컨테이너.
-          CSS에서 max-width 제한과 좌우 여백(margin: 0 auto)으로
-          콘텐츠가 너무 넓게 퍼지지 않도록 함.
-          display: flex로 로고와 네비게이션을 좌우로 배치.
-        -->
-        <a href="index.html" class="site_logo">
-         <!--
-            <a href="index.html"> : 로고를 클릭하면 메인 페이지(index.html)로 이동.
-            .site_logo : display: inline-flex로 로고 마크와 텍스트를 가로 정렬.
-          -->
-          <span class="logo_mark">R</span>
-          <!--.logo_mark : "R" 글자가 들어간 정사각형 로고 아이콘.-->
-          <span>Rascals-wanted</span>
-        </a>
-        <nav class="site_nav">
-          <!--
-            .site_nav : display: flex로 메뉴 항목들을 가로로 나열.
-          -->
-          <a href="index.html">Home</a>
-          <a href="game.html">Game</a>
-          <a href="team.html" class="is_active">Team</a>
-          <!--
-            class="is_active" : 현재 보고 있는 페이지(Team)의 링크에 추가하는 클래스.
-            CSS에서 .is_active에 별도 스타일(배경색, 글자색 등)을 적용해
-            사용자가 현재 어느 페이지에 있는지 시각적으로 알 수 있게 함.
-          -->
-          <a href="form.html">Apply</a>
-        </nav>
+  <!-- MAIN : 페이지 핵심 콘텐츠 -->
+  <main class="page_main">
+
+    <!-- 페이지 타이틀 -->
+    <section class="page_hero">
+      <h1 class="hero_title">라스칼 조직도</h1>
+      <p class="hero_sub">Rascals Wanted의 핵심 조직 구조입니다.</p>
+    </section>
+
+    <!-- 조직도 섹션 -->
+    <section class="org_section">
+
+      <!-- BOSS 카드 -->
+      <div class="org_boss_wrap">
+        <article class="boss_card">
+          <div class="boss_label">BOSS</div>
+          <div class="boss_photo_wrap">
+            <img src="../rascals-wanted/images/team/member_3.png" alt="정현구 프로필" class="member_photo" />
+          </div>
+          <p class="boss_name">정현구</p>
+          <p class="boss_desc">전체 기획, 전략, 연령 설계<br>연령 규칙 / 방향 총괄</p>
+          <div class="boss_meta">
+            <span>소프트웨어 · 20245269</span>
+          </div>
+        </article>
       </div>
-    </header>
 
-    <main>
-          <!-- ────────────────────────────────────
-           섹션 1. 페이지 히어로 (타이틀 영역)
-           ──────────────────────────────────── -->
-      <section class="page_hero">
-       <!--
-          .page_hero : 페이지 상단의 큰 제목 영역.
-        -->
-        <p class="hero_eyebrow">Rascals-wanted · Organization</p>
-         <!--
-          .hero_eyebrow : 메인 제목 위에 작게 표시되는 보조 텍스트.
-          대문자·넓은 자간으로 카테고리/위치 정보를 표시하는 디자인 패턴.
-          (eyebrow = "제목의 눈썹"이라는 뜻의 디자인 용어)
-        -->
-        <h1>라스칼 조직도</h1>
-        <p>Rascals-wanted의 핵심 간부들을 소개합니다.</p>
-      </section>
-<!-- ────────────────────────────────────────────────
-           섹션 2. 조직도 (BOSS + 트리 연결선 + 멤버 카드)
-           ──────────────────────────────────────────────── -->
-      <section class="org_section">
- <!--
-          .org_section : 조직도 전체를 감싸는 섹션.
-          max-width 제한과 margin: 0 auto로 중앙 정렬.
-        -->
-
-        <!-- ── BOSS 카드 (1인, 상단 중앙) ── -->
-        <div class="org_boss_row">
-        <!--
-            .org_boss_row : BOSS 카드를 수평 중앙에 배치하는 flex 컨테이너.
-            CSS의 ::after 가상 요소로 카드 아래에 수직 연결선(2px)을 그림.
-          -->
-          <article class="member_card boss_card">
-        <!--
-              .member_card : 모든 멤버 카드에 공통으로 적용되는 기본 스타일
-                             (배경색, 테두리, border-radius, hover 효과 등)
-              .boss_card   : BOSS 전용 추가 스타일.
-                             flex-direction: row로 사진과 정보를 가로 배치하고
-                             카드 너비를 더 넓게 설정.
-            -->
-
-            <div class="member_photo_wrap">
-<!--
-                .member_photo_wrap : 프로필 사진의 크기·모양을 제어하는 래퍼.
-                BOSS 카드에서는 border-radius: 14px (둥근 사각형),
-                일반 카드에서는 border-radius: 50% (원형)으로 표시.
-                overflow: hidden으로 이미지가 래퍼 밖으로 삐져나오지 않게 함.
-              -->
-              <img src="../images/member_3.png" alt="Member 3" />
-            </div>
-            <!-- 텍스트 정보들을 묶는 div. boss_card에서 사진 옆에 세로로 쌓임. -->
-            <div>
-              <p class="role_badge">BOSS — 프로젝트 총괄</p>
-              <!-- .role_badge : 역할을 나타내는 작은 뱃지(badge) 스타일의 텍스트 -->
-              <p class="member_name">정현구</p>
-              <!-- .member_name : 팀원의 이름을 표시. 굵고 크게 스타일링. -->
-              <p class="member_meta">소프트웨어 · 20245269</p>
-              <!-- .member_meta : 학과와 학번 등 보조 정보를 표시. -->
-              <ul class="member_roles">
-                <!-- .member_roles : 목록 스타일을 초기화하고(list-style: none),
-                                  상단에 구분선(border-top)을 추가. -->
-                <li>프로젝트 총괄</li>
-                <li>디자인</li>
-              </ul>
-            </div>
-          </article>
+      <!-- 조직도 연결선 -->
+      <div class="org_tree">
+        <div class="tree_vert_top"></div>
+        <div class="tree_horiz"></div>
+        <div class="tree_drops">
+          <div class="tree_drop"></div>
+          <div class="tree_drop"></div>
+          <div class="tree_drop"></div>
+          <div class="tree_drop"></div>
         </div>
+      </div>
 
-        <!-- Tree lines -->
-        <!-- ── 트리 연결선 (BOSS → 멤버 4인 연결) ── -->
-        <div class="org_connector"></div>
-        <!-- .org_connector : BOSS 카드의 ::after 수직선을 이어받아
-          CSS의 ::before 가상 요소로 가로 수평선을 그림.-->
+      <!-- 멤버 카드 4인 -->
+      <div class="org_members">
 
-        <!-- 4개 열에 걸치는 가로 수평선 -->
-        <div style="display:flex; position:relative;">
-
-          <div style="position:absolute; top:0; left:12.5%; width:75%; height:2px; background:var(--accent);"></div>
-          <!--
-            position: absolute : 부모(.org_connector div)를 기준으로 위치가 결정.
-            top:0              : 부모 상단에 붙음.
-            left:12.5%         : 전체 너비의 12.5%에서 시작 (4열 그리드에서 첫 번째 열의 중앙)
-            width:75%          : 전체 너비의 75%만큼 선을 그음 (첫 열 중앙~마지막 열 중앙)
-            height:2px         : 선의 두께
-            background:var(--accent) : CSS 변수로 정의된 포인트 색상 적용
-          -->
-           <!-- 4개 열 각각에 수직 드롭 라인 -->  
-          <div style="flex:1; position:relative;"><div style="position:absolute; top:0; left:50%; width:2px; height:48px; background:var(--accent);"></div></div>
-          <div style="flex:1; position:relative;"><div style="position:absolute; top:0; left:50%; width:2px; height:48px; background:var(--accent);"></div></div>
-          <div style="flex:1; position:relative;"><div style="position:absolute; top:0; left:50%; width:2px; height:48px; background:var(--accent);"></div></div>
-          <div style="flex:1; position:relative;"><div style="position:absolute; top:0; left:50%; width:2px; height:48px; background:var(--accent);"></div></div>
-          <!--
-            각 div가 flex:1로 4등분.
-            안쪽 div가 left:50%에 세로선(height:48px)을 그어 각 멤버 카드를 향해
-            수직으로 내려오는 연결선을 만듬.
-            → 완성된 모양: 수평선에서 4개의 수직선이 내려오는 조직도 트리 구조
-          -->
-        </div>
-        <div style="height:48px;"></div>
-        <!-- 수직 드롭 라인이 끝나는 지점까지의 여백을 확보하는 빈 div. -->
-
-
-        <!-- ── 일반 멤버 카드 4인 (하단 그리드) ── -->
-        <div class="org_members_row">
-        <!--
-            .org_members_row : 4명의 멤버 카드를 담는 그리드 컨테이너.
-            CSS에서 grid-template-columns: repeat(4, 1fr)로 4열 균등 배치.
-            반응형: 900px 이하에서 2열, 560px 이하에서 1열로 변경됨.
-          -->
-
-          <article class="member_card">
-            <div class="member_photo_wrap">
-              <img src="../images/member_1.png" alt="Member 1" />
-            </div>
-            <p class="role_badge">게임 개발</p>
-            <p class="member_name">이명준</p>
-            <p class="member_meta">소프트웨어 · 20233076</p>
+        <!-- 이명준: 게임 개발 — 핑크 -->
+        <article class="member_card" data-color="pink">
+          <div class="card_label">게임 개발</div>
+          <div class="member_photo_wrap">
+            <img src="../rascals-wanted/images/team/member_1.png" alt="이명준 프로필" class="member_photo" />
+          </div>
+          <p class="member_name">이명준</p>
+          <div class="member_divider"></div>
+          <div class="member_info">
+            <p class="member_dept">소프트웨어 · 20233076</p>
             <ul class="member_roles">
               <li>게임 메인 로직 개발</li>
               <li>게임 HTML 폼 마크업</li>
             </ul>
-          </article>
+          </div>
+        </article>
 
-          <article class="member_card">
-            <div class="member_photo_wrap">
-              <img src="../images/member_2.png" alt="Member 2" />
-            </div>
-            <p class="role_badge">메인 개발</p>
-            <p class="member_name">이해성</p>
-            <p class="member_meta">소프트웨어 · 20245269</p>
+        <!-- 이해성: 메인 개발 — 초록 -->
+        <article class="member_card" data-color="green">
+          <div class="card_label">메인 개발</div>
+          <div class="member_photo_wrap">
+            <img src="../rascals-wanted/images/team/member_2.png" alt="이해성 프로필" class="member_photo" />
+          </div>
+          <p class="member_name">이해성</p>
+          <div class="member_divider"></div>
+          <div class="member_info">
+            <p class="member_dept">소프트웨어 · 20245269</p>
             <ul class="member_roles">
               <li>메인 HTML 폼 마크업</li>
               <li>메인 이벤트 개발</li>
             </ul>
-          </article>
+          </div>
+        </article>
 
-          <article class="member_card">
-            <div class="member_photo_wrap">
-              <img src="../images/member_4.png" alt="Member 4" />
-            </div>
-            <p class="role_badge">스타일링</p>
-            <p class="member_name">최윤지</p>
-            <p class="member_meta">정보보안 암호수학 · 20222134</p>
+        <!-- 최윤지: 스타일링 — 시안 -->
+        <article class="member_card" data-color="cyan">
+          <div class="card_label">스타일링</div>
+          <div class="member_photo_wrap">
+            <img src="../rascals-wanted/images/team/member_4.png" alt="최윤지 프로필" class="member_photo" />
+          </div>
+          <p class="member_name">최윤지</p>
+          <div class="member_divider"></div>
+          <div class="member_info">
+            <p class="member_dept">정보보안 암호수학 · 20222134</p>
             <ul class="member_roles">
               <li>게임 서브 로직 개발</li>
               <li>게임 CSS</li>
               <li>메인 이벤트 개발</li>
             </ul>
-          </article>
+          </div>
+        </article>
 
-          <article class="member_card">
-            <div class="member_photo_wrap">
-              <img src="../images/member_5.png" alt="Member 5" />
-            </div>
-            <p class="role_badge">폼 페이지</p>
-            <p class="member_name">허진형</p>
-            <p class="member_meta">AI빅데이터 융합경영 · 20232881</p>
+        <!-- 허진형: 폼/팀 페이지 — 노랑 -->
+        <article class="member_card" data-color="yellow">
+          <div class="card_label">폼/팀 페이지</div>
+          <div class="member_photo_wrap">
+            <img src="../rascals-wanted/images/team/member_5.png" alt="허진형 프로필" class="member_photo" />
+          </div>
+          <p class="member_name">허진형</p>
+          <div class="member_divider"></div>
+          <div class="member_info">
+            <p class="member_dept">AI빅데이터 융합경영 · 20232881</p>
             <ul class="member_roles">
               <li>폼 / 메인 / 팀 CSS 스타일 적용</li>
               <li>팀 / 폼 HTML 마크업</li>
             </ul>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ────────────────────────────────────────
-           섹션 3. 역할 요약 (Role Summary 패널)
-           ──────────────────────────────────────── -->
-      <section class="summary_section">
-      <!-- .summary_section : 팀 전체의 역할을 4가지로 요약해 보여주는 섹션 -->
-        <p class="summary_label">Role Summary</p>
-        <!-- .summary_label : 섹션 제목 레이블입니다. -->
-        <div class="summary_grid">
-        <!-- .summary_grid : 요약 항목 4개를 2×2 그리드로 배치하는 컨테이너.
-            CSS에서 grid-template-columns: repeat(2, 1fr)로 2열 균등 배치.
-            반응형: 900px 이하에서 1열로 변경. -->
-
-
-          <!-- ── 요약 항목 1: 기획/총괄 ── -->
-          <div class="summary_item">
-          <!--
-              .summary_item : 번호 + 제목 + 설명으로 구성된 요약 카드입니다.
-              display: flex로 번호 뱃지와 텍스트를 가로 정렬합니다.
-            -->
-            <span class="summary_num">01</span>
-            <!--
-              .summary_num : 번호를 표시하는 정사각형 뱃지.
-              <span>은 인라인 요소이지만 CSS에서 display: inline-flex로
-              내부 텍스트를 상하좌우 중앙 정렬.
-            -->
-            <div>
-              <h3>기획 / 총괄</h3>
-              <p>프로젝트 방향성, 전체 진행 관리, 발표 흐름 정리</p>
-            </div>
           </div>
-          <!-- ── 요약 항목 2: 메인/게임 개발 ── -->
-          <div class="summary_item">
-            <span class="summary_num">02</span>
-            <div>
-              <h3>메인 / 게임 개발</h3>
-              <p>게임 로직, 이벤트 구현, 사용자 흐름 연결</p>
-            </div>
-          </div>
-          <!-- ── 요약 항목 3: 디자인 / 스타일링 ── -->
-          <div class="summary_item">
-            <span class="summary_num">03</span>
-            <div>
-              <h3>디자인 / 스타일링</h3>
-              <p>페이지 톤앤매너, 카드 UI, 반응형 레이아웃 정리</p>
-            </div>
-          </div>
-          <!-- ── 요약 항목 4: 폼 페이지 구축 ── -->
-          <div class="summary_item">
-            <span class="summary_num">04</span>
-            <div>
-              <h3>폼 페이지 구축</h3>
-              <p>지원서 레이아웃, 입력 요소 구성, 결과 페이지 구조 설계</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-<!-- ════════════════════════
-         FOOTER : 페이지 하단 정보
-         ════════════════════════ -->
-    <footer class="site_footer">
-<!--
-        .site_footer : CSS에서 padding·text-align: center로 중앙 정렬되고,
-                       border-top으로 본문과 구분선이 생김.
-      -->
-      <p>Rascals-wanted · Web Client Computing Team Project</p>
-    </footer>
-  </div>
+        </article>
+
+      </div><!-- /org_members -->
+
+    </section><!-- /org_section -->
+
+  </main>
+
+  <footer class="site_footer">
+    <p>Rascals Wanted · Web Client Computing Team Project</p>
+  </footer>
+
 </body>
 </html>
