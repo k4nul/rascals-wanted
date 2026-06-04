@@ -177,6 +177,7 @@ kbd {
     color: #ffffff;
     font-size: 1.1rem;
     font-weight: 700;
+    white-space: pre-line;
 }
 
 .game-result-actions {
