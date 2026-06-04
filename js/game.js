@@ -903,14 +903,16 @@ class GraffitiLayer {
   }
 
   _make_item(x) {
-    const size = 55 + Math.floor(Math.random() * 35);
-    return {
-      image_key: this.image_keys[Math.floor(Math.random() * this.image_keys.length)],
-      x,
-      y: 8 + Math.floor(Math.random() * 85),
-      width: size,
-      height: size,
-    };
+    const image_key = this.image_keys[Math.floor(Math.random() * this.image_keys.length)];
+    const base_size = 55 + Math.floor(Math.random() * 35);
+    const size = (image_key === 'graffiti_1' || image_key === 'graffiti_2')
+      ? Math.floor(base_size * 2)
+      : base_size;
+    const is_large = image_key === 'graffiti_1' || image_key === 'graffiti_2';
+    const y = is_large
+      ? Math.max(0, Math.floor((rascals_game_config.ground_y - size) / 2))
+      : 8 + Math.floor(Math.random() * 85);
+    return { image_key, x, y, width: size, height: size };
   }
 
   _spawn_initial_items() {
