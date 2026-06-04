@@ -364,7 +364,6 @@ class RascalsRunner {
     this.distance_meter.reset();
     this.game_over_panel.hide();
 
-    // 결과 메시지, 버튼 숨기기
     this.hide_game_result();
 
     this.current_speed = rascals_game_config.initial_speed;
@@ -490,8 +489,11 @@ class RascalsRunner {
     this.is_running = false;
     this.player.set_crashed();
     this.game_over_panel.show();
-    this.show_game_result();
     this.draw_game_screen();
+
+    setTimeout(() => {
+      this.show_game_result();
+    }, 300);
   }
 
   /**
