@@ -66,6 +66,9 @@ const rascals_asset_paths = Object.freeze({
   graffiti_purple_crown: './images/game/graffiti/graffiti_3_purple_crown_04.png',
   graffiti_1: './images/game/graffiti_1.png',
   graffiti_2: './images/game/graffiti_2.png',
+  enemy_motion_02: './images/game/enemy_motion/enemy_motion_02.png',
+  enemy_motion_03: './images/game/enemy_motion/enemy_motion_03.png',
+  enemy_motion_04: './images/game/enemy_motion/enemy_motion_04.png',
 });
 
 const rascals_game_config = Object.freeze({
@@ -284,6 +287,7 @@ class RascalsRunner {
     this.ctx = canvas.getContext('2d');
     this.loaded_images = loaded_images;
     this.player = new RascalPlayer(loaded_images);
+    this.enemy = new Enemy(loaded_images);
     this.stage = new RascalsStage(loaded_images);
     this.distance_meter = new DistanceMeter();
     this.game_over_panel = new GameOverPanel(loaded_images);
@@ -345,6 +349,7 @@ class RascalsRunner {
     if (this._raf_id) cancelAnimationFrame(this._raf_id);
 
     this.player.reset();
+    this.enemy.reset();
     this.stage.reset();
     this.distance_meter.reset();
     this.game_over_panel.hide();
@@ -389,6 +394,7 @@ class RascalsRunner {
     this.update_speed(delta_ms);
     this.update_distance(delta_ms);
     this.player.update(delta_ms);
+    this.enemy.update(delta_ms);
     this.stage.update(delta_ms, this.current_speed, this.distance_ran);
 
     if (this.has_player_collision()) {
@@ -410,6 +416,7 @@ class RascalsRunner {
     // TODO: canvas를 지우고 배경, 장애물, 플레이어, 점수, 게임오버 UI를 순서대로 그린다. 반환값 없음.
     this.clear_canvas();
     this.stage.draw(this.ctx);
+    this.enemy.draw(this.ctx);
     this.player.draw(this.ctx);
     this.game_over_panel.draw(this.ctx);
   }
@@ -539,6 +546,40 @@ class RascalsRunner {
   handle_pointer_up(event) {
     // TODO: 포인터 입력이 끝나면 필요한 입력 상태를 해제한다. 반환값 없음.
     this.player.end_jump();
+  }
+}
+
+class Enemy {
+  constructor(loaded_images) {
+    this.loaded_images = loaded_images;
+    this.width = 52;
+    this.height = 65;
+    this.x = -this.width;
+    this.y = rascals_game_config.ground_y - this.height + 15;
+    this.target_x = rascals_game_config.player_x - 75;
+    this.frame_animator = new FrameFileAnimator({
+      image_keys: ['enemy_motion_02', 'enemy_motion_03', 'enemy_motion_04'],
+      ms_per_frame: 1000 / 6,
+    });
+  }
+
+  update(delta_ms) {
+    if (this.x < this.target_x) {
+      this.x = Math.min(this.x + 1.5, this.target_x);
+    }
+    this.frame_animator.update(delta_ms);
+  }
+
+  draw(ctx) {
+    const img = this.loaded_images[this.frame_animator.get_current_image_key()];
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, this.x, this.y, this.width, this.height);
+    }
+  }
+
+  reset() {
+    this.x = -this.width;
+    this.frame_animator.reset();
   }
 }
 
