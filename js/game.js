@@ -95,6 +95,9 @@ const rascals_game_config = Object.freeze({
   score_multiplier: 0.025,
 });
 
+// 합격 기준 점수
+const PASS_SCORE = 150;
+
 const rascals_player_animations = Object.freeze({
   running: Object.freeze({
     image_keys: Object.freeze(['player_run_01_image', 'player_run_02_image']),
@@ -361,6 +364,9 @@ class RascalsRunner {
     this.distance_meter.reset();
     this.game_over_panel.hide();
 
+    // 결과 메시지, 버튼 숨기기
+    this.hide_game_result();
+
     this.current_speed = rascals_game_config.initial_speed;
     this.distance_ran = 0;
     this.is_game_over = false;
@@ -484,6 +490,7 @@ class RascalsRunner {
     this.is_running = false;
     this.player.set_crashed();
     this.game_over_panel.show();
+    this.show_game_result();
     this.draw_game_screen();
   }
 
@@ -544,6 +551,64 @@ class RascalsRunner {
     } else {
       this.player.start_jump();
     }
+  }
+
+  /**
+   * 게임 종료 후 최종 점수에 따라
+   * 결과 모달을 표시하고 합격/불합격 메시지와 버튼을 설정한다.
+   * 합격 시 지원하기 버튼을, 불합격 시 다시 훈련하기 버튼을 표시한다.
+   * @returns {void}
+   */
+  show_game_result() {
+    const result_modal = document.getElementById('game-result-modal');
+    const apply_btn = document.getElementById('apply-btn');
+    const retry_btn = document.getElementById('retry-btn');
+    const result_message = document.getElementById('game-result-message');
+
+    const final_score = this.distance_meter.score;
+
+    if (result_modal) {
+      result_modal.style.display = 'flex';
+    }
+
+    if (final_score >= PASS_SCORE) {
+      if (result_message) {
+        result_message.textContent =
+          `합격! ${final_score}점으로 입단 테스트를 통과했습니다.`;
+      }
+
+      if (apply_btn) apply_btn.style.display = 'inline-flex';
+      if (retry_btn) retry_btn.style.display = 'none';
+    } else {
+      if (result_message) {
+        result_message.textContent =
+          `${PASS_SCORE}점 이상 달성하면 지원할 수 있습니다.`;
+      }
+
+      if (apply_btn) apply_btn.style.display = 'none';
+      if (retry_btn) retry_btn.style.display = 'inline-flex';
+    }
+  }
+
+  /**
+   * 결과 모달과 메시지, 버튼을 모두 숨긴다.
+   * 게임 재시작 시 화면을 초기 상태로 되돌리는 데 사용한다.
+   * @returns {void}
+   */
+  hide_game_result() {
+    const result_modal = document.getElementById('game-result-modal');
+    const apply_btn = document.getElementById('apply-btn');
+    const retry_btn = document.getElementById('retry-btn');
+    const result_message = document.getElementById('game-result-message');
+
+    if (result_modal) {
+      result_modal.style.display = 'none';
+    }
+
+    if (result_message) result_message.textContent = '';
+
+    if (apply_btn) apply_btn.style.display = 'none';
+    if (retry_btn) retry_btn.style.display = 'none';
   }
 
   /**
@@ -1344,6 +1409,15 @@ class CollisionUtils {
     return CollisionUtils.has_box_collision(player_box, obstacle_box);
   }
 }
-document.addEventListener('DOMContentLoaded', () => {
-  create_rascals_game('rascals-game-canvas')
+
+let runner;
+
+document.addEventListener('DOMContentLoaded', async () => {
+
+  runner = await create_rascals_game('rascals-game-canvas');
+
+  document.getElementById('retry-btn')?.addEventListener('click', () => {
+    runner.restart_game();
+  });
+
 });
