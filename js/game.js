@@ -332,6 +332,96 @@ class RascalsRunner {
     document.addEventListener('keyup', this._on_key_up);
     this.canvas.addEventListener('pointerdown', this._on_pointer_down);
     this.canvas.addEventListener('pointerup', this._on_pointer_up);
+
+    this.bind_mobile_button_events();
+  }
+
+  /**
+   * @returns {void}
+   */
+  bind_mobile_button_events() {
+    // TODO: 모바일 점프/숙이기 버튼 이벤트를 연결한다. 반환값 없음.
+
+    const jump_btn = document.getElementById('mobile-jump-btn');
+    const duck_btn = document.getElementById('mobile-duck-btn');
+    const start_btn = document.getElementById('mobile-start-btn');
+
+    if (start_btn) {
+      start_btn.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!this.is_running && !this.is_game_over) {
+          this.start_game();
+        }
+      });
+    }
+
+    if (jump_btn) {
+      jump_btn.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // TODO: 점프 버튼 입력 시 게임 시작, 재시작 또는 점프를 처리한다.
+        if (!this.is_running && !this.is_game_over) {
+          this.start_game();
+        } else if (this.is_game_over) {
+          this.restart_game();
+        } else {
+          this.player.start_jump();
+        }
+      });
+
+      jump_btn.addEventListener('pointerup', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // TODO: 점프 버튼 입력 해제 시 점프 유지 상태를 종료한다.
+        this.player.end_jump();
+      });
+
+      jump_btn.addEventListener('pointercancel', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.player.end_jump();
+      });
+    }
+
+    if (duck_btn) {
+      duck_btn.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // TODO: 숙이기 버튼 입력 시 플레이어를 숙이기 상태로 전환한다.
+        if (this.is_running && !this.is_game_over) {
+          this.player.set_ducking(true);
+        }
+      });
+
+      duck_btn.addEventListener('pointerup', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // TODO: 숙이기 버튼 입력 해제 시 숙이기 상태를 종료한다.
+        this.player.set_ducking(false);
+      });
+
+      duck_btn.addEventListener('pointerleave', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // TODO: 버튼 영역을 벗어나면 숙이기 상태를 종료한다.
+        this.player.set_ducking(false);
+      });
+
+      duck_btn.addEventListener('pointercancel', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // TODO: 포인터 입력이 취소되면 숙이기 상태를 종료한다.
+        this.player.set_ducking(false);
+      });
+    }
   }
 
   /**
@@ -412,13 +502,6 @@ class RascalsRunner {
     if (this.has_player_collision()) {
       this.handle_game_over();
     }
-  }
-
-  draw_game_screen() {
-    this.clear_canvas();
-    this.stage.draw(this.ctx);
-    this.player.draw(this.ctx);
-    this.game_over_panel.draw(this.ctx);
   }
 
   /**
@@ -1425,11 +1508,15 @@ class CollisionUtils {
 let runner;
 
 document.addEventListener('DOMContentLoaded', async () => {
+  const is_touch_device = window.matchMedia('(pointer: coarse)').matches;
+
+  if (is_touch_device) {
+    document.body.classList.add('touch-device');
+  }
 
   runner = await create_rascals_game('rascals-game-canvas');
 
   document.getElementById('retry-btn')?.addEventListener('click', () => {
     runner.restart_game();
   });
-
 });

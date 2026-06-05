@@ -30,13 +30,23 @@
 
           <canvas id="rascals-game-canvas" width="800" height="200"></canvas>
 
+          <div class="mobile-game-controls">
+            <button id="mobile-duck-btn" type="button">▼ 숙이기</button>
+            <button id="mobile-jump-btn" type="button">▲ 점프</button>
+          </div>
           <div class="game-ui-overlay" id="game-ui-overlay">
             <div class="start-screen" id="start-screen">
               <div class="start-prompt">
-                <span class="key-hint">SPACE</span>
-                <span>또는</span>
-                <span class="key-hint">↑</span>
-                <span>를 눌러 시작</span>
+                <span class="pc-start-text">
+                  <span class="key-hint">SPACE</span>
+                  <span>또는</span>
+                  <span class="key-hint">↑</span>
+                  <span>를 눌러 시작</span>
+                </span>
+
+                <button id="mobile-start-btn" class="mobile-start-btn" type="button">
+                  게임 시작
+                </button>
               </div>
             </div>
           </div>
