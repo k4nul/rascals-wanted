@@ -346,6 +346,15 @@ class RascalsRunner {
     const duck_btn = document.getElementById('mobile-duck-btn');
     const start_btn = document.getElementById('mobile-start-btn');
 
+    [jump_btn, duck_btn, start_btn].forEach((btn) => {
+      if (!btn) return;
+
+      btn.addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      });
+    });
+
     if (start_btn) {
       start_btn.addEventListener('pointerdown', (event) => {
         event.preventDefault();
@@ -363,6 +372,8 @@ class RascalsRunner {
         event.stopPropagation();
 
         // TODO: 점프 버튼 입력 시 게임 시작, 재시작 또는 점프를 처리한다.
+        jump_btn.classList.add('pressed');
+
         if (!this.is_running && !this.is_game_over) {
           this.start_game();
         } else if (this.is_game_over) {
@@ -377,12 +388,14 @@ class RascalsRunner {
         event.stopPropagation();
 
         // TODO: 점프 버튼 입력 해제 시 점프 유지 상태를 종료한다.
+        jump_btn.classList.remove('pressed');
         this.player.end_jump();
       });
 
       jump_btn.addEventListener('pointercancel', (event) => {
         event.preventDefault();
         event.stopPropagation();
+        jump_btn.classList.remove('pressed');
         this.player.end_jump();
       });
     }
@@ -393,6 +406,8 @@ class RascalsRunner {
         event.stopPropagation();
 
         // TODO: 숙이기 버튼 입력 시 플레이어를 숙이기 상태로 전환한다.
+        duck_btn.classList.add('pressed');
+
         if (this.is_running && !this.is_game_over) {
           this.player.set_ducking(true);
         }
@@ -403,6 +418,7 @@ class RascalsRunner {
         event.stopPropagation();
 
         // TODO: 숙이기 버튼 입력 해제 시 숙이기 상태를 종료한다.
+        duck_btn.classList.remove('pressed');
         this.player.set_ducking(false);
       });
 
@@ -411,6 +427,7 @@ class RascalsRunner {
         event.stopPropagation();
 
         // TODO: 버튼 영역을 벗어나면 숙이기 상태를 종료한다.
+        duck_btn.classList.remove('pressed');
         this.player.set_ducking(false);
       });
 
@@ -419,6 +436,7 @@ class RascalsRunner {
         event.stopPropagation();
 
         // TODO: 포인터 입력이 취소되면 숙이기 상태를 종료한다.
+        duck_btn.classList.remove('pressed');
         this.player.set_ducking(false);
       });
     }

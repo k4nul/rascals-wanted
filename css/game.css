@@ -218,12 +218,16 @@ kbd {
         0 0 10px rgba(255, 0, 130, 0.35),
         0 0 12px rgba(0, 180, 255, 0.18);
     cursor: pointer;
-    touch-action: manipulation;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-.mobile-game-controls button:active {
+#mobile-duck-btn.pressed,
+#mobile-jump-btn.pressed {
     transform: scale(0.96);
-    background: rgba(255, 0, 130, 0.22);
 }
 
 .game-controls-hint {
