@@ -484,7 +484,7 @@ class RascalsRunner {
    * @returns {void}
    */
   handle_game_over() {
-    // TODO: 게임오버 상태로 전환하고 플레이어 충돌 이미지와 게임오버 UI를 표시한다. 반환값 없음.
+    // TODO: 게임오버 상태로 전환하고 플레이어 충돌 이미지와 게임오버 UI를 표시한 뒤 결과 모달을 출력한다. 반환값 없음.
     this.is_game_over = true;
     this.is_running = false;
     this.player.set_crashed();
