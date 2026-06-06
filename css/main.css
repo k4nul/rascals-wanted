@@ -218,8 +218,8 @@ body.villain-mode .site-header{background:var(--v-nav);border-bottom:2px solid v
 body.villain-mode .site-header.is-scrolled{box-shadow:0 4px 24px rgba(255,0,130,.15)}
 .nav-inner{width:min(100%,1280px);margin:0 auto;padding:0 2.5rem;height:70px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .nav-logo{display:flex;align-items:center;gap:.9rem;flex-shrink:0}
-.nav-logo-icon{width:44px;height:44px;border-radius:10px;background:var(--o-blue);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;transition:background var(--ease),border-radius var(--ease)}
-body.villain-mode .nav-logo-icon{background:var(--v-pink);border-radius:4px}
+.nav-logo-icon{width:44px;height:44px;border-radius:10px;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;transition:background var(--ease),border-radius var(--ease)}
+body.villain-mode .nav-logo-icon{background:transparent;border-radius:4px}
 .logo-img{width:100%;height:100%;object-fit:contain}
 .logo-fb{display:none;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--ft);font-size:1.4rem;color:#fff}
 .nav-logo-text{display:flex;flex-direction:column}
