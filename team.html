@@ -13,25 +13,43 @@
   <!-- ── 구글 폰트 로드 ── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Han+Sans&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/team.css" />
+  <script src="./js/site-mode.js" defer></script>
 </head>
-<body>
+<body class="common-villain-header">
 
   <!-- HEADER : 상단 고정 내비게이션 -->
-  <header class="site_header">
-    <div class="header_inner">
-      <a href="index.html" class="site_logo">
-        <img src="./images/assets/Logo.png" alt="Rascals Wanted Logo" class="logo_img" />
-      </a>
-      <nav class="site_nav">
-        <a href="index.html">HOME</a>
-        <a href="team.html" class="is_active">TEAM</a>
-        <a href="game.html">GAME</a>
-        <a href="form.html">APPLY</a>
+    <header class="site-header" id="site-header">
+      <nav class="nav-inner">
+        <a href="./index.html" class="nav-logo">
+          <div class="nav-logo-icon">
+            <img src="./images/assets/Logo.png" class="logo-img" alt="R"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <span class="logo-fb">R</span>
+          </div>
+          <div class="nav-logo-text">
+            <span class="nav-brand"   data-office="Rascals Corp"                data-villain="Rascals Wanted">Rascals Wanted</span>
+            <span class="nav-tagline" data-office="PROFESSIONAL CAREER PLATFORM" data-villain="RESTRICTED RECRUITMENT NETWORK">RESTRICTED RECRUITMENT NETWORK</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="./index.html#section-about"       class="nav-link" data-office="About"       data-villain="Origin">Origin</a></li>
+          <li><a href="./index.html#section-departments" class="nav-link" data-office="Departments" data-villain="Divisions">Divisions</a></li>
+          <li><a href="./game.html"          class="nav-link" data-office="Careers"     data-villain="Test">Test</a></li>
+          <li><a href="./team.html"          class="nav-link" data-office="Team"        data-villain="Crew">Crew</a></li>
+          <li><a href="./form.html"          class="nav-link nav-apply"                 data-office="Apply" data-villain="Join">Join</a></li>
+        </ul>
+
+        <!-- 오피스: 숨겨진 ··· / 빌런: Office Mode 버튼 -->
+        <button class="btn-toggle" id="btn-toggle" type="button">
+          <span class="tl-office">···</span>
+          <span class="tl-villain">Office Mode</span>
+        </button>
       </nav>
-    </div>
-  </header>
+    </header>
 
   <!-- BACKGROUND : 전체 배경 이미지 -->
   <div class="bg_layer">
@@ -156,7 +174,18 @@
   </main>
 
   <footer class="site_footer">
-    <p>Rascals Wanted · Web Client Computing Team Project</p>
+    <div class="footer_inner">
+      <div class="footer_left">
+        <p class="footer_brand">RASCALS WANTED</p>
+        <p class="footer_copy">Rascals Wanted · Web Client Computing Team Project</p>
+      </div>
+      <nav class="footer_nav">
+        <a href="index.html">HOME</a>
+        <a href="team.html">TEAM</a>
+        <a href="game.html">GAME</a>
+        <a href="form.html">APPLY</a>
+      </nav>
+    </div>
   </footer>
 
 </body>

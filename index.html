@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/main.css" />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+    <script src="./js/site-mode.js" defer></script>
     <script src="./js/main.js" defer></script>
   </head>
   <body id="main-body" class="office-mode">
@@ -87,8 +88,8 @@
         </a>
 
         <ul class="nav-links">
-          <li><a href="#section-about"       class="nav-link" data-office="About"       data-villain="Origin">About</a></li>
-          <li><a href="#section-departments" class="nav-link" data-office="Departments" data-villain="Divisions">Departments</a></li>
+          <li><a href="./index.html#section-about"       class="nav-link" data-office="About"       data-villain="Origin">About</a></li>
+          <li><a href="./index.html#section-departments" class="nav-link" data-office="Departments" data-villain="Divisions">Departments</a></li>
           <li><a href="./game.html"          class="nav-link" data-office="Careers"     data-villain="Test">Careers</a></li>
           <li><a href="./team.html"          class="nav-link" data-office="Team"        data-villain="Crew">Team</a></li>
           <li><a href="./form.html"          class="nav-link nav-apply"                 data-office="Apply" data-villain="Join">Apply</a></li>
@@ -321,46 +322,45 @@
       <!-- ══════════════════════════════
            CTA
       ══════════════════════════════ -->
-      <section class="cta-section reveal-section" id="section-cta">
+      <div class="cta-footer-bg">
         <!-- background.png: villain 모드 배경 (캐릭터들이 텍스트를 둘러쌈) -->
         <img src="./images/background.png" class="cta-bg-img" alt="" />
         <!-- 중앙 텍스트 가독성 오버레이 -->
         <div class="cta-overlay"></div>
-        <!-- 오피스: 로고 워터마크 -->
-        <img src="./images/assets/Logo.png" class="cta-logo-wm" alt="" />
-        <!-- 오피스: 배경 대형 텍스트 -->
-        <div class="cta-bg-word" data-office="JOIN US" data-villain="">JOIN US</div>
 
-        <!-- 콘텐츠: 화면 중앙에 떠있는 구조 -->
-        <div class="cta-inner">
-          <p class="sec-label" data-office="채용 중" data-villain="ARE YOU RASCAL ENOUGH?">채용 중</p>
-          <h2 class="cta-title" data-office="함께할 준비가 되셨나요?" data-villain="준비됐나?">함께할 준비가 되셨나요?</h2>
-          <p class="cta-desc"
-             data-office="지금 지원하고 Rascals Corp의 일원이 되세요."
-             data-villain="입단 테스트를 통과하고 라스칼의 신입이 되어라.">지금 지원하고 Rascals Corp의 일원이 되세요.</p>
-          <a href="./form.html" class="btn-cta"
-             data-office="지원서 제출하기 →" data-villain="입단 테스트 시작하기 →">지원서 제출하기 →</a>
-        </div>
-      </section>
-    </main>
+        <section class="cta-section reveal-section" id="section-cta">
+          <!-- 오피스: 로고 워터마크 -->
+          <img src="./images/assets/Logo.png" class="cta-logo-wm" alt="" />
+          <!-- 오피스: 배경 대형 텍스트 -->
+          <div class="cta-bg-word" data-office="JOIN US" data-villain="">JOIN US</div>
 
-    <footer class="site-footer">
-      <img src="./images/assets/graffiti_3/graffiti_3_pink_splatter_02.png" class="footer-g fg1" alt="" />
-      <div class="footer-inner">
-        <div class="footer-brand-wrap">
-          <img src="./images/assets/Logo.png" class="footer-logo" alt="" onerror="this.style.display='none'" />
-          <div>
-            <span class="footer-brand" data-office="Rascals Corp" data-villain="RASCALS WANTED">Rascals Corp</span>
-            <span class="footer-copy">© 2026 Rascals. All rights reserved.</span>
+          <!-- 콘텐츠: 화면 중앙에 떠있는 구조 -->
+          <div class="cta-inner">
+            <p class="sec-label" data-office="채용 중" data-villain="ARE YOU RASCAL ENOUGH?">채용 중</p>
+            <h2 class="cta-title" data-office="함께할 준비가 되셨나요?" data-villain="준비됐나?">함께할 준비가 되셨나요?</h2>
+            <p class="cta-desc"
+               data-office="지금 지원하고 Rascals Corp의 일원이 되세요."
+               data-villain="입단 테스트를 통과하고 라스칼의 신입이 되어라.">지금 지원하고 Rascals Corp의 일원이 되세요.</p>
+            <a href="./game.html" class="btn-cta"
+               data-office="지원서 제출하기 →" data-villain="입단 테스트 시작하기 →">지원서 제출하기 →</a>
           </div>
-        </div>
-        <nav class="footer-nav">
-          <a href="./index.html">Home</a>
-          <a href="./team.html">Team</a>
-          <a href="./game.html">Game</a>
-          <a href="./form.html">Apply</a>
-        </nav>
+        </section>
+
+        <footer class="site_footer">
+          <div class="footer_inner">
+            <div class="footer_left">
+              <p class="footer_brand">RASCALS WANTED</p>
+              <p class="footer_copy">Rascals Wanted · Web Client Computing Team Project</p>
+            </div>
+            <nav class="footer_nav">
+              <a href="index.html">HOME</a>
+              <a href="team.html">TEAM</a>
+              <a href="game.html">GAME</a>
+              <a href="form.html">APPLY</a>
+            </nav>
+          </div>
+        </footer>
       </div>
-    </footer>
+    </main>
   </body>
 </html>
