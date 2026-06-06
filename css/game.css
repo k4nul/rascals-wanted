@@ -30,15 +30,17 @@ body {
 }
 
 .game-header {
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 .game-title {
-    margin: 0 0 14px;
-    font-size: clamp(2.4rem, 4vw, 3.4rem);
-    font-weight: 700;
+    margin: 0 0 8px;
+    font-size: clamp(2.7rem, 4.8vw, 4rem);
+    font-weight: 800;
     color: #ffffff;
-    text-shadow: none;
+    text-shadow:
+        0 0 10px rgba(255, 0, 130, 0.22),
+        0 0 14px rgba(0, 180, 255, 0.16);
 }
 
 .game-subtitle {
@@ -450,4 +452,16 @@ kbd {
         gap: 22px;
         margin-top: 4px;
     }
+}
+
+/* PC/노트북: 시작 안내 박스 살짝 아래로 */
+@media (hover: hover) and (pointer: fine) {
+    .start-prompt {
+        transform: translateY(17px);
+    }
+}
+
+/* 터치 기기: 게임 시작 버튼 살짝 위로 */
+.touch-device .mobile-start-btn {
+    transform: translateY(-4.5px);
 }
