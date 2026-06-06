@@ -210,49 +210,6 @@ body.villain-mode .cursor-ring{border-radius:0;transform:translate(-50%,-50%) ro
 .bi8{width:20%;bottom:0%;right:30%}
 
 /* ═══════════════════════
-   NAV
-═══════════════════════ */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:500;background:var(--o-nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--o-border);transition:background var(--ease),border-color var(--ease),box-shadow .3s}
-body.villain-mode .site-header{background:var(--v-nav);border-bottom:2px solid var(--v-pink)}
-.site-header.is-scrolled{box-shadow:0 4px 24px rgba(0,0,0,.1)}
-body.villain-mode .site-header.is-scrolled{box-shadow:0 4px 24px rgba(255,0,130,.15)}
-.nav-inner{width:min(100%,1280px);margin:0 auto;padding:0 2.5rem;height:70px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.nav-logo{display:flex;align-items:center;gap:.9rem;flex-shrink:0}
-.nav-logo-icon{width:44px;height:44px;border-radius:10px;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;transition:background var(--ease),border-radius var(--ease)}
-body.villain-mode .nav-logo-icon{background:transparent;border-radius:4px}
-.logo-img{width:100%;height:100%;object-fit:contain}
-.logo-fb{display:none;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--ft);font-size:1.4rem;color:#fff}
-.nav-logo-text{display:flex;flex-direction:column}
-.nav-brand{font-family:var(--ft);font-size:1rem;letter-spacing:2px;color:var(--o-text);transition:color var(--ease)}
-.nav-tagline{font-family:var(--fm);font-size:.5rem;letter-spacing:3px;color:var(--o-blue);transition:color var(--ease)}
-body.villain-mode .nav-brand{color:var(--v-text)}
-body.villain-mode .nav-tagline{color:var(--v-pink)}
-.nav-links{display:flex;align-items:center;gap:2.2rem}
-.nav-link{font-size:.82rem;font-weight:700;letter-spacing:.5px;color:var(--o-text2);position:relative;transition:color var(--ease)}
-.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--o-blue);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.nav-link:hover{color:var(--o-text)}.nav-link:hover::after{transform:scaleX(1)}
-body.villain-mode .nav-link{color:var(--v-text2)}
-body.villain-mode .nav-link::after{background:var(--v-pink)}
-body.villain-mode .nav-link:hover{color:var(--v-text)}
-.nav-apply{padding:.42rem 1.1rem;background:var(--o-text);color:#fff!important;border-radius:100px;transition:background var(--ease)}
-.nav-apply::after{display:none}
-body.villain-mode .nav-apply{background:var(--v-pink)}
-
-/* 모드 토글 — 오피스: 거의 투명 */
-.btn-toggle{
-  flex-shrink:0;padding:.38rem .8rem;border-radius:6px;
-  background:transparent;color:rgba(0,0,0,.18);
-  font-size:.65rem;font-weight:700;letter-spacing:3px;white-space:nowrap;
-  border:1px solid rgba(0,0,0,.07);transition:all var(--ease);
-}
-.btn-toggle:hover{color:rgba(0,0,0,.45);border-color:rgba(0,0,0,.18)}
-body.villain-mode .btn-toggle{background:transparent;border:2px solid var(--v-pink);color:var(--v-pink);font-size:.78rem;padding:.48rem 1.2rem;border-radius:4px;letter-spacing:1px}
-body.villain-mode .btn-toggle:hover{background:rgba(255,0,130,.1);box-shadow:0 0 14px rgba(255,0,130,.3)}
-.tl-villain{display:none}
-body.villain-mode .tl-office{display:none}
-body.villain-mode .tl-villain{display:inline}
-
-/* ═══════════════════════
    HERO SHARED
 ═══════════════════════ */
 .hero-section{position:relative;display:grid}
@@ -553,15 +510,20 @@ body.villain-mode .ben-card:hover{border-color:var(--v-green);box-shadow:0 0 24p
 /* ═══════════════════════
    CTA SECTION
 ═══════════════════════ */
+.cta-footer-bg{
+  position:relative;overflow:hidden;background:var(--o-bg2);
+  transition:background var(--ease);
+}
+body.villain-mode .cta-footer-bg{background:#000}
+
 .cta-section{
   position:relative;overflow:hidden;text-align:center;
   /* 오피스 */
-  padding:8rem 2.5rem;background:var(--o-bg2);
-  transition:background var(--ease), min-height var(--ease);
+  padding:8rem 2.5rem;
+  transition:min-height var(--ease);
 }
 /* 빌런: 전체화면, 인물들이 텍스트 둘러쌈 */
 body.villain-mode .cta-section{
-  background:#000;
   min-height:100vh;
   display:flex;align-items:center;justify-content:center;
   padding:0;
@@ -649,22 +611,6 @@ body.villain-mode .btn-cta{
 }
 body.villain-mode .btn-cta:hover{box-shadow:0 8px 30px rgba(255,0,130,.65)}
 
-/* ═══════════════════════
-   FOOTER
-═══════════════════════ */
-.site-footer{position:relative;overflow:hidden;padding:2rem 2.5rem;background:#03050a;color:rgba(255,255,255,.38);font-size:.8rem;transition:background var(--ease)}
-body.villain-mode .site-footer{border-top:1px solid var(--v-border)}
-.footer-g{position:absolute;pointer-events:none;opacity:.07;transition:opacity var(--ease)}
-body.villain-mode .footer-g{opacity:.25;filter:saturate(1.3)}
-.fg1{width:15%;top:-60%;right:7%;transform:rotate(10deg)}
-.footer-inner{position:relative;z-index:1;width:min(100%,1280px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
-.footer-brand-wrap{display:flex;align-items:center;gap:.8rem}
-.footer-logo{width:34px;height:34px;object-fit:contain;flex-shrink:0}
-.footer-brand{font-family:var(--ft);font-size:1rem;color:#fff;letter-spacing:2px;display:block}
-.footer-copy{font-size:.68rem;color:rgba(255,255,255,.28);display:block}
-.footer-nav{display:flex;gap:1.8rem}
-.footer-nav a{color:rgba(255,255,255,.38);font-size:.78rem;font-weight:700;letter-spacing:.5px;transition:color .2s}
-.footer-nav a:hover{color:var(--v-pink)}
 
 /* ═══════════════════════
    RESPONSIVE
@@ -694,8 +640,6 @@ body.villain-mode .v-stats{margin:1.4rem auto 0}
 body.villain-mode .hero-card-villain{display:none}
 
 @media(max-width:900px){
-  .nav-inner{padding:0 1.2rem;gap:1rem}
-  .nav-links{display:none}
   .hero-office-content,.hero-villain-content{flex-direction:column;padding:6rem 1.4rem 3rem;gap:2.5rem}
   .hero-card-office,.hero-card-villain{width:100%}
   .about-section{flex-direction:column;padding:5rem 1.4rem;gap:3rem}
@@ -703,7 +647,6 @@ body.villain-mode .hero-card-villain{display:none}
   .dept-section,.benefit-section{padding:5rem 1.4rem}
   .cta-section{padding:5rem 1.4rem}
   body.villain-mode .cta-section{padding:0;min-height:100vh}
-  .footer-inner{flex-direction:column;text-align:center}
   .graffiti-divider{height:55px}
   .v-stats{gap:1rem;padding:.7rem 1rem}
   .vf{display:none}
@@ -711,76 +654,6 @@ body.villain-mode .hero-card-villain{display:none}
 @media(max-width:480px){
   .title-office{font-size:clamp(3.5rem,14vw,5rem)}
   .title-villain{font-size:clamp(4rem,16vw,6rem)}
-  .btn-toggle{font-size:.58rem;padding:.35rem .7rem}
 }
 ::selection{background:var(--o-blue);color:#fff}
 body.villain-mode ::selection{background:var(--v-pink)}
-
-/* ═══════════════════════
-   OFFICE HIDDEN VILLAIN BUTTON HOVER
-═══════════════════════ */
-
-/* 오피스 모드에서만 ··· 버튼 스타일 덮어쓰기 */
-body.office-mode .btn-toggle {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-
-  min-width: 58px;
-  height: 38px;
-
-  background: rgba(255, 255, 255, 0.38);
-  color: rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 10px;
-
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.03),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-
-  transition:
-    color 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-body.office-mode .btn-toggle::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  opacity: 0;
-
-  border-radius: inherit;
-
-  background: conic-gradient(
-    from 0deg,
-    rgba(255, 0, 130, 0),
-    rgba(255, 0, 130, 0.95),
-    rgba(37, 99, 235, 0.85),
-    rgba(255, 255, 255, 0.85),
-    rgba(255, 0, 130, 0.95),
-    rgba(255, 0, 130, 0)
-  );
-
-  filter: blur(8px);
-  transform: scale(1);
-
-  transition:
-    opacity 0.35s ease,
-    filter 0.35s ease;
-  animation: pandora-border-spin 2.8s linear infinite;
-}
-
-body.office-mode .btn-toggle:hover::before {
-  opacity: 0.9;
-  filter: blur(10px);
-}
-
-@keyframes pandora-border-spin {
-  to {
-    transform: scale(1) rotate(360deg);
-  }
-}

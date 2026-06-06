@@ -57,76 +57,6 @@ img { display: block; }
   opacity: 0.7;
 }
 
-/* ══════════════════════════════════
-   HEADER
-   ══════════════════════════════════ */
-.site_header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  height: var(--header_h);
-  background: rgba(5, 5, 12, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-.header_inner {
-  width: min(calc(100% - 40px), var(--max_w));
-  margin: 0 auto;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* 헤더 로고 */
-.site_logo {
-  display: inline-flex;
-  align-items: center;
-}
-
-.logo_img {
-  height: 48px;
-  width: auto;
-  object-fit: contain;
-  margin-left: -20px;
-}
-
-/* 내비게이션 */
-.site_nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.site_nav a {
-  padding: 7px 16px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.45);
-  border-radius: 4px;
-  transition: color 0.2s;
-  position: relative;
-}
-
-.site_nav a:hover { color: #fff; }
-
-.site_nav a.is_active {
-  color: #fff;
-}
-
-.site_nav a.is_active::after {
-  content: "";
-  position: absolute;
-  bottom: -2px; left: 16px; right: 16px;
-  height: 2px;
-  background: var(--pink);
-  border-radius: 2px;
-  box-shadow: 0 0 8px var(--pink);
-}
-
 /* ══════════════════════════════
    MAIN
    ══════════════════════════════ */
@@ -697,47 +627,6 @@ img { display: block; }
 /* ══════════════════════════════
    FOOTER
    ══════════════════════════════ */
-.site_footer {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding: 22px 20px 28px;
-}
-
-.footer_inner {
-  width: min(calc(100% - 40px), var(--max_w));
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.footer_brand {
-  font-family: "Black Han Sans", sans-serif;
-  font-size: 0.9rem;
-  color: #fff;
-  margin-bottom: 4px;
-}
-
-.footer_copy {
-  font-size: 0.72rem;
-  color: var(--text_dim);
-}
-
-.footer_nav {
-  display: flex;
-  gap: 20px;
-}
-
-.footer_nav a {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text_dim);
-  transition: color 0.2s;
-}
-
-.footer_nav a:hover { color: #fff; }
 
 /* ══════════════════════════════
    RESPONSIVE
@@ -760,8 +649,6 @@ img { display: block; }
 }
 
 @media (max-width: 560px) {
-  .header_inner { flex-direction: column; align-items: flex-start; padding: 12px 0; }
-  .site_header { height: auto; }
   .page_main { padding-top: 100px; }
 
   .footer_inner { flex-direction: column; gap: 14px; text-align: center; }

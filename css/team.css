@@ -74,83 +74,6 @@ img {
 }
 
 /* ═══════════════════════════════════
-   HEADER : 상단 고정 내비게이션 바
-   ═══════════════════════════════════ */
-.site_header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  height: var(--header_h);
-  /* 반투명 + 블러 유리 효과 */
-  background: rgba(6, 6, 12, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-}
-
-.header_inner {
-  width: min(calc(100% - 40px), var(--max_w));
-  margin: 0 auto;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* 로고 이미지 */
-.site_logo {
-  display: inline-flex;
-  align-items: center;
-}
-
-.logo_img {
-  height: 48px;
-  width: auto;
-  object-fit: contain;
-  margin-left: -20px;
-}
-
-/* 내비게이션 */
-.site_nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.site_nav a {
-  padding: 8px 18px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.55);
-  border-radius: 4px;
-  transition: color 0.2s ease;
-  position: relative;
-}
-
-.site_nav a:hover {
-  color: #ffffff;
-}
-
-/* 현재 활성 메뉴 — 흰색 텍스트 + 하단 밑줄 */
-.site_nav a.is_active {
-  color: #ffffff;
-}
-
-.site_nav a.is_active::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 18px;
-  right: 18px;
-  height: 2px;
-  background: #ffffff;
-  border-radius: 2px;
-}
-
-/* ═══════════════════════════════════
    MAIN : 페이지 콘텐츠 래퍼
    헤더 높이만큼 상단 여백 확보
    ═══════════════════════════════════ */
@@ -483,19 +406,6 @@ img {
 .member_card[data-color="cyan"]  .member_roles li::before { color: var(--cyan); }
 .member_card[data-color="yellow"].member_roles li::before { color: var(--yellow); }
 
-/* ═══════════════════════════════
-   FOOTER
-   ═══════════════════════════════ */
-.site_footer {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: 22px 20px 32px;
-  color: var(--text_dim);
-  font-size: 0.82rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
-
 /* ═══════════════════════════════════════
    RESPONSIVE : 반응형 레이아웃
    ═══════════════════════════════════════ */
@@ -520,28 +430,7 @@ img {
   }
 }
 
-/* 680px 이하: 헤더 세로 정렬 */
 @media (max-width: 680px) {
-  .site_header {
-    height: auto;
-  }
-
-  .header_inner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 14px 0;
-    gap: 10px;
-  }
-
-  .logo_img {
-    height: 38px;
-  }
-
-  .site_nav {
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
   .page_main {
     padding-top: 110px;
   }
