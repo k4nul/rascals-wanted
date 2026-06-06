@@ -3,8 +3,364 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rascals Wanted</title>
+    <title>Rascals Corp — Professional Career Platform</title>
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+    <script src="./js/main.js" defer></script>
   </head>
-  <body></body>
+  <body id="main-body" class="office-mode">
+
+    <!-- 커스텀 커서 -->
+    <div class="cursor-ring"  id="cursor-ring"></div>
+    <div class="cursor-dot"   id="cursor-dot"></div>
+
+    <!-- ══════════════════════════════
+         모드 전환 시퀀스 오버레이
+         1) 글리치  2) 블랙아웃  3) 터미널 해킹  4) 그래피티 폭발
+    ══════════════════════════════ -->
+
+    <!-- PHASE 1: 글리치 캔버스 (현재 화면 위에 겹침) -->
+    <canvas class="glitch-canvas" id="glitch-canvas"></canvas>
+
+    <!-- PHASE 2-4: 메인 오버레이 -->
+    <div class="mode-overlay" id="mode-overlay">
+
+      <!-- PHASE 3: 터미널 해킹 화면 -->
+      <div class="ov-terminal" id="ov-terminal">
+        <!-- 터미널 스캔라인 -->
+        <div class="ov-scanlines"></div>
+        <!-- 터미널 노이즈 -->
+        <div class="ov-noise"></div>
+
+        <div class="ov-terminal-box">
+          <div class="ov-terminal-topbar">
+            <span class="ov-dot r"></span>
+            <span class="ov-dot y"></span>
+            <span class="ov-dot g"></span>
+            <span class="ov-topbar-label">RASCALS_HIDDEN_NETWORK — bash</span>
+          </div>
+          <div class="ov-terminal-body">
+            <p class="ov-network-label">// RASCALS HIDDEN NETWORK</p>
+            <h2 class="ov-title" id="ov-title">SYSTEM OVERRIDE</h2>
+            <div class="ov-output" id="ov-output"></div>
+            <div class="ov-bar-wrap"><div class="ov-bar" id="ov-bar"></div></div>
+          </div>
+          <div class="ov-brand">
+            <img src="./images/assets/Logo.png" class="ov-logo" alt="" onerror="this.style.display='none'" />
+            <div class="ov-brand-text">
+              <span>RASCALS</span><span class="ov-brand-red">WANTED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4: 그래피티 폭발 레이어 (터미널 위에) -->
+      <div class="ov-burst" id="ov-burst">
+        <img src="./images/game/graffiti_1.png"                             class="bi bi1" alt="" />
+        <img src="./images/game/graffiti_2.png"                             class="bi bi2" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_pink_splatter_02.png"  class="bi bi3" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_blue_arrow_10.png"     class="bi bi4" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_purple_cross_06.png"   class="bi bi5" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_green_smile_03.png"    class="bi bi6" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_pink_cross_09.png"     class="bi bi7" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_black_drip_01.png"     class="bi bi8" alt="" />
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════
+         NAV
+    ══════════════════════════════ -->
+    <header class="site-header" id="site-header">
+      <nav class="nav-inner">
+        <a href="./index.html" class="nav-logo">
+          <div class="nav-logo-icon">
+            <img src="./images/assets/Logo.png" class="logo-img" alt="R"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <span class="logo-fb">R</span>
+          </div>
+          <div class="nav-logo-text">
+            <span class="nav-brand"   data-office="Rascals Corp"                data-villain="Rascals Wanted">Rascals Corp</span>
+            <span class="nav-tagline" data-office="PROFESSIONAL CAREER PLATFORM" data-villain="RESTRICTED RECRUITMENT NETWORK">PROFESSIONAL CAREER PLATFORM</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#section-about"       class="nav-link" data-office="About"       data-villain="Origin">About</a></li>
+          <li><a href="#section-departments" class="nav-link" data-office="Departments" data-villain="Divisions">Departments</a></li>
+          <li><a href="./game.html"          class="nav-link" data-office="Careers"     data-villain="Test">Careers</a></li>
+          <li><a href="./team.html"          class="nav-link" data-office="Team"        data-villain="Crew">Team</a></li>
+          <li><a href="./form.html"          class="nav-link nav-apply"                 data-office="Apply" data-villain="Join">Apply</a></li>
+        </ul>
+
+        <!-- 오피스: 숨겨진 ··· / 빌런: Office Mode 버튼 -->
+        <button class="btn-toggle" id="btn-toggle" type="button">
+          <span class="tl-office">···</span>
+          <span class="tl-villain">Office Mode</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ══════════════════════════════
+           HERO
+      ══════════════════════════════ -->
+      <section class="hero-section">
+
+        <!-- ─── OFFICE HERO ─── -->
+        <div class="hero-office" id="hero-office">
+          <div class="hero-office-content">
+            <div class="hero-left">
+              <span class="badge-office">PROFESSIONAL CAREER PLATFORM</span>
+              <h1 class="title-office">
+                <span class="hw" style="--d:0s">BUILD</span>
+                <span class="hw" style="--d:.07s">YOUR</span><br/>
+                <span class="hw" style="--d:.14s">CAREER</span>
+                <span class="hw" style="--d:.21s">WITH</span><br/>
+                <span class="hw" style="--d:.28s">US</span>
+              </h1>
+              <p class="desc-office">Rascals Corp는 성장하는 인재를 위한 커리어 플랫폼입니다.<br/>안정적인 환경, 체계적인 협업, 그리고 새로운 기회를 제공합니다.</p>
+              <div class="cta-row">
+                <a href="./form.html"    class="btn-primary-o">지원하기</a>
+                <a href="#section-about" class="btn-secondary-o">회사 소개</a>
+              </div>
+            </div>
+            <div class="hero-card-office">
+              <div class="hiring-stamp">Now Hiring</div>
+              <h3 class="card-title-o">Creative Operators</h3>
+              <p class="card-desc-o">문제를 다르게 바라보고, 빠르게 움직이며,<br/>팀과 함께 성장할 수 있는 인재를 찾고 있습니다.</p>
+              <ul class="card-traits-o">
+                <li>협업 능력</li>
+                <li>문제 해결력</li>
+                <li>도전 정신</li>
+              </ul>
+            </div>
+          </div>
+          <!-- 이스터에그 -->
+          <div class="easter-egg" id="easter-egg">something feels off?</div>
+        </div>
+
+        <!-- ─── VILLAIN HERO ─── -->
+        <div class="hero-villain" id="hero-villain">
+
+          <!-- 배경: background.png -->
+          <img src="./images/background.png" class="v-bg-img" alt="" />
+
+          <!-- 배경 글로우 -->
+          <div class="v-glow"></div>
+          <div class="v-scanlines"></div>
+
+          <!-- 배경 대형 텍스트 -->
+          <div class="v-bg-word">RASCALS</div>
+
+          <!-- 떠다니는 코드 레이블 (글자, 이미지 없음) -->
+          <div class="v-floats">
+            <span class="vf vf1">// SYSTEM INFILTRATED</span>
+            <span class="vf vf2">ACCESS_LEVEL: ROOT</span>
+            <span class="vf vf3">FIREWALL: BYPASSED</span>
+          </div>
+
+          <!-- 파티클 캔버스 -->
+          <canvas class="v-particles" id="v-particles"></canvas>
+
+          <!-- 실제 콘텐츠 — z-index 높게 -->
+          <div class="hero-villain-content">
+            <div class="hero-left">
+              <span class="badge-villain">RESTRICTED RECRUITMENT NETWORK</span>
+              <h1 class="title-villain">
+                <span class="vw" style="--d:0s">RASCALS</span><br/>
+                <span class="vw vw-accent" style="--d:.1s">WANTED</span>
+              </h1>
+              <p class="desc-villain">
+                <span id="tw-text"></span><span class="tw-cursor">▌</span>
+              </p>
+              <div class="cta-row" style="margin-top:1.8rem">
+                <a href="./game.html" class="btn-primary-v">입단 테스트 →</a>
+                <a href="./team.html" class="btn-secondary-v">크루 보기</a>
+              </div>
+              <div class="v-stats">
+                <div class="vs-item"><span class="vs-num" id="stat-ops">247</span><span class="vs-lbl">Active Ops</span></div>
+                <div class="vs-div"></div>
+                <div class="vs-item"><span class="vs-num" id="stat-mem">1,092</span><span class="vs-lbl">Crew Members</span></div>
+                <div class="vs-div"></div>
+                <div class="vs-item"><span class="vs-num">99%</span><span class="vs-lbl">Mission Rate</span></div>
+              </div>
+            </div>
+
+            <div class="hero-card-villain">
+              <div class="vc-header">
+                <div class="wanted-stamp">WANTED</div>
+                <div class="vc-live"><span class="live-dot"></span>LIVE</div>
+              </div>
+              <h3 class="vc-title">Rookie Rascals</h3>
+              <p class="vc-desc">전략, 잠입, 해킹, 심리전.<br/>중요한 건 네가 평범한 채용 공고에<br/>어울리지 않는다는 사실이다.</p>
+              <ul class="vc-traits">
+                <li>Rule-breaker mindset</li>
+                <li>Fast response under chaos</li>
+                <li>Loyalty to the crew</li>
+              </ul>
+              <div class="vc-scan"></div>
+            </div>
+          </div>
+
+          <div class="v-scroll-hint">
+            <span>SCROLL</span>
+            <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════
+           그래피티 구분선
+      ══════════════════════════════ -->
+      <div class="graffiti-divider">
+        <img src="./images/assets/graffiti_3/graffiti_3_black_splatter_05.png" class="gd gd1" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_pink_splatter_02.png"  class="gd gd2" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_blue_arrow_10.png"     class="gd gd3" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_green_smile_03.png"    class="gd gd4" alt="" />
+        <img src="./images/assets/graffiti_3/graffiti_3_purple_cross_06.png"   class="gd gd5" alt="" />
+        <div class="gd-neon"></div>
+      </div>
+
+      <!-- ══════════════════════════════
+           ABOUT
+      ══════════════════════════════ -->
+      <section class="about-section reveal-section" id="section-about">
+        <div class="about-visual">
+          <img src="./images/background.png"                            class="av-bg"      alt="" />
+          <img src="./images/game/graffiti_1.png"                            class="av-g av-main" alt="" />
+          <img src="./images/assets/graffiti_3/graffiti_3_pink_splatter_02.png" class="av-g av-g1"  alt="" />
+          <img src="./images/assets/graffiti_3/graffiti_3_green_smile_03.png"   class="av-g av-g2"  alt="" />
+          <img src="./images/assets/Logo.png"                                        class="av-logo-wm"  alt="" />
+          <img src="./images/game/wall_elements/wall_crack_06.png"   class="av-wall av-w1" alt="" />
+          <img src="./images/game/wall_elements/wall_sticker_05.png" class="av-wall av-w2" alt="" />
+          <div class="av-scan"></div>
+        </div>
+        <div class="about-text">
+          <p class="sec-label" data-office="ABOUT RASCALS CORP" data-villain="ABOUT RASCALS-WANTED">ABOUT RASCALS CORP</p>
+          <h2 class="sec-heading" data-office="우리는 성장을 돕는 팀입니다." data-villain="평범한 하루에 균열을 내는 조직">우리는 성장을 돕는 팀입니다.</h2>
+          <p class="about-desc"
+             data-office="Rascals Corp는 각 구성원이 최고의 역량을 발휘할 수 있도록 체계적인 환경과 협업 문화를 제공합니다."
+             data-villain="반복되는 회의, 상사의 눈치, 끝나지 않는 업무. 악당 세계관 안에서 유쾌하게 풀어냅니다.">
+            Rascals Corp는 각 구성원이 최고의 역량을 발휘할 수 있도록 체계적인 환경과 협업 문화를 제공합니다.
+          </p>
+          <div class="about-tags">
+            <span data-office="✓ 체계적인 환경" data-villain="✓ 무해한 장난">✓ 체계적인 환경</span>
+            <span data-office="✓ 팀 협업"       data-villain="✓ 스트레스 해방">✓ 팀 협업</span>
+            <span data-office="✓ 성장 기회"     data-villain="✓ 입단 테스트">✓ 성장 기회</span>
+          </div>
+          <a href="#section-departments" class="btn-about-more"
+             data-office="더 알아보기 →" data-villain="세계관 보기 →">더 알아보기 →</a>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════
+           DEPARTMENTS
+      ══════════════════════════════ -->
+      <section class="dept-section reveal-section" id="section-departments">
+        <img src="./images/assets/graffiti_3/graffiti_3_black_splatter_05.png" class="dept-bg-g dbg1" alt="" />
+        <img src="./images/game/graffiti_2.png"                             class="dept-bg-g dbg2" alt="" />
+        <div class="sec-header">
+          <p class="sec-label">주요 부서 소개</p>
+          <h2 class="sec-heading-c" data-office="함께할 팀을 찾고 있습니다" data-villain="Choose Your Division">함께할 팀을 찾고 있습니다</h2>
+        </div>
+        <div class="dept-grid">
+          <div class="dept-card reveal-card" style="--cd:0s">
+            <img src="./images/assets/graffiti_3/graffiti_3_black_arrow_07.png" class="dc-g" alt="" />
+            <span class="dc-num">01</span><span class="dc-icon">🎯</span>
+            <h3 class="dc-name" data-office="전략기획부"    data-villain="장난전략부">전략기획부</h3>
+            <p  class="dc-desc" data-office="비즈니스 방향성을 설계하고 실행합니다." data-villain="상황을 뒤집는 작전을 설계합니다.">비즈니스 방향성을 설계하고 실행합니다.</p>
+            <span class="dc-tag" data-office="Strategy" data-villain="TACTICAL OPS">Strategy</span>
+          </div>
+          <div class="dept-card reveal-card" style="--cd:.08s">
+            <img src="./images/assets/graffiti_3/graffiti_3_pink_cross_09.png" class="dc-g" alt="" />
+            <span class="dc-num">02</span><span class="dc-icon">🔐</span>
+            <h3 class="dc-name" data-office="정보보안팀"    data-villain="암호해독부">정보보안팀</h3>
+            <p  class="dc-desc" data-office="데이터 보안과 시스템 안정성을 책임집니다." data-villain="복잡한 단서와 퍼즐을 풉니다.">데이터 보안과 시스템 안정성을 책임집니다.</p>
+            <span class="dc-tag" data-office="Security" data-villain="CIPHER OPS">Security</span>
+          </div>
+          <div class="dept-card reveal-card" style="--cd:.16s">
+            <img src="./images/assets/graffiti_3/graffiti_3_green_smile_03.png" class="dc-g" alt="" />
+            <span class="dc-num">03</span><span class="dc-icon">💬</span>
+            <h3 class="dc-name" data-office="커뮤니케이션팀" data-villain="말장난협상부">커뮤니케이션팀</h3>
+            <p  class="dc-desc" data-office="내외부 커뮤니케이션 전략을 수립합니다." data-villain="유머와 말솜씨로 위기를 넘깁니다.">내외부 커뮤니케이션 전략을 수립합니다.</p>
+            <span class="dc-tag" data-office="Comms" data-villain="PSYCH OPS">Comms</span>
+          </div>
+          <div class="dept-card reveal-card" style="--cd:.24s">
+            <img src="./images/assets/graffiti_3/graffiti_3_purple_crown_04.png" class="dc-g" alt="" />
+            <span class="dc-num">04</span><span class="dc-icon">⚡</span>
+            <h3 class="dc-name" data-office="운영지원부"    data-villain="도주훈련부">운영지원부</h3>
+            <p  class="dc-desc" data-office="조직의 원활한 운영과 프로세스를 관리합니다." data-villain="장애물 회피와 순발력을 담당합니다.">조직의 원활한 운영과 프로세스를 관리합니다.</p>
+            <span class="dc-tag" data-office="Operations" data-villain="EVADE OPS">Operations</span>
+          </div>
+          <div class="dept-card reveal-card" style="--cd:.32s">
+            <img src="./images/assets/graffiti_3/graffiti_3_halftone_11.png" class="dc-g" alt="" />
+            <span class="dc-num">05</span><span class="dc-icon">🛡</span>
+            <h3 class="dc-name" data-office="총무팀"        data-villain="후방지원부">총무팀</h3>
+            <p  class="dc-desc" data-office="조직 전반의 행정과 자원 관리를 담당합니다." data-villain="조직 운영과 지원을 맡습니다.">조직 전반의 행정과 자원 관리를 담당합니다.</p>
+            <span class="dc-tag" data-office="Admin" data-villain="SUPPORT OPS">Admin</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════
+           BENEFITS
+      ══════════════════════════════ -->
+      <section class="benefit-section reveal-section" id="section-benefits">
+        <img src="./images/assets/Logo.png" class="ben-logo-wm" alt="" />
+        <h2 class="sec-heading-c ben-title" data-office="함께하면 얻는 것들" data-villain="당신이 얻을 수 있는 것">함께하면 얻는 것들</h2>
+        <div class="ben-grid">
+          <div class="ben-card reveal-card" style="--cd:0s"><span class="ben-icon">🚀</span><h4 class="ben-name" data-office="빠른 성장" data-villain="스트레스 해방">빠른 성장</h4><p class="ben-desc" data-office="체계적인 피드백과 멘토링" data-villain="답답함을 유쾌하게 전환">체계적인 피드백과 멘토링</p></div>
+          <div class="ben-card reveal-card" style="--cd:.08s"><span class="ben-icon">🤝</span><h4 class="ben-name" data-office="팀 문화" data-villain="소속감">팀 문화</h4><p class="ben-desc" data-office="수평적이고 투명한 조직" data-villain="비밀 조직의 일원">수평적이고 투명한 조직</p></div>
+          <div class="ben-card reveal-card" style="--cd:.16s"><span class="ben-icon">💡</span><h4 class="ben-name" data-office="자율과 책임" data-villain="성장과 재미">자율과 책임</h4><p class="ben-desc" data-office="스스로 결정하고 성과를 낸다" data-villain="게임과 결과 피드백">스스로 결정하고 성과를 낸다</p></div>
+          <div class="ben-card reveal-card" style="--cd:.24s"><span class="ben-icon">🎯</span><h4 class="ben-name" data-office="명확한 목표" data-villain="코드네임">명확한 목표</h4><p class="ben-desc" data-office="방향이 분명한 프로젝트" data-villain="나만의 악당 정체성">방향이 분명한 프로젝트</p></div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════
+           CTA
+      ══════════════════════════════ -->
+      <section class="cta-section reveal-section" id="section-cta">
+        <!-- background.png: villain 모드 배경 (캐릭터들이 텍스트를 둘러쌈) -->
+        <img src="./images/background.png" class="cta-bg-img" alt="" />
+        <!-- 중앙 텍스트 가독성 오버레이 -->
+        <div class="cta-overlay"></div>
+        <!-- 오피스: 로고 워터마크 -->
+        <img src="./images/assets/Logo.png" class="cta-logo-wm" alt="" />
+        <!-- 오피스: 배경 대형 텍스트 -->
+        <div class="cta-bg-word" data-office="JOIN US" data-villain="">JOIN US</div>
+
+        <!-- 콘텐츠: 화면 중앙에 떠있는 구조 -->
+        <div class="cta-inner">
+          <p class="sec-label" data-office="채용 중" data-villain="ARE YOU RASCAL ENOUGH?">채용 중</p>
+          <h2 class="cta-title" data-office="함께할 준비가 되셨나요?" data-villain="준비됐나?">함께할 준비가 되셨나요?</h2>
+          <p class="cta-desc"
+             data-office="지금 지원하고 Rascals Corp의 일원이 되세요."
+             data-villain="입단 테스트를 통과하고 라스칼의 신입이 되어라.">지금 지원하고 Rascals Corp의 일원이 되세요.</p>
+          <a href="./form.html" class="btn-cta"
+             data-office="지원서 제출하기 →" data-villain="입단 테스트 시작하기 →">지원서 제출하기 →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <img src="./images/assets/graffiti_3/graffiti_3_pink_splatter_02.png" class="footer-g fg1" alt="" />
+      <div class="footer-inner">
+        <div class="footer-brand-wrap">
+          <img src="./images/assets/Logo.png" class="footer-logo" alt="" onerror="this.style.display='none'" />
+          <div>
+            <span class="footer-brand" data-office="Rascals Corp" data-villain="RASCALS WANTED">Rascals Corp</span>
+            <span class="footer-copy">© 2026 Rascals. All rights reserved.</span>
+          </div>
+        </div>
+        <nav class="footer-nav">
+          <a href="./index.html">Home</a>
+          <a href="./team.html">Team</a>
+          <a href="./game.html">Game</a>
+          <a href="./form.html">Apply</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
 </html>

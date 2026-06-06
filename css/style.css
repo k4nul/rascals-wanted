@@ -1,0 +1,18 @@
+/* ================================
+   style.css — 공통 base 스타일
+   (game.css와 동일한 base 유지)
+   ================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  background: #03050a;
+  color: #ffffff;
+}
