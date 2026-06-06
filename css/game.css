@@ -8,16 +8,26 @@ body {
     overflow-x: hidden;
 }
 
-body {
-    background: #03050a;
-    color: #ffffff;
+
+.bg_layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.7;
 }
 
 .game-page {
     min-height: calc(100vh - 80px);
-    padding: 48px 20px 28px;
+    padding: 104px 20px 28px;
     background:
-        linear-gradient(rgba(3, 5, 10, 0.88), rgba(3, 5, 10, 0.95)),
+        linear-gradient(rgba(3, 5, 10, 0), rgba(3, 5, 10, 0.95)),
         #03050a;
     overflow-x: hidden;
 }
@@ -309,53 +319,9 @@ kbd {
     background: rgba(255,255,255,0.15);
 }
 
-.site-footer {
-    padding: 24px 20px 32px;
-    background: #03050a;
-    color: #94a3b8;
-    font-size: 0.85rem;
-}
-
-.footer-inner {
-    width: min(100%, 1280px);
-    max-width: 100%;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 32px;
-    flex-wrap: wrap;
-}
-
-.footer-brand {
-    color: #ffffff;
-    font-weight: 900;
-}
-
-.footer-copy {
-    color: #94a3b8;
-}
-
-.footer-nav {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.footer-nav a {
-    color: #a8bdd6;
-    text-decoration: none;
-    font-weight: 800;
-}
-
-.footer-nav a:hover {
-    color: #ff3d93;
-}
-
 @media (max-width: 900px) {
     .game-page {
-        padding: 32px 12px 22px;
+        padding: 92px 12px 22px;
     }
 
     .game-header {
@@ -394,7 +360,7 @@ kbd {
 
     .game-page {
         min-height: auto;
-        padding: 32px 8px 0;
+        padding: 88px 8px 0;
     }
 
     .start-prompt {

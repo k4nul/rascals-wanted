@@ -4,10 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rascals Wanted Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Han+Sans&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/game.css" />
+    <script src="./js/site-mode.js" defer></script>
     <script src="./js/game.js" defer></script>
   </head>
-  <body>
+  <body class="common-villain-header">
+
+    <div class="bg_layer">
+      <img src="./images/background-game.png" alt="" class="bg_img" />
+    </div>
+
+    <header class="site-header" id="site-header">
+      <nav class="nav-inner">
+        <a href="./index.html" class="nav-logo">
+          <div class="nav-logo-icon">
+            <img src="./images/assets/Logo.png" class="logo-img" alt="R"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <span class="logo-fb">R</span>
+          </div>
+          <div class="nav-logo-text">
+            <span class="nav-brand"   data-office="Rascals Corp"                data-villain="Rascals Wanted">Rascals Wanted</span>
+            <span class="nav-tagline" data-office="PROFESSIONAL CAREER PLATFORM" data-villain="RESTRICTED RECRUITMENT NETWORK">RESTRICTED RECRUITMENT NETWORK</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="./index.html#section-about"       class="nav-link" data-office="About"       data-villain="Origin">Origin</a></li>
+          <li><a href="./index.html#section-departments" class="nav-link" data-office="Departments" data-villain="Divisions">Divisions</a></li>
+          <li><a href="./game.html"          class="nav-link" data-office="Careers"     data-villain="Test">Test</a></li>
+          <li><a href="./team.html"          class="nav-link" data-office="Team"        data-villain="Crew">Crew</a></li>
+          <li><a href="./form.html"          class="nav-link nav-apply"                 data-office="Apply" data-villain="Join">Join</a></li>
+        </ul>
+
+        <!-- 오피스: 숨겨진 ··· / 빌런: Office Mode 버튼 -->
+        <button class="btn-toggle" id="btn-toggle" type="button">
+          <span class="tl-office">···</span>
+          <span class="tl-villain">Office Mode</span>
+        </button>
+      </nav>
+    </header>
     <main class="game-page">
       <div class="game-wrapper">
         <div class="game-header">
@@ -70,15 +109,17 @@
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span class="footer-brand">RASCALS WANTED</span>
-        <span class="footer-copy">© 2026 Rascals Wanted. All rights reserved.</span>
-        <nav class="footer-nav">
-          <a href="./index.html">HOME</a>
-          <a href="./team.html">TEAM</a>
-          <a href="./game.html">GAME</a>
-          <a href="./game.html">APPLY</a>
+    <footer class="site_footer">
+      <div class="footer_inner">
+        <div class="footer_left">
+          <p class="footer_brand">RASCALS WANTED</p>
+          <p class="footer_copy">Rascals Wanted · Web Client Computing Team Project</p>
+        </div>
+        <nav class="footer_nav">
+          <a href="index.html">HOME</a>
+          <a href="team.html">TEAM</a>
+          <a href="game.html">GAME</a>
+          <a href="form.html">APPLY</a>
         </nav>
       </div>
     </footer>
