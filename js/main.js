@@ -1,238 +1,528 @@
-const hacking_lines = [
-  {
-    text: "connect rascals-wanted://office-system",
-    type: "normal",
-    progress: 8,
-  },
-  {
-    text: "handshake accepted from anonymous_rascal",
-    type: "success",
-    progress: 14,
-  },
-  {
-    text: "bypass boring_meeting_firewall...",
-    type: "warning",
-    progress: 22,
-  },
-  {
-    text: "scan stress_level --target=new_employee",
-    type: "normal",
-    progress: 31,
-  },
-  {
-    text: "detected: 업무압박 / 상사눈치 / 반복되는회사생활",
-    type: "danger",
-    progress: 43,
-  },
-  {
-    text: "extract hidden desire: harmless_rebellion",
-    type: "normal",
-    progress: 52,
-  },
-  {
-    text: "inject mission_core: prank_strategy",
-    type: "success",
-    progress: 61,
-  },
-  {
-    text: "load departments: 장난전략부, 암호해독부, 도주훈련부",
-    type: "normal",
-    progress: 72,
-  },
-  {
-    text: "decrypt codename seed...",
-    type: "warning",
-    progress: 80,
-  },
-  {
-    text: "render ascii signature: RASCALS",
-    type: "success",
-    progress: 88,
-  },
-  {
-    text: "grant permission: villain_mode",
-    type: "success",
-    progress: 96,
-  },
-  {
-    text: "ACCESS GRANTED. welcome to Rascals Wanted.",
-    type: "success",
-    progress: 100,
-  },
+/**
+ * main.js — 담당: 이해성 (feature/main-screen)
+ */
+'use strict';
+
+/* ── CONSTANTS ── */
+/** @type {string[]} */
+const VILLAIN_LINES = [
+  'office interface disconnected...',
+  'firewall bypass completed...',
+  'graffiti payload injected...',
+  'rascals wanted access granted',
+];
+/** @type {string[]} */
+const OFFICE_LINES = [
+  'clearing classified data...',
+  'restoring professional interface...',
+  'office mode activated',
+];
+/** @type {string[]} */
+const TYPEWRITER_LINES = [
+  '평범한 회사인 척 위장한 비밀 조직.',
+  '입단 테스트를 통과한 자만이 합류한다.',
+  '전략, 잠입, 해킹, 심리전 — 뭐든 괜찮다.',
+  '중요한 건 네가 여기 있다는 사실이다.',
 ];
 
+/* ── STATE ── */
+/** @type {boolean} */ let is_villain = false;
+/** @type {number}  */ let tw_timer = 0;
+/** @type {number}  */ let stat_timer = 0;
+
+/* ══════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════ */
 /**
- * @param {number} milliseconds
- * @returns {Promise<void>}
+ * 커스텀 커서를 초기화한다.
+ * @returns {void}
  */
-function wait(milliseconds) {
-  return new Promise(function (resolve) {
-    setTimeout(resolve, milliseconds);
+function init_cursor() {
+  const ring = document.getElementById('cursor-ring');
+  const dot  = document.getElementById('cursor-dot');
+  if (!ring || !dot) return;
+
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+  });
+
+  /** @returns {void} */
+  function animate_ring() {
+    rx += (mx - rx) * 0.13;
+    ry += (my - ry) *.13;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animate_ring);
+  }
+  animate_ring();
+
+  /* hover 클래스 */
+  document.querySelectorAll('a,button,input,select,textarea,.dept-card,.ben-card,.easter-egg').forEach((el) => {
+    el.addEventListener('mouseenter', () => ring.classList.add('is-hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('is-hovered'));
   });
 }
 
+/* ══════════════════════════════════════
+   PARTICLE SYSTEM
+══════════════════════════════════════ */
 /**
- * @param {HTMLElement} log_element
- * @param {string} text
- * @param {string} type
+ * villain 배경 파티클을 초기화한다.
  * @returns {void}
  */
-function append_hack_line(log_element, text, type) {
-  const line = document.createElement("p");
+function init_particles() {
+  const canvas = /** @type {HTMLCanvasElement|null} */ (document.getElementById('v-particles'));
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const COLORS = ['#ff0082','#00b4ff','#00ff88','#ffe600'];
 
-  line.className = `hack_log_line is_typing is_${type}`;
-  line.textContent = text;
+  /** @type {{x:number,y:number,vx:number,vy:number,r:number,color:string,life:number,max:number}[]} */
+  const pts = [];
 
-  log_element.appendChild(line);
-  log_element.scrollTop = log_element.scrollHeight;
+  /** @returns {void} */
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize, {passive:true});
+  resize();
 
-  setTimeout(function () {
-    line.classList.remove("is_typing");
-  }, 240);
+  let frame = 0;
+  /** @returns {void} */
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!is_villain) { ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    frame++;
+    if (frame % 7 === 0) {
+      pts.push({
+        x: Math.random() * canvas.width, y: canvas.height + 8,
+        vx: (Math.random()-.5)*.7, vy: -(0.3 + Math.random()*.65),
+        r: .8 + Math.random() * 2, color: COLORS[Math.floor(Math.random()*COLORS.length)],
+        life: 0, max: 180 + Math.random()*200,
+      });
+    }
+    for (let i = pts.length-1; i >= 0; i--) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy; p.life++;
+      ctx.globalAlpha = Math.sin((p.life/p.max)*Math.PI)*.45;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color; ctx.fill();
+      if (p.life >= p.max) pts.splice(i,1);
+    }
+    ctx.globalAlpha = 1;
+  }
+  tick();
 }
 
+/* ══════════════════════════════════════
+   MODE TRANSITION — 4단계 시퀀스
+   1) 글리치  2) 블랙아웃  3) 터미널 해킹  4) 그래피티 폭발
+══════════════════════════════════════ */
+
 /**
- * @param {number} progress
+ * 글리치 캔버스로 현재 화면을 흔든다.
+ * @param {number} duration_ms
+ * @param {Function} on_done
  * @returns {void}
  */
-function update_access_meter(progress) {
-  const access_meter_bar = document.querySelector("#access_meter_bar");
-  const access_meter_text = document.querySelector("#access_meter_text");
+function run_glitch_phase(duration_ms, on_done) {
+  const canvas = /** @type {HTMLCanvasElement|null} */ (document.getElementById('glitch-canvas'));
+  if (!canvas) { on_done(); return; }
 
-  if (!access_meter_bar || !access_meter_text) {
-    return;
-  }
+  const ctx = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.classList.add('is-active');
 
-  access_meter_bar.style.width = `${progress}%`;
-  access_meter_text.textContent = `${progress}%`;
-}
+  const start = performance.now();
+  let frame_id = 0;
 
-/**
- * @returns {void}
- */
-function reset_hacking_overlay() {
-  const hack_log = document.querySelector("#hack_log");
-  const hack_command = document.querySelector("#hack_command");
-  const hack_panel_status = document.querySelector("#hack_panel_status");
-  const rascals_ascii = document.querySelector("#rascals_ascii");
+  /** @returns {void} */
+  function draw_glitch() {
+    const elapsed = performance.now() - start;
+    const t = elapsed / duration_ms; // 0 → 1
 
-  if (hack_log) {
-    hack_log.innerHTML = "";
-  }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  if (hack_command) {
-    hack_command.textContent = "executing villain_mode_boot.sequence";
-  }
+    const w = canvas.width;
+    const h = canvas.height;
 
-  if (hack_panel_status) {
-    hack_panel_status.textContent = "BOOTING";
-  }
+    // ── RGB 색수차 띠 ──
+    const num_bands = Math.floor(4 + t * 12);
+    for (let i = 0; i < num_bands; i++) {
+      const band_y     = Math.random() * h;
+      const band_h     = 2 + Math.random() * (8 + t * 20);
+      const shift_r    = (Math.random() - .5) * (6 + t * 20);
+      const shift_b    = -shift_r * 1.5;
+      const alpha      = .35 + t * .45;
 
-  if (rascals_ascii) {
-    rascals_ascii.classList.remove("is_visible");
-  }
+      ctx.fillStyle = `rgba(255,0,100,${alpha})`;
+      ctx.fillRect(shift_r, band_y, w, band_h);
 
-  update_access_meter(0);
-}
-
-/**
- * @returns {Promise<void>}
- */
-async function play_hacking_sequence() {
-  const villain_overlay = document.querySelector("#villain_overlay");
-  const hack_log = document.querySelector("#hack_log");
-  const hack_command = document.querySelector("#hack_command");
-  const hack_panel_status = document.querySelector("#hack_panel_status");
-  const rascals_ascii = document.querySelector("#rascals_ascii");
-
-  if (
-    !villain_overlay ||
-    !hack_log ||
-    !hack_command ||
-    !hack_panel_status ||
-    !rascals_ascii
-  ) {
-    return;
-  }
-
-  reset_hacking_overlay();
-
-  villain_overlay.classList.remove("is_closing");
-  villain_overlay.setAttribute("aria-hidden", "false");
-  document.body.classList.add("villain_booting");
-
-  await wait(350);
-
-  for (const line of hacking_lines) {
-    append_hack_line(hack_log, line.text, line.type);
-    update_access_meter(line.progress);
-
-    if (line.text.includes("render ascii")) {
-      rascals_ascii.classList.add("is_visible");
-      hack_command.textContent = "rendering ./rascals_ascii --glitch=true";
+      ctx.fillStyle = `rgba(0,180,255,${alpha * .8})`;
+      ctx.fillRect(shift_b, band_y + band_h * .3, w, band_h * .6);
     }
 
-    await wait(line.progress > 85 ? 320 : 230);
+    // ── 스캔라인 깜빡임 ──
+    if (Math.random() < .4 + t * .4) {
+      const scan_y = Math.random() * h;
+      ctx.fillStyle = `rgba(0,255,136,${.06 + t * .1})`;
+      ctx.fillRect(0, scan_y, w, 1 + Math.random() * 3);
+    }
+
+    // ── 랜덤 픽셀 블록 ──
+    const num_blocks = Math.floor(t * 15);
+    for (let i = 0; i < num_blocks; i++) {
+      const bx = Math.random() * w;
+      const by = Math.random() * h;
+      const bw = 20 + Math.random() * 80;
+      const bh = 2 + Math.random() * 12;
+      ctx.fillStyle = `rgba(255,0,130,${.15 + Math.random() * .25})`;
+      ctx.fillRect(bx, by, bw, bh);
+    }
+
+    // ── 화면 전체 흔들림 (후반부) ──
+    if (t > .6) {
+      const shake = (t - .6) * 20;
+      ctx.fillStyle = `rgba(0,0,0,${(t - .6) * .8})`;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    if (elapsed < duration_ms) {
+      frame_id = requestAnimationFrame(draw_glitch);
+    } else {
+      cancelAnimationFrame(frame_id);
+      ctx.clearRect(0, 0, w, h);
+      canvas.classList.remove('is-active');
+      on_done();
+    }
   }
 
-  hack_panel_status.textContent = "ACCESS GRANTED";
-  hack_command.textContent = "villain mode successfully applied";
-
-  await wait(900);
-
-  villain_overlay.classList.add("is_closing");
-
-  await wait(520);
-
-  document.body.classList.remove("villain_booting");
-  document.body.classList.add("villain_mode");
-
-  villain_overlay.classList.remove("is_closing");
-  villain_overlay.setAttribute("aria-hidden", "true");
-
-  document.querySelector("#hero")?.scrollIntoView({ behavior: "smooth" });
+  frame_id = requestAnimationFrame(draw_glitch);
 }
 
 /**
+ * 터미널 해킹 텍스트를 타이핑한다.
+ * @param {string[]} lines
+ * @param {HTMLElement} output_el
+ * @param {HTMLElement} bar_el
+ * @param {Function} on_done
  * @returns {void}
  */
-function disable_villain_mode() {
-  document.body.classList.remove("villain_mode");
-  document.querySelector("#hero")?.scrollIntoView({ behavior: "smooth" });
+function run_terminal_phase(lines, output_el, bar_el, on_done) {
+  let idx = 0;
+
+  /** @returns {void} */
+  function type_line() {
+    if (idx >= lines.length) { setTimeout(on_done, 320); return; }
+
+    const span = document.createElement('span');
+    span.className = 'ov-output-line';
+    output_el.appendChild(span);
+
+    const line_text = lines[idx];
+    let char_idx = 0;
+
+    const char_timer = setInterval(() => {
+      span.textContent = line_text.slice(0, char_idx + 1);
+      char_idx++;
+      if (char_idx >= line_text.length) {
+        clearInterval(char_timer);
+        span.classList.add('done');
+        idx++;
+        bar_el.style.width = `${(idx / lines.length) * 100}%`;
+        setTimeout(type_line, 180 + Math.random() * 120);
+      }
+    }, 28 + Math.random() * 18);
+  }
+
+  type_line();
 }
 
 /**
+ * 그래피티 이미지들이 사방에서 팍 터지며 화면을 덮는다.
+ * @param {HTMLElement} burst_el
+ * @param {Function} on_done
  * @returns {void}
  */
-function init_villain_mode_toggle() {
-  const villain_mode_button = document.querySelector("#villain_mode_button");
+function run_burst_phase(burst_el, on_done) {
+  const imgs = burst_el.querySelectorAll('.bi');
 
-  if (!villain_mode_button) {
-    return;
-  }
+  /* 각 이미지의 시작점 (화면 바깥) */
+  const origins = [
+    { tx:'-120%', ty:'-80%',  rot:'-25deg', scale:.2 },
+    { tx:'120%',  ty:'80%',   rot:'15deg',  scale:.2 },
+    { tx:'100%',  ty:'-100%', rot:'30deg',  scale:.3 },
+    { tx:'-100%', ty:'80%',   rot:'-20deg', scale:.25 },
+    { tx:'80%',   ty:'-50%',  rot:'25deg',  scale:.2 },
+    { tx:'-80%',  ty:'60%',   rot:'-15deg', scale:.25 },
+    { tx:'0%',    ty:'-130%', rot:'10deg',  scale:.3 },
+    { tx:'30%',   ty:'130%',  rot:'-5deg',  scale:.25 },
+  ];
 
-  villain_mode_button.addEventListener("click", async function () {
-    const is_villain_mode = document.body.classList.contains("villain_mode");
-    const is_booting = document.body.classList.contains("villain_booting");
+  /* 시작 상태 세팅 */
+  imgs.forEach((img, i) => {
+    const o = origins[i] || origins[0];
+    const el = /** @type {HTMLElement} */ (img);
+    el.style.transition = 'none';
+    el.style.opacity    = '0';
+    el.style.transform  = `translate(${o.tx},${o.ty}) scale(${o.scale}) rotate(${o.rot})`;
+  });
 
-    if (is_booting) {
-      return;
-    }
+  /* 1프레임 뒤에 폭발 */
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    imgs.forEach((img, i) => {
+      const delay = i * 55;
+      setTimeout(() => {
+        const el = /** @type {HTMLElement} */ (img);
+        el.style.transition =
+          `opacity .35s ease ${delay}ms, transform .5s cubic-bezier(.34,1.4,.64,1) ${delay}ms`;
+        el.style.opacity   = '1';
+        el.style.transform = 'translate(0,0) scale(1) rotate(0deg)';
+      }, delay);
+    });
 
-    if (is_villain_mode) {
-      disable_villain_mode();
-      villain_mode_button.classList.remove("is_active");
-      villain_mode_button.setAttribute("aria-pressed", "false");
-      villain_mode_button.textContent = "Villain Mode";
-      return;
-    }
+    /* 모든 이미지 착지 후 완료 */
+    setTimeout(on_done, imgs.length * 55 + 600);
+  }));
+}
 
-    villain_mode_button.classList.add("is_active");
-    villain_mode_button.setAttribute("aria-pressed", "true");
-    villain_mode_button.textContent = "Normal Mode";
+/**
+ * 그래피티가 흩어지며 사라진다.
+ * @param {HTMLElement} burst_el
+ * @param {Function} on_done
+ * @returns {void}
+ */
+function run_scatter_phase(burst_el, on_done) {
+  const imgs = burst_el.querySelectorAll('.bi');
+  const exits = [
+    'translate(-120%,-100%) rotate(-30deg) scale(.1)',
+    'translate(130%,90%) rotate(20deg) scale(.1)',
+    'translate(110%,-110%) rotate(35deg) scale(.1)',
+    'translate(-110%,100%) rotate(-25deg) scale(.1)',
+    'translate(90%,-60%) rotate(30deg) scale(.1)',
+    'translate(-90%,70%) rotate(-20deg) scale(.1)',
+    'translate(10%,-140%) rotate(15deg) scale(.1)',
+    'translate(40%,140%) rotate(-10deg) scale(.1)',
+  ];
 
-    await play_hacking_sequence();
+  imgs.forEach((img, i) => {
+    const el = /** @type {HTMLElement} */ (img);
+    el.style.transition = `opacity .4s ease ${i*30}ms, transform .5s ease ${i*30}ms`;
+    el.style.opacity    = '0';
+    el.style.transform  = exits[i] || exits[0];
+  });
+
+  setTimeout(on_done, imgs.length * 30 + 500);
+}
+
+/**
+ * 전체 모드 전환 시퀀스를 실행한다.
+ * @param {boolean} to_villain
+ * @returns {void}
+ */
+function show_overlay(to_villain) {
+  const overlay    = document.getElementById('mode-overlay');
+  const ov_term    = document.getElementById('ov-terminal');
+  const ov_burst   = document.getElementById('ov-burst');
+  const output_el  = document.getElementById('ov-output');
+  const bar_el     = document.getElementById('ov-bar');
+  if (!overlay || !ov_term || !ov_burst || !output_el || !bar_el) return;
+
+  const lines = to_villain ? VILLAIN_LINES : OFFICE_LINES;
+
+  /* 초기화 */
+  output_el.innerHTML = '';
+  bar_el.style.width  = '0%';
+  ov_term.classList.remove('is-visible');
+  const burst_imgs = ov_burst.querySelectorAll('.bi');
+  burst_imgs.forEach((el) => {
+    /** @type {HTMLElement} */ (el).style.cssText = '';
+  });
+
+  /* ── PHASE 1: 글리치 (800ms) ── */
+  run_glitch_phase(800, () => {
+
+    /* ── PHASE 2: 블랙아웃 + 오버레이 등장 ── */
+    overlay.classList.add('is-active');
+
+    setTimeout(() => {
+      /* ── PHASE 3: 터미널 해킹 ── */
+      ov_term.classList.add('is-visible');
+
+      run_terminal_phase(lines, output_el, bar_el, () => {
+
+        /* ── PHASE 4: 그래피티 폭발 ── */
+        run_burst_phase(/** @type {HTMLElement} */ (ov_burst), () => {
+
+          /* 모드 적용 */
+          apply_mode(to_villain);
+
+          /* ── PHASE 5: 그래피티 흩어짐 + 오버레이 해제 ── */
+          run_scatter_phase(/** @type {HTMLElement} */ (ov_burst), () => {
+            overlay.classList.remove('is-active');
+            ov_term.classList.remove('is-visible');
+          });
+        });
+      });
+    }, 200);
   });
 }
 
-init_villain_mode_toggle();
+/* ══════════════════════════════════════
+   APPLY MODE
+══════════════════════════════════════ */
+/**
+ * 모드를 DOM에 적용한다.
+ * @param {boolean} to_villain
+ * @returns {void}
+ */
+function apply_mode(to_villain) {
+  is_villain = to_villain;
+  const body = document.getElementById('main-body');
+  if (!body) return;
+  body.classList.toggle('villain-mode', to_villain);
+  body.classList.toggle('office-mode', !to_villain);
+  update_dual_text();
+  if (to_villain) { start_typewriter(); start_stat_flicker(); }
+  else { clearInterval(tw_timer); clearInterval(stat_timer); }
+}
+
+/**
+ * data-office / data-villain 텍스트를 모드에 맞게 교체한다.
+ * @returns {void}
+ */
+function update_dual_text() {
+  const key = is_villain ? 'villain' : 'office';
+  document.querySelectorAll('[data-office][data-villain]').forEach((el) => {
+    const val = /** @type {HTMLElement} */ (el).dataset[key];
+    if (val !== undefined) el.textContent = val;
+  });
+}
+
+/* ══════════════════════════════════════
+   TYPEWRITER
+══════════════════════════════════════ */
+/**
+ * 타이피스트 애니메이션을 시작한다.
+ * @returns {void}
+ */
+function start_typewriter() {
+  const el = document.getElementById('tw-text');
+  if (!el) return;
+  clearInterval(tw_timer);
+  el.textContent = '';
+  let li = 0, ci = 0, deleting = false;
+
+  /** @returns {void} */
+  function tick() {
+    if (!is_villain) { el.textContent = ''; return; }
+    const line = TYPEWRITER_LINES[li];
+    if (!deleting) {
+      el.textContent = line.slice(0, ci+1);
+      ci++;
+      if (ci >= line.length) { deleting = true; clearInterval(tw_timer); setTimeout(start_del, 1500); }
+    }
+  }
+  /** @returns {void} */
+  function start_del() {
+    if (!is_villain) return;
+    tw_timer = setInterval(() => {
+      el.textContent = el.textContent.slice(0,-1);
+      if (!el.textContent.length) {
+        clearInterval(tw_timer);
+        li = (li+1) % TYPEWRITER_LINES.length; ci = 0; deleting = false;
+        setTimeout(start_typewriter, 250);
+      }
+    }, 26);
+  }
+  tw_timer = setInterval(tick, 52);
+}
+
+/* ══════════════════════════════════════
+   STAT FLICKER
+══════════════════════════════════════ */
+/**
+ * villain 통계 숫자를 랜덤하게 깜빡인다.
+ * @returns {void}
+ */
+function start_stat_flicker() {
+  const ops = document.getElementById('stat-ops');
+  const mem = document.getElementById('stat-mem');
+  clearInterval(stat_timer);
+  stat_timer = setInterval(() => {
+    if (!is_villain) return;
+    if (Math.random() < .3 && ops) ops.textContent = String(240 + Math.floor(Math.random()*18));
+    if (Math.random() < .15 && mem) mem.textContent = (1090 + Math.floor(Math.random()*10)).toLocaleString();
+  }, 1900);
+}
+
+/* ══════════════════════════════════════
+   SCROLL / REVEAL / PARALLAX
+══════════════════════════════════════ */
+/** @returns {void} */
+function handle_scroll() {
+  const hdr = document.getElementById('site-header');
+  if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 60);
+  const bgw = /** @type {HTMLElement|null} */ (document.querySelector('.v-bg-word'));
+  if (bgw) bgw.style.transform = `translate(-50%, calc(-50% + ${window.scrollY*.2}px))`;
+}
+
+/** @returns {void} */
+function init_reveal() {
+  const obs = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-revealed');
+      e.target.querySelectorAll('.reveal-card').forEach((c) => c.classList.add('is-revealed'));
+    }),
+    {threshold:.1, rootMargin:'0px 0px -70px 0px'}
+  );
+  document.querySelectorAll('.reveal-section').forEach((el) => obs.observe(el));
+
+  /* heading 등장 */
+  const style = document.createElement('style');
+  style.textContent = '@keyframes h-in{to{opacity:1;transform:none}}';
+  document.head.appendChild(style);
+  const obs2 = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      /** @type {HTMLElement} */ (e.target).style.animation='h-in .75s cubic-bezier(.22,1,.36,1) forwards';
+      obs2.unobserve(e.target);
+    }),
+    {threshold:.2}
+  );
+  document.querySelectorAll('.sec-heading,.sec-heading-c,.cta-title').forEach((el) => {
+    const h = /** @type {HTMLElement} */ (el);
+    h.style.opacity='0'; h.style.transform='translateY(26px)'; obs2.observe(el);
+  });
+}
+
+/* ══════════════════════════════════════
+   EASTER EGG
+══════════════════════════════════════ */
+/** @returns {void} */
+function init_easter_egg() {
+  const egg = document.getElementById('easter-egg');
+  if (egg) egg.addEventListener('click', () => { if (!is_villain) show_overlay(true); });
+}
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+/** @returns {void} */
+function init() {
+  const btn = document.getElementById('btn-toggle');
+  if (btn) btn.addEventListener('click', () => show_overlay(!is_villain));
+
+  window.addEventListener('scroll', handle_scroll, {passive:true});
+  init_cursor();
+  init_reveal();
+  init_easter_egg();
+  init_particles();
+  handle_scroll();
+}
+
+document.addEventListener('DOMContentLoaded', init);
