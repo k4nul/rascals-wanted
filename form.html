@@ -1,11 +1,338 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rascals Wanted Form</title>
-    <link rel="stylesheet" href="./css/style.css" />
-    <script src="./js/form.js" defer></script>
-  </head>
-  <body></body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rascals Wanted Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/form.css" />
+  <script src="./js/form.js" defer></script>
+</head>
+<body>
+
+  <!-- ══ 배경 이미지 레이어 ══ -->
+  <div class="bg_layer">
+    <img src="./images/background.png" alt="" class="bg_img" />
+  </div>
+
+  <!-- ══ 헤더 ══ -->
+  <header class="site_header">
+    <div class="header_inner">
+      <div class="header_left">
+        <a href="index.html" class="site_logo">
+        <img src="../rascals-wanted/images/assets/Logo.png" alt="Rascals Wanted Logo" class="logo_img" />
+        </a>
+      </div>
+      <nav class="site_nav">
+        <a href="index.html">HOME</a>
+        <a href="team.html">TEAM</a>
+        <a href="game.html">GAME</a>
+        <a href="form.html" class="is_active">APPLY</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══ 메인 ══ -->
+  <main class="page_main">
+
+    <!-- 페이지 히어로 -->
+    <section class="page_hero">
+      <h1 class="hero_title">라스칼 입단 지원</h1>
+      <p class="hero_sub">당신의 재능과 반심을 자유롭게 표현하세요.</p>
+      <div class="hero_notice">입단 테스트 통과 지원자만 지원이 가능합니다.</div>
+    </section>
+
+    <!-- 그라피티 라인 구분자 -->
+    <div class="graffiti_divider"></div>
+
+    <!-- ══ 2단 레이아웃: 지원서 + 결과 미리보기 ══ -->
+    <section class="form_section">
+      <div class="form_layout">
+
+        <!-- ──── 좌측: 입단 지원서 ──── -->
+        <div class="form_panel">
+          <h2 class="panel_title">입단 지원서</h2>
+
+          <div class="field_group">
+            <input type="text" id="name" class="form_input" placeholder="이름을 입력하세요" />
+          </div>
+
+          <div class="field_group">
+            <input type="text" id="codename" class="form_input" placeholder="활동 시 사용하는 코드네임" />
+          </div>
+
+          <div class="field_group">
+            <select id="field" class="form_select">
+              <option value="" disabled selected>선호하는 악당 분야 ▼</option>
+              <option value="info">정보 수집 / 분석</option>
+              <option value="hack">해킹 / 디지털 범죄</option>
+              <option value="ops">잠입 / 교란 작전</option>
+              <option value="escape">도주 / 위장</option>
+              <option value="weapon">무기 / 전투 지원</option>
+            </select>
+          </div>
+
+          <div class="field_group">
+            <select id="skill" class="form_select">
+              <option value="" disabled selected>능력을 선택하세요 ▼</option>
+              <option value="brain">두뇌 회전</option>
+              <option value="speed">빠른 판단력</option>
+              <option value="stealth">은닉 / 잠입</option>
+              <option value="tech">기술 / 해킹</option>
+              <option value="force">완력 / 전투</option>
+            </select>
+          </div>
+
+          <div class="field_group">
+            <textarea id="reason" class="form_textarea" placeholder="조직에 들어오고 싶은 이유"></textarea>
+          </div>
+
+          <div class="field_group checkbox_group">
+            <label class="checkbox_label">
+              <input type="checkbox" id="agree" class="checkbox_input" />
+              <span class="checkbox_custom"></span>
+              <span class="checkbox_text">무단한 정보 활용에 동의합니다. (동의)</span>
+            </label>
+          </div>
+
+          <!-- 점수 입력 (게임 연동 설정) -->
+          <div class="field_group score_field">
+            <label class="score_label">게임 점수 <span class="score_hint">(게임에서 획득한 점수 입력)</span></label>
+            <input type="number" id="score" class="form_input score_input" placeholder="0 ~ 100" min="0" max="100" />
+          </div>
+
+          <button class="submit_btn" id="submit_btn" onclick="handleSubmit()">
+            <span>지원서 제출하기</span>
+            <span class="btn_arrow">→</span>
+          </button>
+        </div>
+        <!-- /form_panel -->
+
+        <!-- ──── 우측: 지원 결과 미리보기 ──── -->
+        <div class="result_panel">
+          <h2 class="panel_title">지원 결과 미리보기</h2>
+
+          <!-- 결과 전: 기본 상태 -->
+          <div class="result_idle" id="result_idle">
+            <div class="idle_icon">
+              <img src="./images/assets/graffiti_3/graffiti_01.png" alt="" class="idle_graffiti" />
+            </div>
+            <p class="idle_text">입력한 정보를 바탕으로<br/>라스칼 역할을 추천합니다.</p>
+          </div>
+
+          <!-- 결과 후: 출력 영역 (초기 hidden) -->
+          <div class="result_output" id="result_output" style="display:none;">
+
+            <div class="result_dept_badge" id="result_dept_badge"></div>
+
+            <div class="result_name_row">
+              <span class="result_label">추천 부서</span>
+              <span class="result_dept_name" id="result_dept_name"></span>
+            </div>
+
+            <div class="result_verdict" id="result_verdict"></div>
+
+            <div class="result_score_bar_wrap">
+              <div class="result_score_bar" id="result_score_bar"></div>
+            </div>
+
+            <div class="result_detail" id="result_detail"></div>
+
+            <button class="view_result_btn" id="view_result_btn">
+              지원 결과 보기 <span>→</span>
+            </button>
+          </div>
+
+          <!-- 최종 결과 모달 오버레이 -->
+          <div class="result_final_wrap" id="result_final_wrap" style="display:none;">
+            <div class="result_final_card">
+              <div class="final_icon_row" id="final_icon"></div>
+              <p class="final_title" id="final_title"></p>
+              <p class="final_msg" id="final_msg"></p>
+              <div class="final_divider"></div>
+              <p class="final_tip" id="final_tip"></p>
+              <button class="final_close_btn" onclick="closeFinal()">다시 지원하기</button>
+            </div>
+          </div>
+
+          <p class="result_tip">
+            <span class="tip_label">TIP:</span> 입력한 정보를 바탕으로 라스칼 역할을 추천합니다.
+          </p>
+        </div>
+        <!-- /result_panel -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ footer ══ -->
+  <footer class="site_footer">
+    <div class="footer_inner">
+      <div class="footer_left">
+        <p class="footer_brand">RASCALS WANTED</p>
+        <p class="footer_copy">Rascals Wanted · Web Client Computing Team Project</p>
+      </div>
+      <nav class="footer_nav">
+        <a href="index.html">HOME</a>
+        <a href="team.html">TEAM</a>
+        <a href="game.html">GAME</a>
+        <a href="form.html">APPLY</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  /* ════════════════════════════════════════
+     부서 데이터
+     ════════════════════════════════════════ */
+  const DEPT_MAP = {
+    info:   { name: '정보잔담부', icon: '◎', color: '#ff2d78', desc: '세력의 뇌를 수집하고 분석한다.', role: '당신은 정보잔담부에 적합한 인재입니다. 세력의 뇌를 수집하고 분석합니다.' },
+    hack:   { name: '암호해독부', icon: '⊞', color: '#39ff14', desc: '보안과 디지털 코드를 해독한다.', role: '당신은 암호해독부 소속 디지털 범죄 적성이 높습니다. 보안을 무력화합니다.' },
+    ops:    { name: '임무난입부', icon: '⚡', color: '#00e5ff', desc: '영역에 침투하고 혼란을 야한다.', role: '당신은 임무난입부 후보입니다. 영역에 침투하고 혼란을 야기합니다.' },
+    escape: { name: '도주전문부', icon: '🏃‍♂️💨', color: '#ffe600', desc: '빠르게 치치고 흔적없이 사라진다.', role: '당신은 도주전문부 후보입니다. 빠르게 움직이고 흔적없이 사라집니다.' },
+    weapon: { name: '무장지원부', icon: '⊟', color: '#ff6b00', desc: '거리의 투쟁을 지원하고 소탕한다.', role: '당신은 무장지원부 후보입니다. 무기를 지원하고 전투를 소탕합니다.' },
+  };
+
+  const SKILL_DEPT = {
+    brain: 'info', speed: 'escape', stealth: 'ops', tech: 'hack', force: 'weapon'
+  };
+
+  const FIELD_DEPT = {
+    info: 'info', hack: 'hack', ops: 'ops', escape: 'escape', weapon: 'weapon'
+  };
+
+  /* ════════════════════════
+     점수별 판정
+     ════════════════════════ */
+  function getVerdict(score) {
+    if (score === null || score === '') return null;
+    const s = parseInt(score);
+    if (s >= 80) return { grade: 'S', label: '최종 면접 대상자로 선정되었습니다.', color: '#39ff14', bar: s };
+    if (s >= 50) return { grade: 'B', label: '추가 훈련 후 재지원 바랍니다.', color: '#ffe600', bar: s };
+    return { grade: 'F', label: '지원 자격이 충족되지 않았습니다.', color: '#ff2d78', bar: s };
+  }
+
+  /* ════════════════════════
+     실시간 미리보기 (입력 변경 시)
+     ════════════════════════ */
+  ['field','skill','score'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', updatePreview);
+  });
+
+  function updatePreview() {
+    const field = document.getElementById('field').value;
+    const skill = document.getElementById('skill').value;
+    const score = document.getElementById('score').value;
+
+    // 부서 결정: 분야 > 능력 순위
+    const deptKey = FIELD_DEPT[field] || SKILL_DEPT[skill] || null;
+    if (!deptKey) return;
+
+    const dept = DEPT_MAP[deptKey];
+    const verdict = getVerdict(score);
+
+    // 결과 패널 표시
+    document.getElementById('result_idle').style.display = 'none';
+    document.getElementById('result_output').style.display = 'block';
+
+    // 뱃지
+    const badge = document.getElementById('result_dept_badge');
+    badge.textContent = dept.icon + ' ' + dept.name;
+    badge.style.color = dept.color;
+    badge.style.borderColor = dept.color;
+    badge.style.boxShadow = `0 0 12px ${dept.color}66`;
+
+    // 부서명
+    document.getElementById('result_dept_name').textContent = dept.name;
+    document.getElementById('result_dept_name').style.color = dept.color;
+
+    // 역할 설명
+    document.getElementById('result_detail').textContent = dept.desc;
+
+    // 점수 판정
+    const verdictEl = document.getElementById('result_verdict');
+    if (verdict) {
+      verdictEl.textContent = verdict.label;
+      verdictEl.style.color = verdict.color;
+      verdictEl.style.display = 'block';
+      // 점수바
+      const bar = document.getElementById('result_score_bar');
+      bar.style.width = verdict.bar + '%';
+      bar.style.background = `linear-gradient(90deg, ${verdict.color}, ${verdict.color}aa)`;
+      bar.style.boxShadow = `0 0 8px ${verdict.color}`;
+      document.querySelector('.result_score_bar_wrap').style.display = 'block';
+    } else {
+      verdictEl.style.display = 'none';
+      document.querySelector('.result_score_bar_wrap').style.display = 'none';
+    }
+  }
+
+  /* ════════════════════════
+     제출 처리
+     ════════════════════════ */
+  function handleSubmit() {
+    const name    = document.getElementById('name').value.trim();
+    const code    = document.getElementById('codename').value.trim();
+    const field   = document.getElementById('field').value;
+    const skill   = document.getElementById('skill').value;
+    const reason  = document.getElementById('reason').value.trim();
+    const agree   = document.getElementById('agree').checked;
+    const score   = document.getElementById('score').value;
+
+    // 유효성 검사
+    if (!name)  { alert('이름을 입력하세요.'); return; }
+    if (!code)  { alert('코드네임을 입력하세요.'); return; }
+    if (!field) { alert('선호 분야를 선택하세요.'); return; }
+    if (!skill) { alert('능력을 선택하세요.'); return; }
+    if (!agree) { alert('비밀 유지 동의가 필요합니다.'); return; }
+    if (score === '') { alert('게임 점수를 입력하세요.'); return; }
+
+    const s = parseInt(score);
+    const deptKey = FIELD_DEPT[field] || SKILL_DEPT[skill];
+    const dept = DEPT_MAP[deptKey];
+    const verdict = getVerdict(score);
+
+    // 최종 결과 카드
+    document.getElementById('final_icon').innerHTML = `<span style="font-size:2.8rem;color:${dept.color}">${dept.icon}</span>`;
+    document.getElementById('final_title').textContent = dept.role;
+    document.getElementById('final_title').style.color = dept.color;
+    document.getElementById('final_msg').textContent = verdict.label;
+    document.getElementById('final_msg').style.color = verdict.color;
+
+    let tip = '';
+    if (verdict.grade === 'S') tip = `코드네임 [${code}], 최종 면접 일정을 조직 채널로 전달하겠습니다.`;
+    else if (verdict.grade === 'B') tip = `코드네임 [${code}], 추가 훈련 프로그램에 배정됩니다.`;
+    else tip = `코드네임 [${code}], 게임 점수 50점 이상일 때 재지원 가능합니다.`;
+    document.getElementById('final_tip').textContent = tip;
+
+    document.getElementById('result_final_wrap').style.display = 'flex';
+  }
+
+  /* 결과 보기 버튼 */
+  document.getElementById('view_result_btn').addEventListener('click', function() {
+    const field = document.getElementById('field').value;
+    const skill = document.getElementById('skill').value;
+    const score = document.getElementById('score').value;
+    if (!field && !skill) { alert('먼저 분야와 능력을 선택하세요.'); return; }
+    if (score === '') { alert('게임 점수를 입력하세요.'); return; }
+    handleSubmit();
+  });
+
+  function closeFinal() {
+    document.getElementById('result_final_wrap').style.display = 'none';
+    // 폼 초기화
+    ['name','codename','reason','score'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('field').value = '';
+    document.getElementById('skill').value = '';
+    document.getElementById('agree').checked = false;
+    document.getElementById('result_idle').style.display = 'flex';
+    document.getElementById('result_output').style.display = 'none';
+  }
+  </script>
+
+</body>
 </html>

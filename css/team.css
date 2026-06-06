@@ -1,3 +1,9 @@
+/* ═══════════════════════════════════════════
+   RASCALS WANTED — team.css
+   테마: 다크 네온 / 악당 조직 채용 사이트
+   ═══════════════════════════════════════════ */
+
+/* ── 리셋 & CSS 변수 ── */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,26 +11,37 @@
 }
 
 :root {
-  --color_bg: #f5f8f9;
-  --color_surface: #ffffff;
-  --color_surface_soft: #eef6f6;
-  --color_text: #111827;
-  --color_text_sub: #5b6472;
-  --color_point: #18c6bd;
-  --color_point_dark: #0f8f89;
-  --color_line: #dbe5e8;
-  --color_shadow: rgba(17, 24, 39, 0.08);
-  --color_black: #0b1117;
-  --radius_lg: 28px;
-  --radius_md: 20px;
-  --radius_sm: 14px;
-  --layout_width: 1280px;
+  /* 배경 */
+  --bg:            #0a0a0f;
+  /* 카드 표면 */
+  --card_bg:       rgba(10, 10, 18, 0.82);
+  --card_border:   rgba(255,255,255,0.08);
+  /* 텍스트 */
+  --text:          #ffffff;
+  --text_sub:      #9ba8b0;
+  --text_dim:      #6a7580;
+  /* 네온 포인트 컬러 4종 (멤버 카드별) */
+  --pink:          #ff2d78;
+  --green:         #39ff14;
+  --cyan:          #00e5ff;
+  --yellow:        #ffe600;
+  /* BOSS 카드 */
+  --boss_border:   #ff2d78;
+  --boss_glow:     rgba(255, 45, 120, 0.45);
+  /* 연결선 */
+  --line:          rgba(255,255,255,0.35);
+  /* 레이아웃 */
+  --max_w:         1100px;
+  --header_h:      72px;
 }
 
+/* ── 기본 요소 ── */
 body {
   font-family: "Noto Sans KR", sans-serif;
-  color: var(--color_text);
-  background: linear-gradient(180deg, #f8fbfb 0%, #edf4f5 100%);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 a {
@@ -34,331 +51,520 @@ a {
 
 img {
   display: block;
+}
+
+/* ═══════════════════════════════
+   BACKGROUND LAYER
+   배경 이미지 — position: fixed로
+   스크롤해도 고정 유지
+   ═══════════════════════════════ */
+.bg_layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg_img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.75;
 }
 
-.page_shell {
-  min-height: 100vh;
-}
-
+/* ═══════════════════════════════════
+   HEADER : 상단 고정 내비게이션 바
+   ═══════════════════════════════════ */
 .site_header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(219, 229, 232, 0.8);
+  height: var(--header_h);
+  /* 반투명 + 블러 유리 효과 */
+  background: rgba(6, 6, 12, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
 }
 
 .header_inner {
-  width: min(calc(100% - 48px), var(--layout_width));
+  width: min(calc(100% - 40px), var(--max_w));
   margin: 0 auto;
-  min-height: 84px;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
 }
 
+/* 로고 이미지 */
 .site_logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.03em;
 }
 
-.logo_mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--color_point) 0%, var(--color_point_dark) 100%);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 22px rgba(24, 198, 189, 0.24);
+.logo_img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin-left: -20px;
 }
 
-.logo_text {
-  font-size: 1.05rem;
-}
-
+/* 내비게이션 */
 .site_nav {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .site_nav a {
-  padding: 12px 18px;
-  border-radius: 999px;
-  color: var(--color_text_sub);
-  font-weight: 600;
-  transition: 0.2s ease;
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.55);
+  border-radius: 4px;
+  transition: color 0.2s ease;
+  position: relative;
 }
 
-.site_nav a:hover,
-.site_nav a.is_active {
-  background: var(--color_black);
+.site_nav a:hover {
   color: #ffffff;
 }
 
-.team_hero,
-.member_grid_section,
-.team_summary_section {
-  width: min(calc(100% - 48px), var(--layout_width));
-  margin: 0 auto;
+/* 현재 활성 메뉴 — 흰색 텍스트 + 하단 밑줄 */
+.site_nav a.is_active {
+  color: #ffffff;
 }
 
-.team_hero {
-  padding: 64px 0 32px;
+.site_nav a.is_active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
 }
 
-.section_meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--color_text_sub);
-  font-size: 0.96rem;
-  margin-bottom: 22px;
+/* ═══════════════════════════════════
+   MAIN : 페이지 콘텐츠 래퍼
+   헤더 높이만큼 상단 여백 확보
+   ═══════════════════════════════════ */
+.page_main {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--header_h);
+  min-height: 100vh;
 }
 
-.meta_label {
-  font-weight: 800;
-  color: var(--color_black);
+/* ═══════════════════════════════════
+   HERO : 페이지 타이틀 영역
+   ═══════════════════════════════════ */
+.page_hero {
+  text-align: center;
+  padding: 52px 20px 28px;
 }
 
-.meta_page {
-  font-family: "Montserrat", sans-serif;
-  font-weight: 700;
+.hero_title {
+  font-family: "Black Han Sans", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 400; /* Black Han Sans는 자체적으로 굵음 */
   letter-spacing: 0.04em;
-}
-
-.hero_heading {
-  background: var(--color_surface);
-  border: 1px solid var(--color_line);
-  border-radius: var(--radius_lg);
-  padding: 40px;
-  box-shadow: 0 20px 40px var(--color_shadow);
-}
-
-.eyebrow {
-  color: var(--color_point_dark);
-  font-weight: 800;
+  color: #ffffff;
+  /* 미세한 텍스트 그림자로 깊이감 */
+  text-shadow: 0 0 40px rgba(255,255,255,0.15);
   margin-bottom: 12px;
 }
 
-.hero_heading h1 {
-  font-family: "Montserrat", sans-serif;
-  font-size: clamp(2.2rem, 4vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  margin-bottom: 18px;
+.hero_sub {
+  font-size: 0.95rem;
+  color: var(--text_sub);
+  letter-spacing: 0.02em;
 }
 
-.hero_text {
-  max-width: 760px;
-  color: var(--color_text_sub);
-  font-size: 1.02rem;
-  line-height: 1.8;
+/* ═══════════════════════════════════════════════
+   ORG SECTION : 조직도 전체 컨테이너
+   ═══════════════════════════════════════════════ */
+.org_section {
+  width: min(calc(100% - 40px), var(--max_w));
+  margin: 0 auto;
+  padding-bottom: 60px;
 }
 
-.member_grid_section {
-  padding: 10px 0 40px;
+/* ──────────────────────────────
+   BOSS CARD : 상단 중앙 1인 카드
+   ────────────────────────────── */
+.org_boss_wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
 }
 
-.member_grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
+.boss_card {
+  position: relative;
+  width: 300px;
+  background: var(--card_bg);
+  border: 2px solid var(--boss_border);
+  border-radius: 16px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  /* 핑크 네온 글로우 */
+  box-shadow:
+    0 0 18px var(--boss_glow),
+    0 0 40px rgba(255, 45, 120, 0.18),
+    inset 0 0 20px rgba(255, 45, 120, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.member_card {
-  background: var(--color_surface);
-  border: 1px solid var(--color_line);
-  border-radius: var(--radius_md);
-  padding: 24px 20px 22px;
-  box-shadow: 0 18px 34px var(--color_shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  min-height: 100%;
-}
-
-.member_card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 28px 46px rgba(17, 24, 39, 0.12);
-}
-
-.card_top_bar {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color_point) 0%, #79e0d8 100%);
-  margin-bottom: 16px;
-}
-
-.card_badge {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--color_surface_soft);
-  color: var(--color_point_dark);
-  font-size: 0.84rem;
+/* BOSS 라벨 뱃지 — 카드 상단 중앙 */
+.boss_label {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--boss_border);
+  color: #fff;
+  font-size: 0.7rem;
   font-weight: 800;
-  margin-bottom: 18px;
+  letter-spacing: 0.18em;
+  padding: 4px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(255,45,120,0.6);
 }
 
-.member_photo_wrap {
-  width: 100%;
-  aspect-ratio: 1 / 1.08;
-  border-radius: 18px;
+/* BOSS 프로필 사진 — 원형 + 핑크 테두리 링 */
+.boss_photo_wrap {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
   overflow: hidden;
-  background: linear-gradient(180deg, #dfe9eb 0%, #cfdcdf 100%);
-  margin-bottom: 18px;
+  border: 2px solid var(--boss_border);
+  margin: 0 auto 14px;
+  box-shadow: 0 0 16px rgba(255,45,120,0.5);
 }
 
+/* 공통 프로필 이미지 스타일 */
 .member_photo {
+  width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
 }
 
-.member_info {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--color_line);
-  margin-bottom: 16px;
-}
-
-.member_name {
+.boss_name {
   font-size: 1.3rem;
   font-weight: 800;
-  margin-bottom: 10px;
-}
-
-.member_meta {
-  color: var(--color_text_sub);
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-.member_role_box h2 {
-  font-size: 1rem;
-  margin-bottom: 10px;
-}
-
-.member_role_box ul {
-  padding-left: 18px;
-}
-
-.member_role_box li {
-  color: var(--color_text_sub);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin-bottom: 6px;
-}
-
-.team_summary_section {
-  padding: 24px 0 80px;
-}
-
-.summary_panel {
-  background: var(--color_black);
-  border-radius: var(--radius_lg);
-  padding: 28px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.summary_item {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius_md);
-  padding: 20px;
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-
-.summary_number {
-  min-width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--color_point);
   color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 800;
-}
-
-.summary_item h3 {
-  color: #ffffff;
-  font-size: 1.08rem;
   margin-bottom: 8px;
 }
 
-.summary_item p {
-  color: rgba(255, 255, 255, 0.76);
-  line-height: 1.7;
-  font-size: 0.95rem;
+.boss_desc {
+  font-size: 0.82rem;
+  color: var(--text_sub);
+  line-height: 1.65;
+  margin-bottom: 10px;
 }
 
-.site_footer {
-  padding: 26px 20px 34px;
+.boss_meta span {
+  font-size: 0.78rem;
+  color: var(--text_dim);
+}
+
+/* ──────────────────────────────────────
+   ORG TREE : BOSS → 멤버 4인 연결선
+   CSS만으로 조직도 트리 라인을 구현
+   ────────────────────────────────────── */
+.org_tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 64px;
+  position: relative;
+  margin: 0;
+}
+
+/* BOSS 카드 아래 수직선 */
+.tree_vert_top {
+  width: 2px;
+  height: 24px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+/* 4열에 걸치는 가로 수평선 */
+.tree_horiz {
+  position: absolute;
+  top: 24px;
+  /* 4열 그리드에서 첫/마지막 열 중앙을 잇는 수평선
+     전체 너비의 12.5% ~ 87.5% */
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: var(--line);
+}
+
+/* 수직 드롭 라인 4개 컨테이너 */
+.tree_drops {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* 각 수직 드롭 라인 */
+.tree_drop {
+  position: relative;
+}
+
+.tree_drop::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+}
+
+/* ────────────────────────────────────────
+   ORG MEMBERS : 멤버 카드 4인 그리드
+   ──────────────────────────────────────── */
+.org_members {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* ── 공통 멤버 카드 ── */
+.member_card {
+  background: var(--card_bg);
+  border: 2px solid transparent; /* 기본은 투명, data-color로 덮어씀 */
+  border-radius: 14px;
+  padding: 0 0 18px;
   text-align: center;
-  color: var(--color_text_sub);
-  font-size: 0.92rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-@media (max-width: 1200px) {
-  .member_grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.member_card:hover {
+  transform: translateY(-5px);
+}
+
+/* ── 네온 컬러 4종: data-color 속성으로 카드별 테두리·글로우 색상 지정 ── */
+.member_card[data-color="pink"] {
+  border-color: var(--pink);
+  box-shadow: 0 0 14px rgba(255, 45, 120, 0.35), inset 0 0 16px rgba(255, 45, 120, 0.04);
+}
+.member_card[data-color="pink"]:hover {
+  box-shadow: 0 0 26px rgba(255, 45, 120, 0.55), 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.member_card[data-color="green"] {
+  border-color: var(--green);
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.3), inset 0 0 16px rgba(57, 255, 20, 0.04);
+}
+.member_card[data-color="green"]:hover {
+  box-shadow: 0 0 26px rgba(57, 255, 20, 0.5), 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.member_card[data-color="cyan"] {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.3), inset 0 0 16px rgba(0, 229, 255, 0.04);
+}
+.member_card[data-color="cyan"]:hover {
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.5), 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.member_card[data-color="yellow"] {
+  border-color: var(--yellow);
+  box-shadow: 0 0 14px rgba(255, 230, 0, 0.3), inset 0 0 16px rgba(255, 230, 0, 0.04);
+}
+.member_card[data-color="yellow"]:hover {
+  box-shadow: 0 0 26px rgba(255, 230, 0, 0.5), 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* 카드 상단 라벨 (역할명) */
+.card_label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text_sub);
+  padding: 10px 12px 8px;
+  text-align: center;
+}
+
+/* 역할 뱃지 컬러 – 부모의 border-color를 상속하기 어려우므로 각각 지정 */
+.member_card[data-color="pink"]  .card_label { color: var(--pink); }
+.member_card[data-color="green"] .card_label { color: var(--green); }
+.member_card[data-color="cyan"]  .card_label { color: var(--cyan); }
+.member_card[data-color="yellow"].card_label { color: var(--yellow); }
+
+/* 프로필 사진 래퍼 — 원형 */
+.member_photo_wrap {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 12px;
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+/* 각 카드 사진 테두리 컬러 */
+.member_card[data-color="pink"]  .member_photo_wrap { border-color: var(--pink);   box-shadow: 0 0 10px rgba(255,45,120,0.5); }
+.member_card[data-color="green"] .member_photo_wrap { border-color: var(--green);  box-shadow: 0 0 10px rgba(57,255,20,0.4); }
+.member_card[data-color="cyan"]  .member_photo_wrap { border-color: var(--cyan);   box-shadow: 0 0 10px rgba(0,229,255,0.4); }
+.member_card[data-color="yellow"].member_photo_wrap { border-color: var(--yellow); box-shadow: 0 0 10px rgba(255,230,0,0.4); }
+
+/* 이름 */
+.member_name {
+  font-size: 1.0rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 10px;
+  padding: 0 12px;
+}
+
+/* 구분선 */
+.member_divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 14px 12px;
+}
+
+/* 정보 박스 (학과/학번 + 역할 목록) */
+.member_info {
+  padding: 0 14px;
+  text-align: left;
+}
+
+.member_dept {
+  font-size: 0.75rem;
+  color: var(--text_dim);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.member_roles {
+  list-style: none;
+  padding: 0;
+}
+
+.member_roles li {
+  font-size: 0.78rem;
+  color: var(--text_sub);
+  line-height: 1.65;
+  padding-left: 10px;
+  position: relative;
+}
+
+/* 역할 목록 앞 불릿 — 카드 컬러로 맞춤 */
+.member_roles li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: rgba(255,255,255,0.3);
+}
+
+.member_card[data-color="pink"]  .member_roles li::before { color: var(--pink); }
+.member_card[data-color="green"] .member_roles li::before { color: var(--green); }
+.member_card[data-color="cyan"]  .member_roles li::before { color: var(--cyan); }
+.member_card[data-color="yellow"].member_roles li::before { color: var(--yellow); }
+
+/* ═══════════════════════════════
+   FOOTER
+   ═══════════════════════════════ */
+.site_footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 22px 20px 32px;
+  color: var(--text_dim);
+  font-size: 0.82rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE : 반응형 레이아웃
+   ═══════════════════════════════════════ */
+
+/* 1024px 이하: 멤버 2열 */
+@media (max-width: 1024px) {
+  .org_members {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .tree_horiz {
+    left: 25%;
+    right: 25%;
+  }
+
+  .tree_drops {
+    grid-template-columns: repeat(2, 1fr);
+    left: 25%;
+    right: 25%;
   }
 }
 
-@media (max-width: 900px) {
+/* 680px 이하: 헤더 세로 정렬 */
+@media (max-width: 680px) {
+  .site_header {
+    height: auto;
+  }
+
   .header_inner {
-    min-height: auto;
-    padding: 18px 0;
     flex-direction: column;
     align-items: flex-start;
+    padding: 14px 0;
+    gap: 10px;
+  }
+
+  .logo_img {
+    height: 38px;
   }
 
   .site_nav {
     flex-wrap: wrap;
+    gap: 4px;
   }
 
-  .member_grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .page_main {
+    padding-top: 110px;
   }
 
-  .summary_panel {
-    grid-template-columns: 1fr;
+  .boss_card {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .tree_horiz,
+  .tree_drops {
+    display: none;
+  }
+
+  .tree_vert_top {
+    height: 16px;
   }
 }
 
-@media (max-width: 640px) {
-  .team_hero,
-  .member_grid_section,
-  .team_summary_section {
-    width: min(calc(100% - 28px), var(--layout_width));
-  }
-
-  .hero_heading {
-    padding: 28px 22px;
-  }
-
-  .member_grid {
+/* 480px 이하: 멤버 1열 */
+@media (max-width: 480px) {
+  .org_members {
     grid-template-columns: 1fr;
-  }
-
-  .section_meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    max-width: 280px;
   }
 }
