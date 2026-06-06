@@ -26,6 +26,9 @@ const TYPEWRITER_LINES = [
 ];
 
 /* ── STATE ── */
+const MODE_STORAGE_KEY = 'rascals-mode';
+const MODE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
 /** @type {boolean} */ let is_villain = false;
 /** @type {number}  */ let tw_timer = 0;
 /** @type {number}  */ let stat_timer = 0;
@@ -374,17 +377,60 @@ function show_overlay(to_villain) {
 /* ══════════════════════════════════════
    APPLY MODE
 ══════════════════════════════════════ */
+/** @returns {boolean} */
+function get_saved_mode() {
+  let mode = '';
+  try {
+    const url_mode = new URLSearchParams(window.location.search).get('mode');
+    if (url_mode === 'villain' || url_mode === 'office') return url_mode === 'villain';
+  } catch (_) {}
+  try {
+    mode = localStorage.getItem(MODE_STORAGE_KEY) || '';
+  } catch (_) {}
+  if (!mode) {
+    try {
+      const match = document.cookie.match(new RegExp(`(?:^|; )${MODE_STORAGE_KEY}=([^;]*)`));
+      mode = match ? decodeURIComponent(match[1]) : '';
+    } catch (_) {}
+  }
+  return mode === 'villain';
+}
+
 /**
- * 모드를 DOM에 적용한다.
  * @param {boolean} to_villain
  * @returns {void}
  */
-function apply_mode(to_villain) {
+function save_mode(to_villain) {
+  const mode = to_villain ? 'villain' : 'office';
+  try {
+    localStorage.setItem(MODE_STORAGE_KEY, mode);
+  } catch (_) {}
+  try {
+    document.cookie = `${MODE_STORAGE_KEY}=${encodeURIComponent(mode)}; path=/; max-age=${MODE_COOKIE_MAX_AGE}; SameSite=Lax`;
+  } catch (_) {}
+}
+
+/**
+ * 모드를 DOM에 적용한다.
+ * @param {boolean} to_villain
+ * @param {boolean} should_save
+ * @param {boolean} skip_transition
+ * @returns {void}
+ */
+function apply_mode(to_villain, should_save = true, skip_transition = false) {
   is_villain = to_villain;
   const body = document.getElementById('main-body');
   if (!body) return;
+  if (skip_transition) body.classList.add('mode-no-transition');
   body.classList.toggle('villain-mode', to_villain);
   body.classList.toggle('office-mode', !to_villain);
+  if (skip_transition) {
+    const clear_transition_skip = () => body.classList.remove('mode-no-transition');
+    void body.offsetHeight;
+    requestAnimationFrame(clear_transition_skip);
+    setTimeout(clear_transition_skip, 80);
+  }
+  if (should_save) save_mode(to_villain);
   update_dual_text();
   if (to_villain) { start_typewriter(); start_stat_flicker(); }
   else { clearInterval(tw_timer); clearInterval(stat_timer); }
@@ -516,6 +562,7 @@ function init_easter_egg() {
 function init() {
   const btn = document.getElementById('btn-toggle');
   if (btn) btn.addEventListener('click', () => show_overlay(!is_villain));
+  apply_mode(get_saved_mode(), false, true);
 
   window.addEventListener('scroll', handle_scroll, {passive:true});
   init_cursor();
