@@ -23,8 +23,8 @@
   function getVerdict(score) {
     if (score === null || score === '') return null;
     const s = parseInt(score);
-    if (s >= 80) return { grade: 'S', label: '최종 면접 대상자로 선정되었습니다.', color: '#39ff14', bar: s };
-    if (s >= 50) return { grade: 'B', label: '추가 훈련 후 재지원 바랍니다.', color: '#ffe600', bar: s };
+    if (s >= 300) return { grade: 'S', label: '최종 면접 대상자로 선정되었습니다.', color: '#39ff14', bar: s };
+    if (s >= 150) return { grade: 'B', label: '추가 훈련 후 재지원 바랍니다.', color: '#ffe600', bar: s };
     return { grade: 'F', label: '지원 자격이 충족되지 않았습니다.', color: '#ff2d78', bar: s };
   }
 
@@ -119,7 +119,7 @@
     let tip = '';
     if (verdict.grade === 'S') tip = `코드네임 [${code}], 최종 면접 일정을 조직 채널로 전달하겠습니다.`;
     else if (verdict.grade === 'B') tip = `코드네임 [${code}], 추가 훈련 프로그램에 배정됩니다.`;
-    else tip = `코드네임 [${code}], 게임 점수 50점 이상일 때 재지원 가능합니다.`;
+    else tip = `코드네임 [${code}], 게임 점수 150점 이상일 때 재지원 가능합니다.`;
     document.getElementById('final_tip').textContent = tip;
 
     document.getElementById('result_final_wrap').style.display = 'flex';
