@@ -573,3 +573,255 @@ function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+/* ══════════════════════════════════════
+   CTA 텍스트 효과 
+══════════════════════════════════════ */
+(function () {
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&!?<>';
+  const LABEL_TEXT = 'ARE YOU RASCAL ENOUGH?';
+  const TITLE_TEXT = '준비됐나?';
+  const DESC_TEXT = '입단 테스트를 통과하고 라스칼의 신입이 되어라.';
+
+  let timers = [];
+  let is_running = false;
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function glitch_decode(el, text, delay_per_char) {
+    return new Promise((resolve) => {
+      el.textContent = '';
+
+      const result = Array(text.length).fill('');
+      let completed = 0;
+
+      text.split('').forEach((char, i) => {
+        const t1 = setTimeout(() => {
+          if (!is_running) return;
+
+          let tick = 0;
+
+          const noise_timer = setInterval(() => {
+            if (!is_running) {
+              clearInterval(noise_timer);
+              return;
+            }
+
+            result[i] =
+              char === ' '
+                ? ' '
+                : CHARS[Math.floor(Math.random() * CHARS.length)];
+
+            el.textContent = result.join('');
+            tick++;
+
+            if (tick >= 5) {
+              clearInterval(noise_timer);
+
+              result[i] = char;
+              el.textContent = result.join('');
+              completed++;
+
+              if (completed >= text.length) {
+                resolve();
+              }
+            }
+          }, 40);
+
+          timers.push(noise_timer);
+        }, i * delay_per_char);
+
+        timers.push(t1);
+      });
+    });
+  }
+
+  function glitch_title(el, text) {
+    return new Promise((resolve) => {
+      el.textContent = text;
+      el.style.transition = 'none';
+
+      const phases = [
+        {
+          shadow:
+            '8px 0 0 rgba(255,0,130,1), -8px 0 0 rgba(0,180,255,1), 0 2px 20px rgba(0,0,0,1)',
+          transform: 'translateX(-4px)',
+        },
+        {
+          shadow:
+            '-6px 0 0 rgba(255,0,130,1), 6px 0 0 rgba(0,180,255,1), 0 2px 20px rgba(0,0,0,1)',
+          transform: 'translateX(4px)',
+        },
+        {
+          shadow:
+            '4px 0 0 rgba(255,0,130,.8), -4px 0 0 rgba(0,180,255,.6), 0 2px 20px rgba(0,0,0,1)',
+          transform: 'translateX(-2px)',
+        },
+        {
+          shadow:
+            '4px 0 0 rgba(255,0,130,.7), -4px 0 0 rgba(0,180,255,.5), 0 2px 40px rgba(0,0,0,1)',
+          transform: 'none',
+        },
+      ];
+
+      let p = 0;
+
+      const shake = setInterval(() => {
+        if (!is_running || p >= phases.length) {
+          clearInterval(shake);
+
+          el.style.textShadow = phases[phases.length - 1].shadow;
+          el.style.transform = 'none';
+
+          resolve();
+          return;
+        }
+
+        el.style.textShadow = phases[p].shadow;
+        el.style.transform = phases[p].transform;
+        p++;
+      }, 80);
+
+      timers.push(shake);
+    });
+  }
+
+  function terminal_type(el, text) {
+    return new Promise((resolve) => {
+      el.textContent = '';
+
+      let i = 0;
+
+      const t = setInterval(() => {
+        if (!is_running) {
+          clearInterval(t);
+          return;
+        }
+
+        i++;
+
+        el.innerHTML =
+          text.slice(0, i) +
+          '<span style="color:var(--v-green);animation:blink .7s step-end infinite">▌</span>';
+
+        if (i >= text.length) {
+          clearInterval(t);
+
+          setTimeout(() => {
+            el.innerHTML =
+              text +
+              '<span style="color:var(--v-green);animation:blink .7s step-end infinite;opacity:.6">▌</span>';
+
+            resolve();
+          }, 300);
+        }
+      }, 45);
+
+      timers.push(t);
+    });
+  }
+
+  async function run_sequence() {
+    if (is_running) return;
+
+    const label_el = document.querySelector('#section-cta .sec-label');
+    const title_el = document.querySelector('.cta-title');
+    const desc_el = document.querySelector('.cta-desc');
+
+    if (!label_el || !title_el || !desc_el) return;
+    if (!document.body.classList.contains('villain-mode')) return;
+
+    is_running = true;
+
+    label_el.textContent = '';
+    title_el.textContent = '';
+    title_el.style.opacity = '1'; // init_reveal 충돌 방지
+    title_el.style.transform = 'none';
+    desc_el.textContent = '';
+
+    await wait(150);
+    await glitch_decode(label_el, LABEL_TEXT, 55);
+
+    await wait(120);
+    await glitch_title(title_el, TITLE_TEXT);
+
+    await wait(200);
+    await terminal_type(desc_el, DESC_TEXT);
+
+    is_running = false;
+  }
+
+  function reset() {
+    timers.forEach((t) => {
+      clearTimeout(t);
+      clearInterval(t);
+    });
+
+    timers = [];
+    is_running = false;
+
+    const label_el = document.querySelector('#section-cta .sec-label');
+    const title_el = document.querySelector('.cta-title');
+    const desc_el = document.querySelector('.cta-desc');
+    const is_v = document.body.classList.contains('villain-mode');
+
+    if (label_el) {
+      label_el.textContent = is_v
+        ? ''
+        : label_el.dataset.office || '채용 중';
+    }
+
+    if (title_el) {
+      title_el.textContent = is_v
+        ? ''
+        : title_el.dataset.office || '함께할 준비가 되셨나요?';
+
+      title_el.style.opacity = '1';
+      title_el.style.textShadow = '';
+      title_el.style.transform = '';
+    }
+
+    if (desc_el) {
+      desc_el.textContent = is_v ? '' : desc_el.dataset.office || '';
+    }
+  }
+
+  const cta_el = document.getElementById('section-cta');
+
+  if (cta_el) {
+    new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (
+            e.isIntersecting &&
+            document.body.classList.contains('villain-mode')
+          ) {
+            reset();
+            setTimeout(run_sequence, 200);
+          } else if (!e.isIntersecting) {
+            reset();
+          }
+        });
+      },
+      {
+        threshold: 0.25,
+      }
+    ).observe(cta_el);
+  }
+
+  new MutationObserver(() => {
+    if (document.body.classList.contains('villain-mode')) {
+      const r = cta_el && cta_el.getBoundingClientRect();
+
+      if (r && r.top < window.innerHeight && r.bottom > 0) {
+        reset();
+        setTimeout(run_sequence, 400);
+      }
+    } else {
+      reset();
+    }
+  }).observe(document.body, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+})();
