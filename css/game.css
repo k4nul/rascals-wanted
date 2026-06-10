@@ -431,3 +431,20 @@ kbd {
 .touch-device .mobile-start-btn {
     transform: translateY(-4.5px);
 }
+
+/* 게임 페이지 헤더 링크 밑줄 제거 */
+body.common-villain-header .site-header a,
+body.common-villain-header .site-header a:link,
+body.common-villain-header .site-header a:visited,
+body.common-villain-header .site-header a:hover,
+body.common-villain-header .site-header a:active,
+body.common-villain-header .site-header a:focus,
+body.common-villain-header .site-header a *,
+body.common-villain-header .nav-link,
+body.common-villain-header .nav-link *,
+body.common-villain-header .nav-logo,
+body.common-villain-header .nav-logo *,
+body.common-villain-header .nav-apply {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+}
