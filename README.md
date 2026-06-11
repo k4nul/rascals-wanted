@@ -1,166 +1,88 @@
 # Rascals Wanted
 
-## 1. 프로젝트 개요
+Rascals Wanted는 사회초년생 직장인이 현실에서 받은 스트레스를 무해한 가상 악당 미션으로 해소하는 악당 채용 패러디 웹 사이트입니다. 겉으로는 평범한 커리어 플랫폼처럼 보이지만, 모드 전환을 통해 라스칼 조직의 숨겨진 모집 네트워크가 드러나는 인터랙티브 경험을 제공합니다.
+
+## 프로젝트 소개
+
+이 프로젝트는 HTML, CSS, JavaScript만으로 구현한 정적 웹 사이트입니다. 사용자는 메인 페이지에서 오피스 모드와 빌런 모드를 오가며 세계관을 탐색하고, 입단 테스트 게임을 플레이한 뒤 지원 폼을 작성할 수 있습니다.
+
+핵심 목표는 단순한 소개 페이지가 아니라, 반복되는 회사생활과 업무 압박을 게임, 조직 지원 과정, 부서 배정이라는 가벼운 패러디 경험으로 바꾸는 것입니다. 사이트 전체가 하나의 모집 경험처럼 느껴지도록 페이지 전환, 모드 변화, 게임, 지원 결과 미리보기를 연결했습니다.
 
 
-## 2. 역할
-
-| 팀 | 담당 영역 | main 담당자 | sub 담당자 | 브랜치 |
-| --- | --- | --- | --- | --- |
-| game 제작팀 | game 제작 | 이명준 | 최윤지 | `feature/game` |
-| main 화면 제작팀 | main 화면 제작 | 이해성 | 최윤지 | `feature/main-screen` |
-| team, form 제작팀 | team, form 제작 | 허진형 |  | `feature/team-form` |
-| CSS 제작팀 | CSS 제작 | 허진형 |  | `style/css` |
-
-
-## 3. 공통 규칙
-
-### 커밋 규칙
-
-커밋 메시지는 아래 형식을 따른다.
+## 사용자 흐름
 
 ```text
-<type>(<scope>): <summary>
+Landing -> Game -> Apply
 ```
 
-#### type
-
-| type | 의미 |
+| 단계 | 설명 |
 | --- | --- |
-| feat | 새로운 기능 추가 |
-| fix | 버그 수정 |
-| refactor | 기능 변화 없는 코드 개선 |
-| style | 포맷팅, 세미콜론, 공백 등 |
-| docs | 문서 수정 |
-| test | 테스트 추가/수정 |
-| chore | 설정, 빌드, 패키지 등 기타 작업 |
+| Landing | 사이트 소개, 세계관, 조직 구조를 스크롤 흐름으로 탐색합니다. |
+| Game | 캐릭터를 조작해 장애물을 피하는 입단 테스트를 진행합니다. |
+| Apply | 게임 점수와 지원자 정보를 바탕으로 지원 결과와 추천 부서를 확인합니다. |
 
-#### scope
+## 주요 기능
 
-scope에는 변경한 대상에 대한 설명을 작성한다.
+- 오피스 모드와 빌런 모드를 전환하는 이중 콘셉트 메인 페이지
+- 글리치, 터미널, 그래피티 효과를 활용한 모드 전환 연출
+- Canvas 기반 러너 게임 입단 테스트
+- 점수에 따라 달라지는 게임 결과 문구와 지원 버튼 노출
+- 게임 점수를 활용한 지원 폼 및 부서 추천 결과
+- 팀 구성과 역할을 보여주는 크루 소개 페이지
+- 공통 헤더와 푸터를 사용하는 페이지 간 네비게이션
 
-- `index.html` 수정이면 `index.html`이라고 작성한다.
-- 이미지 추가이면 `images`라고 작성한다.
+## 페이지 구성
 
-#### summary
+| 파일 | 설명 |
+| --- | --- |
+| `index.html` | 프로젝트 메인 페이지입니다. 오피스 모드와 빌런 모드 전환 경험을 제공합니다. |
+| `game.html` | Canvas 러너 게임으로 구성된 입단 테스트 페이지입니다. |
+| `form.html` | 지원자 정보와 게임 점수를 바탕으로 결과를 보여주는 지원 폼 페이지입니다. |
+| `team.html` | 프로젝트 팀원과 역할을 소개하는 페이지입니다. |
 
-- 50글자 이내로 작성한다.
-- 마침표는 붙이지 않는다.
+## 기술 스택
 
-#### 커밋 단위
+- HTML5
+- CSS3
+- JavaScript
+- Canvas API
+- LocalStorage / Cookie
+- Google Fonts
 
-- 한 커밋에서는 하나의 변경 목적만 담는다.
-- 수정 과정에서 헤더를 수정하고 버튼 이벤트를 수정했다면 헤더 수정과 버튼 이벤트는 따로 커밋한다.
+## 폴더 구조
 
-### 코딩 규칙
-
-- 함수는 하나의 책임만 가지도록 작성한다.
-- 함수 이름만 보고 역할을 알 수 있어야 한다.
-- 주석은 최소한으로 작성한다.
-- 코드만 보고 기능을 알기 어려운 경우에만 주석을 작성한다.
-- 변수명은 `snake_case`로 작성한다.
-- 함수 외부에서 사용할 때 넣어야 할 변수 타입을 쉽게 알 수 있도록 주석으로 타입을 명시한다.
-- HTML 담당자가 `id`와 `class` 이름을 정하고, 정한 이름은 README.md의 `id/class 이름 목록`에 작성한다.
-
-```js
-/**
- * @param {string} user_name
- * @param {number} age
- * @param {boolean} is_admin
- * @returns {Object}
- */
-function create_user(user_name, age, is_admin) {
-  return {
-    user_name,
-    age,
-    is_admin,
-  };
-}
+```text
+.
+├── css/
+│   ├── style.css
+│   ├── main.css
+│   ├── game.css
+│   ├── form.css
+│   └── team.css
+├── doc/
+│   └── collaboration-guide.md
+├── images/
+├── js/
+│   ├── site-mode.js
+│   ├── main.js
+│   ├── game.js
+│   └── form.js
+├── index.html
+├── game.html
+├── form.html
+├── team.html
+└── README.md
 ```
 
-### id/class 이름 목록
+## 실행 방법
 
-| 구분 | 이름 | 사용 위치 | 설명 | 작성자 |
-| --- | --- | --- | --- | --- |
-| class | site_header | index.html | 메인 페이지 상단 헤더 영역 | 이해성 |
-| class | site_logo | index.html | 사이트 로고 링크 | 이해성 |
-| class | site_logo_mark | index.html | 로고 마크 텍스트 | 이해성 |
-| class | site_logo_text | index.html | 로고 이름 텍스트 | 이해성 |
-| class | site_nav | index.html | 주요 메뉴 영역 | 이해성 |
-| class | site_nav_link | index.html | 주요 메뉴 링크 | 이해성 |
-| class | site_nav_cta | index.html | 지원 페이지 이동 강조 링크 | 이해성 |
-| class | main_page | index.html | 메인 페이지 전체 콘텐츠 영역 | 이해성 |
-| id | hero | index.html | 첫 화면 섹션 | 이해성 |
-| class | hero_section | index.html | 첫 화면 전체 영역 | 이해성 |
-| class | hero_content | index.html | 첫 화면 텍스트 콘텐츠 영역 | 이해성 |
-| class | hero_badge | index.html | 첫 화면 보조 배지 문구 | 이해성 |
-| class | hero_title | index.html | 첫 화면 메인 제목 | 이해성 |
-| class | hero_description | index.html | 첫 화면 설명 문구 | 이해성 |
-| class | hero_button_group | index.html | 첫 화면 버튼 그룹 | 이해성 |
-| class | primary_button | index.html | 주요 동작 버튼 | 이해성 |
-| class | secondary_button | index.html | 보조 동작 버튼 | 이해성 |
-| class | wanted_card | index.html | 라스칼 모집 안내 카드 | 이해성 |
-| class | wanted_label | index.html | 모집 카드 라벨 | 이해성 |
-| class | wanted_title | index.html | 모집 카드 제목 | 이해성 |
-| class | wanted_text | index.html | 모집 카드 설명 | 이해성 |
-| class | wanted_list | index.html | 모집 조건 목록 | 이해성 |
-| class | story_section | index.html | 프로젝트 컨셉 소개 영역 | 이해성 |
-| class | reveal_section | index.html | 스크롤 등장 효과 적용 대상 영역 | 이해성 |
-| id | about | index.html | 프로젝트 소개 섹션 | 이해성 |
-| class | section_kicker | index.html | 섹션 보조 제목 | 이해성 |
-| class | section_title | index.html | 섹션 제목 | 이해성 |
-| class | section_description | index.html | 섹션 설명 문구 | 이해성 |
-| id | flow | index.html | 사이트 흐름 소개 섹션 | 이해성 |
-| class | flow_section | index.html | 사이트 흐름 영역 | 이해성 |
-| class | flow_grid | index.html | 사이트 흐름 카드 목록 영역 | 이해성 |
-| class | flow_card | index.html | 사이트 흐름 카드 | 이해성 |
-| class | flow_number | index.html | 사이트 흐름 순서 번호 | 이해성 |
-| id | departments | index.html | 라스칼 부서 소개 섹션 | 이해성 |
-| class | department_section | index.html | 부서 소개 영역 | 이해성 |
-| class | department_grid | index.html | 부서 카드 목록 영역 | 이해성 |
-| class | department_card | index.html | 부서 소개 카드 | 이해성 |
-| id | start | index.html | 입단 테스트 유도 섹션 | 이해성 |
-| class | cta_section | index.html | 최종 입단 테스트 유도 영역 | 이해성 |
-| class | cta_button_group | index.html | 최종 버튼 그룹 | 이해성 |
-| class | text_button | index.html | 텍스트형 이동 버튼 | 이해성 |
-| class | site_footer | index.html | 메인 페이지 하단 영역 | 이해성 |
-| class | villain_mode_button | index.html | 악당모드 전환 버튼 | 이해성 |
-| id | villain_mode_button | index.html | 악당모드 전환 버튼 선택자 | 이해성 |
-| class | villain_overlay | index.html | 악당모드 해킹 전환 오버레이 | 이해성 |
-| id | villain_overlay | index.html | 악당모드 오버레이 선택자 | 이해성 |
-| class | villain_noise | index.html | 해킹 화면 노이즈 효과 | 이해성 |
-| class | villain_scanline | index.html | 해킹 화면 스캔라인 효과 | 이해성 |
-| class | hack_panel | index.html | 해킹 터미널 패널 | 이해성 |
-| class | hack_panel_header | index.html | 해킹 터미널 상단 영역 | 이해성 |
-| class | hack_dots | index.html | 해킹 터미널 상단 점 표시 | 이해성 |
-| class | hack_panel_title | index.html | 해킹 터미널 제목 | 이해성 |
-| class | hack_panel_status | index.html | 해킹 터미널 상태 표시 | 이해성 |
-| id | hack_panel_status | index.html | 해킹 상태 표시 선택자 | 이해성 |
-| class | hack_panel_body | index.html | 해킹 터미널 본문 영역 | 이해성 |
-| class | hack_left | index.html | 해킹 로그 및 ASCII 영역 | 이해성 |
-| class | hack_command | index.html | 해킹 명령어 표시 문구 | 이해성 |
-| id | hack_command | index.html | 해킹 명령어 선택자 | 이해성 |
-| class | rascals_ascii | index.html | RASCALS ASCII 아트 | 이해성 |
-| id | rascals_ascii | index.html | RASCALS ASCII 아트 선택자 | 이해성 |
-| class | hack_log | index.html | 실시간 해킹 로그 출력 영역 | 이해성 |
-| id | hack_log | index.html | 실시간 해킹 로그 선택자 | 이해성 |
-| class | hack_right | index.html | 해킹 보조 정보 패널 | 이해성 |
-| class | wanted_stamp | index.html | WANTED 스탬프 표시 | 이해성 |
-| class | security_grid | index.html | 보안 시스템 항목 목록 | 이해성 |
-| class | access_meter | index.html | 접근률 게이지 영역 | 이해성 |
-| class | access_meter_track | index.html | 접근률 게이지 트랙 | 이해성 |
-| class | access_meter_bar | index.html | 접근률 게이지 바 | 이해성 |
-| id | access_meter_bar | index.html | 접근률 게이지 바 선택자 | 이해성 |
-| id | access_meter_text | index.html | 접근률 수치 선택자 | 이해성 |
-| class | villain_booting | body | 악당모드 부팅 중 상태 클래스 | 이해성 |
-| class | villain_mode | body | 악당모드 적용 상태 클래스 | 이해성 |
-| class | is_closing | villain_overlay | 오버레이 종료 애니메이션 상태 | 이해성 |
-| class | is_visible | rascals_ascii | ASCII 아트 표시 상태 | 이해성 |
-| class | hack_log_line | js/main.js | JS로 생성되는 해킹 로그 한 줄 | 이해성 |
-| class | is_typing | js/main.js | 해킹 로그 입력 중 커서 상태 | 이해성 |
-| class | is_normal | js/main.js | 일반 해킹 로그 상태 | 이해성 |
-| class | is_warning | js/main.js | 경고 해킹 로그 상태 | 이해성 |
-| class | is_danger | js/main.js | 위험 해킹 로그 상태 | 이해성 |
-| class | is_success | js/main.js | 성공 해킹 로그 상태 | 이해성 |
+별도의 빌드 과정 없이 실행할 수 있습니다.
 
-## 4. 최종 완성 결과물 완성 기준 확인
+1. 저장소를 내려받습니다.
+2. `index.html`을 브라우저에서 엽니다.
+
+로컬 서버로 확인하려면 프로젝트 루트에서 아래 명령을 실행한 뒤 `http://localhost:8000`으로 접속합니다.
+
+```bash
+python -m http.server 8000
+```
